@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luma Studio — Modern 3D Websites, Branding &amp; Live Client Dashboard</title>
-  <meta name="description" content="Luma Studio designs bright, modern 3D-enhanced websites, brand identities, smart booking tools, and gives every client a live dashboard link to track their package work." />
+  <title>Luma Studio — 3D Websites, Lead Calculator &amp; Live Client Dashboard</title>
+  <meta name="description" content="Luma Studio crafts bright 3D-enhanced websites, predictable lead generation with a live Budget-to-Leads Calculator, and a shareable Client Dashboard for every package." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
@@ -15,31 +15,46 @@
   <header id="site-header"></header>
 
   <main>
-    <!-- BRIGHT SUNLIT HERO + 3D SCULPTURE -->
+    <!-- ELEVATED BRIGHT HERO + VIVID 3D SCULPTURE -->
     <section class="hero" aria-label="Welcome to Luma Studio">
       <div class="container">
         <div class="hero-split">
           <div class="hero-text">
             <span class="kicker" id="hero-kicker">Tailored for Education</span>
             <h1 class="title-xl">
-              Modern 3D websites<br />
-              that feel <span class="sweet-serif">simple &amp; sweet.</span>
+              Websites &amp; leads<br />
+              built with <span class="sweet-serif">real clarity.</span>
             </h1>
             <p class="subtitle" id="hero-summary">
-              We build modern websites, smooth online admission inquiry flows, brand visuals, and smart 24/7 parent support—all tracked cleanly in your live client dashboard.
+              We build high-trust school websites, smooth admission &amp; tour booking systems, and targeted parent lead campaigns—all tracked live inside your Client Dashboard.
             </p>
             <div class="hero-buttons">
-              <a href="packages.html" data-internal-nav class="btn btn--primary" id="hero-cta-packages">
-                Explore Packages &rarr;
+              <a href="#lead-calculator" class="btn btn--primary" id="hero-cta-calc">
+                Calculate Leads by Budget &rarr;
               </a>
               <a href="client-dashboard.html?package=growth" data-internal-nav class="btn btn--secondary" id="hero-cta-dashboard">
                 Preview Client Dashboard
               </a>
             </div>
+
+            <div class="hero-trust-row">
+              <div class="trust-stat">
+                <strong>6+ Sectors</strong>
+                <span>Schools, hotels, cafés &amp; more</span>
+              </div>
+              <div class="trust-stat">
+                <strong>Live Tracker</strong>
+                <span>Shareable client work link</span>
+              </div>
+              <div class="trust-stat">
+                <strong>Budget Forecast</strong>
+                <span>Know your leads upfront</span>
+              </div>
+            </div>
           </div>
 
           <div class="hero-3d-card" id="home-canvas" aria-label="Interactive 3D sculpture — drag to spin">
-            <span class="canvas-hint">Drag gently to spin the 3D preview</span>
+            <span class="canvas-hint">Drag to spin the 3D showcase</span>
           </div>
         </div>
 
@@ -48,14 +63,31 @@
       </div>
     </section>
 
+    <!-- FLAGSHIP BUDGET-TO-LEADS CALCULATOR RIGHT ON HOME -->
+    <section class="section section--tinted" id="lead-calculator" aria-labelledby="calc-section-title">
+      <div class="container">
+        <div class="section-intro">
+          <span class="kicker">Know Before You Spend</span>
+          <h2 class="title-lg" id="calc-section-title">
+            How many leads can <span class="sweet-serif">your budget</span> generate?
+          </h2>
+          <p class="subtitle">
+            Slide your monthly budget below, pick your industry, and instantly see realistic monthly leads, bookings, cost per lead, and the best package for your goals.
+          </p>
+        </div>
+
+        <div id="home-lead-calculator"></div>
+      </div>
+    </section>
+
     <!-- INDUSTRY SPOTLIGHT -->
-    <section class="section section--tinted" aria-labelledby="spotlight-title">
+    <section class="section" aria-labelledby="spotlight-title">
       <div class="container">
         <div class="section-intro">
           <span class="kicker" id="spotlight-kicker">Made for Education</span>
-          <h2 class="title-lg" id="spotlight-title">For Schools, Colleges &amp; Universities</h2>
+          <h2 class="title-lg" id="spotlight-title">Schools, Colleges &amp; Universities</h2>
           <p class="subtitle" id="spotlight-headline">
-            A warm, clear digital presence that helps families choose your institution with confidence.
+            Fill admissions seats with a modern campus website, smart inquiry flows, and predictable parent leads.
           </p>
         </div>
 
@@ -63,22 +95,22 @@
           <figure class="photo-card">
             <img src="assets/images/campus-hub.jpg" alt="Sunlit studio industry showcase" id="spotlight-img" />
             <figcaption class="photo-caption" id="spotlight-caption">
-              Modern school &amp; college digital ecosystem
+              Modern admissions hub &amp; parent inquiry ecosystem
             </figcaption>
           </figure>
 
           <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1.5rem;">
             <div>
-              <h3 class="title-md">How we help your business</h3>
+              <h3 class="title-md">What we build for <span data-sector-value>Education</span></h3>
               <ul class="simple-list" id="spotlight-list"></ul>
             </div>
 
             <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
               <a href="services.html" data-internal-nav class="btn btn--soft">
-                View All Services &rarr;
+                Explore All Services &rarr;
               </a>
               <a href="client-dashboard.html?package=growth" data-internal-nav class="btn btn--secondary">
-                See Live Client Tracker
+                See Client Dashboard
               </a>
             </div>
           </div>
@@ -87,51 +119,48 @@
     </section>
 
     <!-- EXPLORE ALL 5 PAGES -->
-    <section class="section" aria-labelledby="explore-heading">
+    <section class="section section--tinted" aria-labelledby="explore-heading">
       <div class="container">
         <div class="section-intro">
-          <span class="kicker">How Luma Studio Works</span>
-          <h2 class="title-lg" id="explore-heading">Clear services, clear packages, and complete transparency.</h2>
-          <p class="subtitle">
-            Every client receives a personal shareable dashboard link showing live progress, approvals, and files for the exact package they chose.
-          </p>
+          <span class="kicker">Everything In One Place</span>
+          <h2 class="title-lg" id="explore-heading">Transparent work, measurable leads, zero fluff.</h2>
         </div>
 
         <div class="services-grid">
           <a href="services.html" data-internal-nav class="service-card" id="card-services">
             <div>
-              <span class="service-card__num">Page 02 · Services</span>
-              <h3>Websites, Branding &amp; Smart Tools</h3>
-              <p>Explore every service we offer—from 3D-enhanced websites and online booking to menus, branding, and 24/7 customer replies.</p>
+              <span class="service-card__num">02 · Services</span>
+              <h3>3D Websites, Branding &amp; Lead Engines</h3>
+              <p>See every service we craft for your industry—websites, online booking &amp; menus, branding, and 24/7 customer replies.</p>
             </div>
             <span class="service-card__link">Explore Services &rarr;</span>
           </a>
 
           <a href="packages.html" data-internal-nav class="service-card" id="card-packages">
             <div>
-              <span class="service-card__num">Page 03 · Packages</span>
-              <h3>3 Simple Packages</h3>
-              <p>Compare Starter, Growth, and Complete Partner tiers with clear deliverables, timelines, and zero hidden surprises.</p>
+              <span class="service-card__num">03 · Lead Calculator &amp; Plans</span>
+              <h3>3 Clear Packages + Full Estimator</h3>
+              <p>Compare Starter, Growth, and Complete Partner plans in ₹ INR or $ USD with exact deliverables and timelines.</p>
             </div>
             <span class="service-card__link">Compare Packages &rarr;</span>
           </a>
 
           <a href="client-dashboard.html?package=growth" data-internal-nav class="service-card" id="card-dashboard">
             <div>
-              <span class="service-card__num">Page 04 · Client Dashboard</span>
-              <h3>Live Shareable Client Work Tracker</h3>
-              <p>Give every client a private link where they can see completed work, active tasks, shared files, and approve designs according to their package.</p>
+              <span class="service-card__num">04 · Client Dashboard</span>
+              <h3>Shareable Live Client Work &amp; Lead Tracker</h3>
+              <p>Send every client a private link showing their monthly lead performance, completed tasks, approvals, and files for their package.</p>
             </div>
             <span class="service-card__link">Open Client Dashboard &rarr;</span>
           </a>
 
           <a href="contact.html" data-internal-nav class="service-card" id="card-contact">
             <div>
-              <span class="service-card__num">Page 05 · Get Started</span>
-              <h3>Start Your Project</h3>
-              <p>Pick your industry and package, tell us about your business, and instantly generate a preview link to your future Client Dashboard.</p>
+              <span class="service-card__num">05 · Get Started</span>
+              <h3>Lock Your Budget &amp; Start</h3>
+              <p>Share your business details and budget to get a custom plan and an instant shareable Client Dashboard link.</p>
             </div>
-            <span class="service-card__link">Start a Conversation &rarr;</span>
+            <span class="service-card__link">Start a Project &rarr;</span>
           </a>
         </div>
       </div>
@@ -143,9 +172,11 @@
   <script type="module">
     import { initShell, renderInlineIndustryPicker, getIndustry, onIndustryChange } from './js/shell.js';
     import { mountHomeScene } from './js/engine3d.js';
+    import { mountLeadCalculator } from './js/lead-calculator.js';
 
     initShell('home');
     renderInlineIndustryPicker('inline-industry-picker');
+    mountLeadCalculator('home-lead-calculator');
 
     const home3d = mountHomeScene(document.getElementById('home-canvas'), getIndustry());
 

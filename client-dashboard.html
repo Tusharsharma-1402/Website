@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Client Work Dashboard — Luma Studio</title>
-  <meta name="description" content="Live shareable Client Dashboard where Luma Studio clients track every deliverable, approval, timeline update, and shared file according to their active package." />
+  <title>Client Work &amp; Lead Dashboard — Luma Studio</title>
+  <meta name="description" content="Live shareable Client Dashboard where Luma Studio clients track every package deliverable, monthly leads generated from their budget, design approvals, and shared files." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
@@ -23,7 +23,7 @@
             <span class="kicker" id="dash-kicker">Client Work Dashboard · Growth Package</span>
             <h1 class="title-xl" id="dash-client-heading">Meridian Academy</h1>
             <p class="subtitle" style="margin-top:0.55rem;" id="dash-subtitle">
-              Track every deliverable, live progress update, design approval, and shared file included in your active Luma Studio package.
+              Track live project deliverables, monthly leads generated from your budget, design approvals, and shared files—all in one link.
             </p>
           </div>
           <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
@@ -58,10 +58,15 @@
           <div class="field">
             <label for="dash-package-select">Active Package</label>
             <select id="dash-package-select">
-              <option value="starter">Starter ($1,490)</option>
-              <option value="growth">Growth ($2,950)</option>
-              <option value="complete">Complete Partner ($4,800)</option>
+              <option value="starter">Starter</option>
+              <option value="growth">Growth</option>
+              <option value="complete">Complete Partner</option>
             </select>
+          </div>
+
+          <div class="field">
+            <label for="dash-budget-input">Monthly Ad Budget (<span id="dash-curr-sym">₹</span>)</label>
+            <input type="number" id="dash-budget-input" min="5000" step="5000" value="45000" />
           </div>
 
           <button type="button" class="btn btn--soft" id="apply-client-link-btn" style="height:46px;">
@@ -71,21 +76,47 @@
       </div>
     </section>
 
-    <!-- LIVE PACKAGE OVERVIEW + 3D PROGRESS RING -->
+    <!-- LIVE PACKAGE OVERVIEW + LEADS TRACKER + 3D PROGRESS RING -->
     <section class="section section--tight" aria-label="Project Status Overview">
       <div class="container">
         <div class="dash-grid">
-          <!-- LEFT COLUMN: DELIVERABLES SCOPED TO ACTIVE PACKAGE -->
+          <!-- LEFT COLUMN: LEADS + DELIVERABLES -->
           <div style="display:flex; flex-direction:column; gap:1.5rem;">
+            <!-- LIVE MONTHLY LEADS & BUDGET CARD -->
+            <div class="card" style="background:linear-gradient(155deg, #ffffff 0%, var(--accent-soft) 100%); border-color:var(--accent-border);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem;">
+                <div>
+                  <span class="kicker" style="margin-bottom:0.35rem;">Live Lead Performance · This Month</span>
+                  <h2 class="title-md" id="dash-leads-headline">Projected Monthly Lead Pace</h2>
+                </div>
+                <span class="status-pill status-pill--completed" id="dash-budget-pill">Budget: ₹45,000/mo</span>
+              </div>
+
+              <div class="lead-kpi-grid" style="margin-top:1.1rem;">
+                <div class="lead-kpi-box">
+                  <strong id="dash-leads-target" style="color:var(--accent-deep);">174 – 242</strong>
+                  <span id="dash-leads-unit">Monthly Leads Target</span>
+                </div>
+                <div class="lead-kpi-box">
+                  <strong id="dash-leads-live">148</strong>
+                  <span>Captured So Far (Month-to-Date)</span>
+                </div>
+                <div class="lead-kpi-box">
+                  <strong id="dash-leads-cpl">₹210</strong>
+                  <span>Actual Avg Cost Per Lead</span>
+                </div>
+              </div>
+            </div>
+
             <!-- SUMMARY PROGRESS CARD -->
             <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
                 <div>
                   <span class="kicker" id="summary-pkg-pill">Active Package: Growth</span>
-                  <h2 class="title-md" id="summary-status-title">Work is moving smoothly on schedule</h2>
-                  <p class="small-muted" style="margin-top:0.25rem;" id="summary-counts">3 completed · 2 in progress · 2 scheduled</p>
+                  <h2 class="title-md" id="summary-status-title">Package deliverables on schedule</h2>
+                  <p class="small-muted" style="margin-top:0.25rem;" id="summary-counts">3 completed · 2 in progress · 2 upcoming</p>
                 </div>
-                <strong id="summary-percent" style="font-size:2rem; color:var(--accent-deep); line-height:1;">43%</strong>
+                <strong id="summary-percent" style="font-family:var(--font-display); font-size:2.1rem; color:var(--accent-deep); line-height:1;">43%</strong>
               </div>
               <div class="dash-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="dash-progress-aria">
                 <div class="dash-progress-fill" id="dash-progress-fill" style="width:43%;"></div>
@@ -115,7 +146,7 @@
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
                 <div>
                   <h3 class="title-md" style="font-size:1.25rem;">Available if You Upgrade Later</h3>
-                  <p class="small-muted">Extra work items unlocked in higher packages—never charged unless you ask.</p>
+                  <p class="small-muted">Extra work items unlocked in higher packages—never added unless you request them.</p>
                 </div>
                 <a href="packages.html" data-internal-nav class="btn btn--soft" style="padding:0.55rem 1rem; font-size:0.82rem;">
                   Compare Packages
@@ -125,10 +156,10 @@
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: 3D RING + APPROVALS + FILES -->
+          <!-- RIGHT COLUMN: VIVID 3D RING + APPROVALS + FILES -->
           <div style="display:flex; flex-direction:column; gap:1.5rem;">
             <!-- 3D PROGRESS RING -->
-            <div class="stage-box" id="dash-3d-ring" style="min-height:270px;" aria-label="3D live project progress indicator">
+            <div class="stage-box" id="dash-3d-ring" style="min-height:275px;" aria-label="3D live project progress indicator">
               <div class="stage-bar-top">
                 <span class="soft-badge" id="ring-pkg-badge">Growth Plan</span>
                 <span class="soft-badge" id="ring-timeline-badge">4–5 Weeks</span>
@@ -160,31 +191,26 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { INDUSTRIES, PACKAGES, getDashboardDeliverables } from './js/data.js';
-    import { initShell, getIndustry, setIndustry, onIndustryChange, showToast } from './js/shell.js';
+    import { PACKAGES, CURRENCIES, getDashboardDeliverables, getPackagePrice, calculateLeadForecast } from './js/data.js';
+    import { initShell, getIndustry, setIndustry, onIndustryChange, getCurrency, showToast } from './js/shell.js';
     import { mountProgressRingScene } from './js/engine3d.js';
 
     initShell('dashboard');
 
     const params = new URLSearchParams(window.location.search);
     let activePackageId = PACKAGES[params.get('package')] ? params.get('package') : 'growth';
+    let activeCurrency = CURRENCIES[params.get('currency')] ? params.get('currency') : getCurrency();
+    let activeBudget = Number(params.get('budget')) || CURRENCIES[activeCurrency].defaultBudget;
     let customClientName = params.get('client') || '';
     let isClientView = params.get('view') === 'client';
     let statusFilter = 'all';
 
-    // Load saved approval responses from localStorage
-    const APPROVAL_KEY = 'luma_client_approvals_v1';
+    const APPROVAL_KEY = 'luma_client_approvals_v2';
     function loadApprovalsMap() {
-      try {
-        return JSON.parse(localStorage.getItem(APPROVAL_KEY) || '{}');
-      } catch (_) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(APPROVAL_KEY) || '{}'); } catch (_) { return {}; }
     }
     function saveApprovalsMap(map) {
-      try {
-        localStorage.setItem(APPROVAL_KEY, JSON.stringify(map));
-      } catch (_) {}
+      try { localStorage.setItem(APPROVAL_KEY, JSON.stringify(map)); } catch (_) {}
     }
 
     const ring3d = mountProgressRingScene(document.getElementById('dash-3d-ring'), getIndustry().accentHex, 50);
@@ -194,13 +220,11 @@
       const url = new URL(window.location.href);
       url.searchParams.set('industry', ind.id);
       url.searchParams.set('package', activePackageId);
-      const displayName = customClientName.trim() || ind.sampleClient;
-      url.searchParams.set('client', displayName);
-      if (isClientView) {
-        url.searchParams.set('view', 'client');
-      } else {
-        url.searchParams.delete('view');
-      }
+      url.searchParams.set('budget', String(activeBudget));
+      url.searchParams.set('currency', activeCurrency);
+      url.searchParams.set('client', customClientName.trim() || ind.sampleClient);
+      if (isClientView) url.searchParams.set('view', 'client');
+      else url.searchParams.delete('view');
       window.history.replaceState({}, '', url.toString());
     }
 
@@ -209,35 +233,47 @@
       const url = new URL(window.location.href);
       url.searchParams.set('industry', ind.id);
       url.searchParams.set('package', activePackageId);
+      url.searchParams.set('budget', String(activeBudget));
+      url.searchParams.set('currency', activeCurrency);
       url.searchParams.set('client', customClientName.trim() || ind.sampleClient);
       url.searchParams.set('view', 'client');
       return url.toString();
     }
 
-    const STATUS_LABELS = {
-      completed: 'Completed',
-      in_progress: 'In Progress',
-      scheduled: 'Scheduled'
-    };
+    const STATUS_LABELS = { completed: 'Completed', in_progress: 'In Progress', scheduled: 'Scheduled' };
 
     function renderDashboard() {
       const ind = getIndustry();
       const pkg = PACKAGES[activePackageId];
+      const cur = CURRENCIES[activeCurrency];
       const clientTitle = customClientName.trim() || ind.sampleClient;
       const { items, locked } = getDashboardDeliverables(ind.id, activePackageId);
 
-      // Update toolbar controls
-      const toolbar = document.getElementById('studio-link-toolbar');
-      toolbar.hidden = isClientView;
+      // Lead forecast tied to active budget & industry
+      const forecast = calculateLeadForecast(ind.id, activeBudget, activeCurrency, 'balanced');
+      const liveMtdLeads = Math.max(4, Math.round(forecast.midLeads * 0.72));
+      const actualCpl = cur.format(Math.max(30, forecast.cplDisplay * 0.94));
+
+      document.getElementById('dash-budget-pill').textContent = `Budget: ${forecast.budgetFormatted}/mo`;
+      document.getElementById('dash-leads-headline').textContent = `${ind.leadBenchmarks.leadUnit} · On Track`;
+      document.getElementById('dash-leads-target').textContent = `${forecast.minLeads} – ${forecast.maxLeads}`;
+      document.getElementById('dash-leads-unit').textContent = `Monthly ${ind.leadBenchmarks.leadUnit} Target`;
+      document.getElementById('dash-leads-live').textContent = String(liveMtdLeads);
+      document.getElementById('dash-leads-cpl').textContent = actualCpl;
+
+      // Toolbar controls
+      document.getElementById('studio-link-toolbar').hidden = isClientView;
       document.getElementById('toggle-client-view-btn').textContent = isClientView ? 'Show Link Builder' : 'Preview as Client';
       document.getElementById('dash-client-input').value = clientTitle;
       document.getElementById('dash-industry-select').value = ind.id;
       document.getElementById('dash-package-select').value = activePackageId;
+      document.getElementById('dash-budget-input').value = String(activeBudget);
+      document.getElementById('dash-curr-sym').textContent = cur.symbol;
 
-      // Update Headings
+      // Headings
       document.getElementById('dash-kicker').textContent = `${ind.name} · ${pkg.name} Package`;
       document.getElementById('dash-client-heading').textContent = clientTitle;
-      document.getElementById('summary-pkg-pill').textContent = `Active Package: ${pkg.name} (${pkg.price})`;
+      document.getElementById('summary-pkg-pill').textContent = `Active Package: ${pkg.name} (${getPackagePrice(activePackageId, activeCurrency)})`;
       document.getElementById('deliverables-sub').textContent = `All ${items.length} work items included in your ${pkg.name} package for ${ind.name}`;
       document.getElementById('ring-pkg-badge').textContent = `${pkg.name} Plan`;
       document.getElementById('ring-timeline-badge').textContent = pkg.timeline;
@@ -256,7 +292,7 @@
 
       ring3d.update(ind.accentHex, weightedPct);
 
-      // Render deliverables list with filter
+      // Deliverables
       const filtered = statusFilter === 'all' ? items : items.filter((i) => i.status === statusFilter);
       const delivContainer = document.getElementById('dash-deliverables-list');
       delivContainer.innerHTML = filtered.length
@@ -277,7 +313,7 @@
             .join('')
         : `<p class="small-muted" style="padding:0.75rem 0;">No tasks in this filter right now.</p>`;
 
-      // Render locked upgrade preview items
+      // Locked upgrade items
       const upgradeCard = document.getElementById('upgrade-preview-card');
       if (locked.length === 0) {
         upgradeCard.hidden = true;
@@ -299,7 +335,7 @@
           .join('');
       }
 
-      // Render approvals
+      // Approvals
       const savedMap = loadApprovalsMap();
       const approvalsList = document.getElementById('dash-approvals-list');
       approvalsList.innerHTML = ind.approvals
@@ -343,12 +379,12 @@
           const map = loadApprovalsMap();
           map[btn.getAttribute('data-tweak')] = 'tweak';
           saveApprovalsMap(map);
-          showToast('Edit note logged — our designer will follow up');
+          showToast('Edit request saved — our designer will follow up');
           renderDashboard();
         });
       });
 
-      // Render shared files unlocked for active package
+      // Shared Files
       document.getElementById('dash-files-list').innerHTML = pkg.sharedFiles
         .map(
           (f, idx) => `
@@ -374,7 +410,6 @@
       syncUrlParams();
     }
 
-    // Filter buttons
     document.querySelectorAll('[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         statusFilter = btn.getAttribute('data-filter');
@@ -384,14 +419,13 @@
       });
     });
 
-    // Studio Link Builder controls
     document.getElementById('apply-client-link-btn')?.addEventListener('click', () => {
       customClientName = document.getElementById('dash-client-input').value.trim();
       activePackageId = document.getElementById('dash-package-select').value;
+      const enteredBudget = Number(document.getElementById('dash-budget-input').value);
+      if (enteredBudget > 0) activeBudget = enteredBudget;
       const chosenInd = document.getElementById('dash-industry-select').value;
-      if (chosenInd !== getIndustry().id) {
-        setIndustry(chosenInd, { silent: true });
-      }
+      if (chosenInd !== getIndustry().id) setIndustry(chosenInd, { silent: true });
       renderDashboard();
       showToast('Client dashboard preview updated');
     });

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Get Started — Luma Studio</title>
-  <meta name="description" content="Choose your industry and package with Luma Studio, send your project details, and instantly receive a preview link to your live Client Dashboard." />
+  <meta name="description" content="Choose your industry, monthly lead budget, and package with Luma Studio, and immediately generate a personalized shareable Client Dashboard link." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
@@ -15,13 +15,13 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.2rem, 5vh, 3.8rem)); padding-bottom: 1.5rem;">
+    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.2rem, 5vh, 3.6rem)); padding-bottom: 1.5rem;">
       <div class="container">
-        <div style="max-width:650px;">
+        <div style="max-width:670px;">
           <span class="kicker" id="contact-kicker">Get Started · Education</span>
-          <h1 class="title-xl">Let's create something <span class="sweet-serif">wonderful together.</span></h1>
+          <h1 class="title-xl">Lock your <span class="sweet-serif">lead plan</span> &amp; launch fast.</h1>
           <p class="subtitle" style="margin-top:0.85rem;">
-            Pick your industry and package below, tell us your business name, and we'll also create an instant preview link to your personal Client Work Dashboard.
+            Share your business name, monthly lead budget, and preferred package below—we'll create an instant shareable preview of your live Client Dashboard.
           </p>
         </div>
 
@@ -32,6 +32,14 @@
     <section class="section section--tight" aria-label="Project inquiry form">
       <div class="container">
         <div class="card">
+          <div style="padding:0.95rem 1.2rem; margin-bottom:1.5rem; border-radius:16px; background:var(--accent-soft); border:1px solid var(--accent-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <div>
+              <div class="small-muted" style="font-size:0.76rem; font-weight:700; color:var(--accent-deep);">Attached Lead Forecast</div>
+              <div id="contact-forecast-banner" style="font-size:0.95rem; font-weight:700; color:var(--ink-primary); margin-top:0.15rem;"></div>
+            </div>
+            <a href="packages.html" data-internal-nav class="soft-badge">Adjust in Calculator</a>
+          </div>
+
           <form class="simple-form" id="contact-form" novalidate>
             <div class="field">
               <label for="client-name">Your Name</label>
@@ -49,28 +57,33 @@
             </div>
 
             <div class="field">
-              <label for="client-package">Which package fits best?</label>
+              <label for="client-budget">Monthly Lead Budget (<span id="contact-curr-sym">₹</span>)</label>
+              <input type="number" id="client-budget" name="budget" min="5000" step="5000" value="45000" required />
+            </div>
+
+            <div class="field field--full">
+              <label for="client-package">Preferred Studio Package</label>
               <select id="client-package" name="package">
-                <option value="starter">Starter — $1,490 (2–3 Weeks)</option>
-                <option value="growth" selected>Growth — $2,950 (4–5 Weeks · Most Popular)</option>
-                <option value="complete">Complete Partner — $4,800 (6–7 Weeks + Care)</option>
+                <option value="starter">Starter — Modern Website &amp; Live Dashboard</option>
+                <option value="growth" selected>Growth — Website, Booking, Brand Kit &amp; 24/7 Helper</option>
+                <option value="complete">Complete Partner — Full Website + Managed Lead Engine</option>
               </select>
             </div>
 
             <div class="field field--full">
-              <label for="client-notes">Tell us a little about what you'd like built (optional)</label>
-              <textarea id="client-notes" name="notes" placeholder="Share your goals, website ideas, or any questions..."></textarea>
+              <label for="client-notes">Tell us a little about your goals (optional)</label>
+              <textarea id="client-notes" name="notes" placeholder="Share your target location, services, or timeline..."></textarea>
             </div>
 
             <div class="field field--full" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.25rem;">
-              <span class="small-muted" id="form-status">We reply warmly within 24 hours with a clear plan.</span>
-              <button type="submit" class="btn btn--primary" id="submit-project-btn">Start Project &amp; Generate Dashboard Link &rarr;</button>
+              <span class="small-muted" id="form-status">We reply within 24 hours with a tailored roadmap.</span>
+              <button type="submit" class="btn btn--primary" id="submit-project-btn">Start Project &amp; Open Dashboard &rarr;</button>
             </div>
           </form>
 
           <div id="contact-confirmation" hidden style="padding:1rem 0;">
-            <span class="kicker">Project Request Received</span>
-            <h2 class="title-md" style="margin-top:0.3rem;">Thank you! Your Client Dashboard preview is ready.</h2>
+            <span class="kicker">Project Request Logged</span>
+            <h2 class="title-md" style="margin-top:0.3rem;">Thank you! Your Client Work &amp; Lead Dashboard is ready.</h2>
             <p class="subtitle" id="confirmation-text" style="margin-top:0.6rem;"></p>
             <div style="margin-top:1.35rem; display:flex; gap:0.85rem; flex-wrap:wrap;">
               <a href="client-dashboard.html" class="btn btn--primary" id="generated-dashboard-link">
@@ -87,22 +100,33 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { PACKAGES } from './js/data.js';
-    import { initShell, renderInlineIndustryPicker, getIndustry, onIndustryChange, showToast } from './js/shell.js';
+    import { PACKAGES, CURRENCIES, calculateLeadForecast } from './js/data.js';
+    import { initShell, renderInlineIndustryPicker, getIndustry, onIndustryChange, getCurrency, showToast } from './js/shell.js';
 
     initShell('contact');
     renderInlineIndustryPicker('contact-industry-picker');
 
-    // Pre-select package if linked from Packages page
     const params = new URLSearchParams(window.location.search);
-    const prePkg = params.get('package');
-    if (prePkg && PACKAGES[prePkg]) {
-      document.getElementById('client-package').value = prePkg;
+    const activeCurr = CURRENCIES[params.get('currency')] ? params.get('currency') : getCurrency();
+    const budgetInput = document.getElementById('client-budget');
+    const pkgSelect = document.getElementById('client-package');
+
+    document.getElementById('contact-curr-sym').textContent = CURRENCIES[activeCurr].symbol;
+    budgetInput.value = String(Number(params.get('budget')) || CURRENCIES[activeCurr].defaultBudget);
+    if (params.get('package') && PACKAGES[params.get('package')]) {
+      pkgSelect.value = params.get('package');
     }
 
-    function hydrate(ind) {
+    function updateForecastBanner() {
+      const ind = getIndustry();
+      const budget = Math.max(CURRENCIES[activeCurr].minBudget, Number(budgetInput.value) || CURRENCIES[activeCurr].defaultBudget);
+      const f = calculateLeadForecast(ind.id, budget, activeCurr, 'balanced');
       document.getElementById('contact-kicker').textContent = `Get Started · ${ind.name}`;
+      document.getElementById('contact-forecast-banner').textContent =
+        `${ind.name} at ${f.budgetFormatted}/mo → Est. ${f.minLeads}–${f.maxLeads} ${ind.leadBenchmarks.leadUnit} (~${f.conversions} ${ind.leadBenchmarks.conversionUnit})`;
     }
+
+    budgetInput.addEventListener('input', updateForecastBanner);
 
     const form = document.getElementById('contact-form');
     const confirmBox = document.getElementById('contact-confirmation');
@@ -113,7 +137,8 @@
       const name = document.getElementById('client-name').value.trim();
       const org = document.getElementById('client-org').value.trim();
       const email = document.getElementById('client-email').value.trim();
-      const pkgId = document.getElementById('client-package').value;
+      const budget = Number(budgetInput.value) || CURRENCIES[activeCurr].defaultBudget;
+      const pkgId = pkgSelect.value;
 
       if (!name || !org || !email || !email.includes('@')) {
         statusEl.textContent = 'Please add your name, business name, and a valid email address.';
@@ -123,26 +148,29 @@
 
       const ind = getIndustry();
       const pkg = PACKAGES[pkgId];
-      const dashHref = `client-dashboard.html?industry=${ind.id}&package=${pkgId}&client=${encodeURIComponent(org)}&view=client`;
+      const f = calculateLeadForecast(ind.id, budget, activeCurr, 'balanced');
+      const dashHref = `client-dashboard.html?industry=${ind.id}&package=${pkgId}&budget=${budget}&currency=${activeCurr}&client=${encodeURIComponent(org)}&view=client`;
 
       form.hidden = true;
       confirmBox.hidden = false;
       document.getElementById('confirmation-text').textContent =
-        `Hi ${name}, we've logged your ${pkg.name} inquiry for ${org} (${ind.name}) and will write to ${email} within 24 hours. Click below to open your personal shareable Client Dashboard link.`;
+        `Hi ${name}, we've logged your ${pkg.name} plan for ${org} (${ind.name}, ${f.budgetFormatted}/mo targeting ${f.minLeads}–${f.maxLeads} monthly leads) and will write to ${email}. Open your live Client Dashboard link below.`;
       document.getElementById('generated-dashboard-link').setAttribute('href', dashHref);
       showToast('Project logged & personal dashboard link generated');
     });
 
     document.getElementById('reset-form-btn')?.addEventListener('click', () => {
       form.reset();
-      statusEl.textContent = 'We reply warmly within 24 hours with a clear plan.';
+      budgetInput.value = String(CURRENCIES[activeCurr].defaultBudget);
+      statusEl.textContent = 'We reply within 24 hours with a tailored roadmap.';
       statusEl.style.color = '';
       confirmBox.hidden = true;
       form.hidden = false;
+      updateForecastBanner();
     });
 
-    hydrate(getIndustry());
-    onIndustryChange(hydrate);
+    updateForecastBanner();
+    onIndustryChange(updateForecastBanner);
   </script>
 </body>
 </html>

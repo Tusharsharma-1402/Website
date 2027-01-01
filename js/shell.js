@@ -1,30 +1,31 @@
 /**
- * Luma Studio — Shared Navigation, Industry Picker & Persistence
+ * Luma Studio — Shared Navigation, Industry Picker, Currency State & Persistence
  */
 
-import { INDUSTRIES, INDUSTRY_ORDER } from './data.js';
+import { INDUSTRIES, INDUSTRY_ORDER, CURRENCIES } from './data.js';
 
 const STORAGE_KEY = 'luma_active_industry';
+const CURRENCY_KEY = 'luma_active_currency';
 
 const NAV_PAGES = [
   { id: 'home', label: 'Home', href: 'index.html' },
   { id: 'services', label: 'Services', href: 'services.html' },
-  { id: 'packages', label: 'Packages', href: 'packages.html' },
+  { id: 'packages', label: 'Lead Calculator & Plans', href: 'packages.html' },
   { id: 'dashboard', label: 'Client Dashboard', href: 'client-dashboard.html' },
   { id: 'contact', label: 'Get Started', href: 'contact.html' }
 ];
 
 let currentIndustryId = resolveInitialIndustry();
-const listeners = new Set();
+let currentCurrency = resolveInitialCurrency();
+const industryListeners = new Set();
+const currencyListeners = new Set();
 let toastTimer = null;
 
 function resolveInitialIndustry() {
   const params = new URLSearchParams(window.location.search);
   const fromUrl = params.get('industry');
   if (fromUrl && INDUSTRIES[fromUrl]) {
-    try {
-      localStorage.setItem(STORAGE_KEY, fromUrl);
-    } catch (_) {}
+    try { localStorage.setItem(STORAGE_KEY, fromUrl); } catch (_) {}
     return fromUrl;
   }
   try {
@@ -34,8 +35,38 @@ function resolveInitialIndustry() {
   return 'education';
 }
 
+function resolveInitialCurrency() {
+  const params = new URLSearchParams(window.location.search);
+  const fromUrl = params.get('currency');
+  if (fromUrl && CURRENCIES[fromUrl]) {
+    try { localStorage.setItem(CURRENCY_KEY, fromUrl); } catch (_) {}
+    return fromUrl;
+  }
+  try {
+    const stored = localStorage.getItem(CURRENCY_KEY);
+    if (stored && CURRENCIES[stored]) return stored;
+  } catch (_) {}
+  return 'INR';
+}
+
 export function getIndustry() {
   return INDUSTRIES[currentIndustryId];
+}
+
+export function getCurrency() {
+  return currentCurrency;
+}
+
+export function setCurrency(code) {
+  if (!CURRENCIES[code] || code === currentCurrency) return;
+  currentCurrency = code;
+  try { localStorage.setItem(CURRENCY_KEY, code); } catch (_) {}
+  currencyListeners.forEach((fn) => fn(code));
+}
+
+export function onCurrencyChange(fn) {
+  currencyListeners.add(fn);
+  return () => currencyListeners.delete(fn);
 }
 
 export function setIndustry(id, { silent = false } = {}) {
@@ -44,9 +75,7 @@ export function setIndustry(id, { silent = false } = {}) {
   currentIndustryId = id;
   document.documentElement.setAttribute('data-industry', id);
 
-  try {
-    localStorage.setItem(STORAGE_KEY, id);
-  } catch (_) {}
+  try { localStorage.setItem(STORAGE_KEY, id); } catch (_) {}
 
   try {
     const url = new URL(window.location.href);
@@ -55,16 +84,16 @@ export function setIndustry(id, { silent = false } = {}) {
   } catch (_) {}
 
   syncIndustryUI();
-  listeners.forEach((fn) => fn(INDUSTRIES[id], id));
+  industryListeners.forEach((fn) => fn(INDUSTRIES[id], id));
 
   if (changed && !silent) {
-    showToast(`Showing services for ${INDUSTRIES[id].name}`);
+    showToast(`Personalizing site & lead benchmarks for ${INDUSTRIES[id].name}`);
   }
 }
 
 export function onIndustryChange(fn) {
-  listeners.add(fn);
-  return () => listeners.delete(fn);
+  industryListeners.add(fn);
+  return () => industryListeners.delete(fn);
 }
 
 export function showToast(message) {
@@ -99,10 +128,11 @@ function syncIndustryUI() {
   document.querySelectorAll('a[data-internal-nav]').forEach((a) => {
     const rawHref = a.getAttribute('data-base-href') || a.getAttribute('href');
     a.setAttribute('data-base-href', rawHref);
-    const [path, existingQuery] = rawHref.split('?');
+    const [pathAndQuery, hash] = rawHref.split('#');
+    const [path, existingQuery] = pathAndQuery.split('?');
     const qp = new URLSearchParams(existingQuery || '');
     qp.set('industry', currentIndustryId);
-    a.setAttribute('href', `${path}?${qp.toString()}`);
+    a.setAttribute('href', `${path}?${qp.toString()}${hash ? '#' + hash : ''}`);
   });
 }
 
@@ -117,8 +147,8 @@ function renderHeader(activePageId) {
       <a href="index.html" class="brand-link" data-internal-nav aria-label="Luma Studio Home">
         <span class="brand-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="8.5" stroke="var(--accent)" stroke-width="1.9"/>
-            <circle cx="12" cy="12" r="3.6" fill="var(--accent)"/>
+            <circle cx="12" cy="12" r="8" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3.4" fill="#ffffff"/>
           </svg>
         </span>
         <span class="brand-name">Luma</span>
@@ -140,13 +170,13 @@ function renderHeader(activePageId) {
           <span class="sector-dot" aria-hidden="true"></span>
           <span data-sector-value>${ind.name}</span>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
 
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M2.5 5.5H15.5M2.5 12.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M2.5 5.5H15.5M2.5 12.5H15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
@@ -196,7 +226,7 @@ function renderSectorModal() {
         <div>
           <span class="kicker">Choose Your Industry</span>
           <h2 class="title-md" id="sector-modal-title">What kind of business do you run?</h2>
-          <p class="small-muted" style="margin-top:0.35rem;">All services, packages, and the live Client Dashboard preview update for your sector.</p>
+          <p class="small-muted" style="margin-top:0.35rem;">Lead calculator benchmarks, services, packages, and the Client Dashboard adapt immediately.</p>
         </div>
         <button type="button" class="modal-close" id="sector-modal-close" aria-label="Close">&times;</button>
       </div>
@@ -254,8 +284,8 @@ export function renderInlineIndustryPicker(containerId) {
   host.innerHTML = `
     <div class="industry-picker" role="region" aria-label="Choose your industry">
       <div class="industry-picker__head">
-        <span class="industry-picker__label">Pick your industry to personalize the site</span>
-        <span class="small-muted">Services, packages, and client dashboard previews update automatically</span>
+        <span class="industry-picker__label">Pick your industry to personalize services &amp; lead projections</span>
+        <span class="small-muted">Your selection stays saved across all 5 pages</span>
       </div>
       <div class="industry-buttons">
         ${INDUSTRY_ORDER.map((id) => {
@@ -291,15 +321,15 @@ function renderFooter() {
           <div class="brand-link" style="margin-bottom:0.75rem;">
             <span class="brand-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="8.5" stroke="var(--accent)" stroke-width="1.9"/>
-                <circle cx="12" cy="12" r="3.6" fill="var(--accent)"/>
+                <circle cx="12" cy="12" r="8" stroke="#ffffff" stroke-width="2"/>
+                <circle cx="12" cy="12" r="3.4" fill="#ffffff"/>
               </svg>
             </span>
             <span class="brand-name">Luma</span>
             <span class="brand-tag">Studio</span>
           </div>
-          <p class="small-muted" style="max-width:34ch; line-height:1.65;">
-            Bright, modern websites, brand design, smart tools, and a live Client Dashboard so every client can track their package work in real time.
+          <p class="small-muted" style="max-width:36ch; line-height:1.65;">
+            Modern 3D-enhanced websites, transparent lead generation, and a live Client Dashboard so every client tracks their package work and monthly leads in real time.
           </p>
         </div>
 

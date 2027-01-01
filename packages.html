@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Packages &amp; Pricing — Luma Studio</title>
-  <meta name="description" content="Compare Luma Studio's Starter, Growth, and Complete Partner packages and preview the live Client Dashboard included with each tier." />
+  <title>Lead Calculator &amp; Packages — Luma Studio</title>
+  <meta name="description" content="Calculate how many monthly leads your budget can generate across Education, Hospitality, Cafés, Healthcare, Retail, and Real Estate, and compare Luma Studio's 3 transparent packages." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
@@ -15,14 +15,14 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.2rem, 5vh, 3.8rem)); padding-bottom: 1.5rem;">
+    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.2rem, 5vh, 3.6rem)); padding-bottom: 1.5rem;">
       <div class="container">
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem;">
-          <div style="max-width:660px;">
-            <span class="kicker" id="pkg-kicker">Packages · Education</span>
-            <h1 class="title-xl">Simple packages with <span class="sweet-serif">zero guesswork.</span></h1>
+          <div style="max-width:690px;">
+            <span class="kicker" id="pkg-kicker">Lead Calculator &amp; Plans · Education</span>
+            <h1 class="title-xl">Forecast <span class="sweet-serif">your leads</span> &amp; pick your plan.</h1>
             <p class="subtitle" style="margin-top:0.85rem;">
-              Every package includes your own shareable Client Dashboard link so you can see every completed item, live update, and file in real time.
+              Adjust your monthly budget below to estimate inquiries, bookings, and cost per lead for <strong data-sector-value>Education</strong>—then choose the package that matches your goals.
             </p>
           </div>
           <button type="button" class="btn btn--secondary" id="pkg-switch-btn">
@@ -32,15 +32,27 @@
       </div>
     </section>
 
-    <!-- 3 CLEAR PACKAGES -->
-    <section class="section section--tight" aria-label="Service Packages">
+    <!-- FULL BUDGET-TO-LEADS CALCULATOR -->
+    <section class="section section--tight" aria-label="Budget to Leads Calculator">
       <div class="container">
+        <div id="packages-lead-calculator"></div>
+      </div>
+    </section>
+
+    <!-- 3 TRANSPARENT PACKAGES -->
+    <section class="section section--tinted" aria-labelledby="plans-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="kicker">Transparent Pricing</span>
+          <h2 class="title-lg" id="plans-heading">Three clear packages—every one includes a live Client Dashboard.</h2>
+        </div>
+
         <div class="pricing-grid" id="pricing-grid"></div>
       </div>
     </section>
 
     <!-- INTERACTIVE 3D PACKAGE LAYERS PREVIEW -->
-    <section class="section section--tinted" aria-label="Interactive 3D Package Comparison">
+    <section class="section" aria-label="Interactive 3D Package Comparison">
       <div class="container">
         <div class="studio-grid">
           <div class="stage-box" id="pkg-3d-stage" style="min-height:400px;" aria-label="3D package tier blocks">
@@ -63,17 +75,17 @@
 
           <aside class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1.25rem;">
             <div>
-              <span class="kicker" id="tier-panel-kicker">What appears in the Client Dashboard</span>
-              <h2 class="title-md" id="tier-panel-title">Growth Package Deliverables</h2>
+              <span class="kicker">Included in Client Dashboard</span>
+              <h2 class="title-md" id="tier-panel-title">Growth Deliverables</h2>
               <p class="small-muted" style="margin-top:0.35rem;" id="tier-panel-sub">
-                When you send a client their Growth link, they see these exact live work items for their industry:
+                When you send a client their Growth link, they see these exact live work items:
               </p>
 
               <ul class="simple-list" id="tier-deliverables-preview"></ul>
             </div>
 
             <a href="contact.html" data-internal-nav class="btn btn--soft" style="width:100%;">
-              Need a custom mix? Ask us directly &rarr;
+              Need a custom plan? Talk to us &rarr;
             </a>
           </aside>
         </div>
@@ -84,17 +96,22 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { PACKAGES, PACKAGE_ORDER, getDashboardDeliverables } from './js/data.js';
-    import { initShell, getIndustry, onIndustryChange, openSectorModal } from './js/shell.js';
+    import { PACKAGES, PACKAGE_ORDER, getDashboardDeliverables, getPackagePrice } from './js/data.js';
+    import { initShell, getIndustry, onIndustryChange, getCurrency, onCurrencyChange, openSectorModal } from './js/shell.js';
     import { mountPackageBlocksScene } from './js/engine3d.js';
+    import { mountLeadCalculator } from './js/lead-calculator.js';
 
     initShell('packages');
     document.getElementById('pkg-switch-btn')?.addEventListener('click', openSectorModal);
 
+    mountLeadCalculator('packages-lead-calculator');
+
     let previewTier = 'growth';
     const blocks3d = mountPackageBlocksScene(document.getElementById('pkg-3d-stage'), 4);
 
-    function renderPricingCards(ind) {
+    function renderPricingCards() {
+      const ind = getIndustry();
+      const curr = getCurrency();
       const grid = document.getElementById('pricing-grid');
       grid.innerHTML = PACKAGE_ORDER.map((id) => {
         const pkg = PACKAGES[id];
@@ -103,9 +120,9 @@
           <article class="pricing-card ${isPopular ? 'is-featured' : ''}" id="pkg-card-${id}">
             <div>
               <span class="service-card__num">${pkg.badge}</span>
-              <h2 class="title-md" style="margin-top:0.8rem;">${pkg.name}</h2>
+              <h3 class="title-md" style="margin-top:0.8rem;">${pkg.name}</h3>
               <div style="display:flex; align-items:baseline; gap:0.6rem; margin-top:0.55rem;">
-                <span class="price-figure">${pkg.price}</span>
+                <span class="price-figure">${getPackagePrice(id, curr)}</span>
                 <span class="small-muted">${pkg.timeline}</span>
               </div>
               <p class="small-muted" style="margin-top:0.65rem; font-size:0.9rem;">${pkg.summary}</p>
@@ -125,10 +142,10 @@
             </div>
 
             <div style="display:flex; flex-direction:column; gap:0.6rem; padding-top:0.5rem;">
-              <a href="client-dashboard.html?industry=${ind.id}&package=${id}" class="btn ${isPopular ? 'btn--primary' : 'btn--soft'}" id="open-dash-${id}" style="width:100%;">
+              <a href="client-dashboard.html?industry=${ind.id}&package=${id}&currency=${curr}" class="btn ${isPopular ? 'btn--primary' : 'btn--soft'}" id="open-dash-${id}" style="width:100%;">
                 Preview ${pkg.name} Dashboard &rarr;
               </a>
-              <a href="contact.html?industry=${ind.id}&package=${id}" class="btn btn--secondary" style="width:100%;">
+              <a href="contact.html?industry=${ind.id}&package=${id}&currency=${curr}" class="btn btn--secondary" style="width:100%;">
                 Choose ${pkg.name}
               </a>
             </div>
@@ -142,7 +159,7 @@
       const pkg = PACKAGES[previewTier];
       const { items } = getDashboardDeliverables(ind.id, previewTier);
 
-      document.getElementById('pkg-kicker').textContent = `Packages · ${ind.name}`;
+      document.getElementById('pkg-kicker').textContent = `Lead Calculator & Plans · ${ind.name}`;
       document.getElementById('pkg-3d-badge').textContent = `Previewing · ${pkg.name} Package`;
       document.getElementById('tier-panel-title').textContent = `${pkg.name} Deliverables for ${ind.name}`;
       document.getElementById('tier-panel-sub').textContent = `When you send a client their ${pkg.name} link, they see these exact live work items for ${ind.name}:`;
@@ -179,13 +196,14 @@
       });
     });
 
-    function hydrate(ind) {
-      renderPricingCards(ind);
+    function hydrate() {
+      renderPricingCards();
       renderTierPreview();
     }
 
-    hydrate(getIndustry());
+    hydrate();
     onIndustryChange(hydrate);
+    onCurrencyChange(hydrate);
   </script>
 </body>
 </html>
