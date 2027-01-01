@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-industry="education">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Started — Luma Studio</title>
+  <meta name="description" content="Choose your industry and package with Luma Studio, send your project details, and instantly receive a preview link to your live Client Dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.2rem, 5vh, 3.8rem)); padding-bottom: 1.5rem;">
+      <div class="container">
+        <div style="max-width:650px;">
+          <span class="kicker" id="contact-kicker">Get Started · Education</span>
+          <h1 class="title-xl">Let's create something <span class="sweet-serif">wonderful together.</span></h1>
+          <p class="subtitle" style="margin-top:0.85rem;">
+            Pick your industry and package below, tell us your business name, and we'll also create an instant preview link to your personal Client Work Dashboard.
+          </p>
+        </div>
+
+        <div id="contact-industry-picker"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Project inquiry form">
+      <div class="container">
+        <div class="card">
+          <form class="simple-form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="client-name">Your Name</label>
+              <input type="text" id="client-name" name="name" placeholder="e.g. Priya Sharma" required />
+            </div>
+
+            <div class="field">
+              <label for="client-org">School, Hotel, Café or Business Name</label>
+              <input type="text" id="client-org" name="organization" placeholder="e.g. Sunbeam Coffee & Bakehouse" required />
+            </div>
+
+            <div class="field">
+              <label for="client-email">Email Address</label>
+              <input type="email" id="client-email" name="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="field">
+              <label for="client-package">Which package fits best?</label>
+              <select id="client-package" name="package">
+                <option value="starter">Starter — $1,490 (2–3 Weeks)</option>
+                <option value="growth" selected>Growth — $2,950 (4–5 Weeks · Most Popular)</option>
+                <option value="complete">Complete Partner — $4,800 (6–7 Weeks + Care)</option>
+              </select>
+            </div>
+
+            <div class="field field--full">
+              <label for="client-notes">Tell us a little about what you'd like built (optional)</label>
+              <textarea id="client-notes" name="notes" placeholder="Share your goals, website ideas, or any questions..."></textarea>
+            </div>
+
+            <div class="field field--full" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.25rem;">
+              <span class="small-muted" id="form-status">We reply warmly within 24 hours with a clear plan.</span>
+              <button type="submit" class="btn btn--primary" id="submit-project-btn">Start Project &amp; Generate Dashboard Link &rarr;</button>
+            </div>
+          </form>
+
+          <div id="contact-confirmation" hidden style="padding:1rem 0;">
+            <span class="kicker">Project Request Received</span>
+            <h2 class="title-md" style="margin-top:0.3rem;">Thank you! Your Client Dashboard preview is ready.</h2>
+            <p class="subtitle" id="confirmation-text" style="margin-top:0.6rem;"></p>
+            <div style="margin-top:1.35rem; display:flex; gap:0.85rem; flex-wrap:wrap;">
+              <a href="client-dashboard.html" class="btn btn--primary" id="generated-dashboard-link">
+                Open Your Live Client Dashboard &rarr;
+              </a>
+              <button type="button" class="btn btn--secondary" id="reset-form-btn">Send Another Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { PACKAGES } from './js/data.js';
+    import { initShell, renderInlineIndustryPicker, getIndustry, onIndustryChange, showToast } from './js/shell.js';
+
+    initShell('contact');
+    renderInlineIndustryPicker('contact-industry-picker');
+
+    // Pre-select package if linked from Packages page
+    const params = new URLSearchParams(window.location.search);
+    const prePkg = params.get('package');
+    if (prePkg && PACKAGES[prePkg]) {
+      document.getElementById('client-package').value = prePkg;
+    }
+
+    function hydrate(ind) {
+      document.getElementById('contact-kicker').textContent = `Get Started · ${ind.name}`;
+    }
+
+    const form = document.getElementById('contact-form');
+    const confirmBox = document.getElementById('contact-confirmation');
+    const statusEl = document.getElementById('form-status');
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const org = document.getElementById('client-org').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const pkgId = document.getElementById('client-package').value;
+
+      if (!name || !org || !email || !email.includes('@')) {
+        statusEl.textContent = 'Please add your name, business name, and a valid email address.';
+        statusEl.style.color = 'var(--accent-deep)';
+        return;
+      }
+
+      const ind = getIndustry();
+      const pkg = PACKAGES[pkgId];
+      const dashHref = `client-dashboard.html?industry=${ind.id}&package=${pkgId}&client=${encodeURIComponent(org)}&view=client`;
+
+      form.hidden = true;
+      confirmBox.hidden = false;
+      document.getElementById('confirmation-text').textContent =
+        `Hi ${name}, we've logged your ${pkg.name} inquiry for ${org} (${ind.name}) and will write to ${email} within 24 hours. Click below to open your personal shareable Client Dashboard link.`;
+      document.getElementById('generated-dashboard-link').setAttribute('href', dashHref);
+      showToast('Project logged & personal dashboard link generated');
+    });
+
+    document.getElementById('reset-form-btn')?.addEventListener('click', () => {
+      form.reset();
+      statusEl.textContent = 'We reply warmly within 24 hours with a clear plan.';
+      statusEl.style.color = '';
+      confirmBox.hidden = true;
+      form.hidden = false;
+    });
+
+    hydrate(getIndustry());
+    onIndustryChange(hydrate);
+  </script>
+</body>
+</html>

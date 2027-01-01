@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-industry="education">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Packages &amp; Pricing — Luma Studio</title>
+  <meta name="description" content="Compare Luma Studio's Starter, Growth, and Complete Partner packages and preview the live Client Dashboard included with each tier." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.2rem, 5vh, 3.8rem)); padding-bottom: 1.5rem;">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem;">
+          <div style="max-width:660px;">
+            <span class="kicker" id="pkg-kicker">Packages · Education</span>
+            <h1 class="title-xl">Simple packages with <span class="sweet-serif">zero guesswork.</span></h1>
+            <p class="subtitle" style="margin-top:0.85rem;">
+              Every package includes your own shareable Client Dashboard link so you can see every completed item, live update, and file in real time.
+            </p>
+          </div>
+          <button type="button" class="btn btn--secondary" id="pkg-switch-btn">
+            Switch Industry (<span data-sector-value>Education</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 CLEAR PACKAGES -->
+    <section class="section section--tight" aria-label="Service Packages">
+      <div class="container">
+        <div class="pricing-grid" id="pricing-grid"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D PACKAGE LAYERS PREVIEW -->
+    <section class="section section--tinted" aria-label="Interactive 3D Package Comparison">
+      <div class="container">
+        <div class="studio-grid">
+          <div class="stage-box" id="pkg-3d-stage" style="min-height:400px;" aria-label="3D package tier blocks">
+            <div class="stage-bar-top">
+              <span class="soft-badge" id="pkg-3d-badge">Previewing · Growth Package</span>
+              <span class="soft-badge">Drag to spin</span>
+            </div>
+
+            <div class="stage-bar-bottom">
+              <div class="pill-switch" role="group" aria-label="Preview package layers">
+                <button type="button" class="pill-switch__btn" data-preview-tier="starter" id="tier-btn-starter">Starter</button>
+                <button type="button" class="pill-switch__btn is-active" data-preview-tier="growth" id="tier-btn-growth">Growth</button>
+                <button type="button" class="pill-switch__btn" data-preview-tier="complete" id="tier-btn-complete">Complete</button>
+              </div>
+              <a href="client-dashboard.html?package=growth" data-internal-nav class="btn btn--primary" id="preview-dash-link" style="padding:0.55rem 1.15rem; font-size:0.82rem;">
+                Open Growth Dashboard &rarr;
+              </a>
+            </div>
+          </div>
+
+          <aside class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1.25rem;">
+            <div>
+              <span class="kicker" id="tier-panel-kicker">What appears in the Client Dashboard</span>
+              <h2 class="title-md" id="tier-panel-title">Growth Package Deliverables</h2>
+              <p class="small-muted" style="margin-top:0.35rem;" id="tier-panel-sub">
+                When you send a client their Growth link, they see these exact live work items for their industry:
+              </p>
+
+              <ul class="simple-list" id="tier-deliverables-preview"></ul>
+            </div>
+
+            <a href="contact.html" data-internal-nav class="btn btn--soft" style="width:100%;">
+              Need a custom mix? Ask us directly &rarr;
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { PACKAGES, PACKAGE_ORDER, getDashboardDeliverables } from './js/data.js';
+    import { initShell, getIndustry, onIndustryChange, openSectorModal } from './js/shell.js';
+    import { mountPackageBlocksScene } from './js/engine3d.js';
+
+    initShell('packages');
+    document.getElementById('pkg-switch-btn')?.addEventListener('click', openSectorModal);
+
+    let previewTier = 'growth';
+    const blocks3d = mountPackageBlocksScene(document.getElementById('pkg-3d-stage'), 4);
+
+    function renderPricingCards(ind) {
+      const grid = document.getElementById('pricing-grid');
+      grid.innerHTML = PACKAGE_ORDER.map((id) => {
+        const pkg = PACKAGES[id];
+        const isPopular = id === 'growth';
+        return `
+          <article class="pricing-card ${isPopular ? 'is-featured' : ''}" id="pkg-card-${id}">
+            <div>
+              <span class="service-card__num">${pkg.badge}</span>
+              <h2 class="title-md" style="margin-top:0.8rem;">${pkg.name}</h2>
+              <div style="display:flex; align-items:baseline; gap:0.6rem; margin-top:0.55rem;">
+                <span class="price-figure">${pkg.price}</span>
+                <span class="small-muted">${pkg.timeline}</span>
+              </div>
+              <p class="small-muted" style="margin-top:0.65rem; font-size:0.9rem;">${pkg.summary}</p>
+
+              <ul class="simple-list" style="margin-top:1.25rem; gap:0.75rem;">
+                ${pkg.features
+                  .map(
+                    (f) => `
+                  <li>
+                    <span class="check-circle" aria-hidden="true">✓</span>
+                    <span style="color:var(--ink-primary); font-size:0.88rem;">${f}</span>
+                  </li>
+                `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:0.6rem; padding-top:0.5rem;">
+              <a href="client-dashboard.html?industry=${ind.id}&package=${id}" class="btn ${isPopular ? 'btn--primary' : 'btn--soft'}" id="open-dash-${id}" style="width:100%;">
+                Preview ${pkg.name} Dashboard &rarr;
+              </a>
+              <a href="contact.html?industry=${ind.id}&package=${id}" class="btn btn--secondary" style="width:100%;">
+                Choose ${pkg.name}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTierPreview() {
+      const ind = getIndustry();
+      const pkg = PACKAGES[previewTier];
+      const { items } = getDashboardDeliverables(ind.id, previewTier);
+
+      document.getElementById('pkg-kicker').textContent = `Packages · ${ind.name}`;
+      document.getElementById('pkg-3d-badge').textContent = `Previewing · ${pkg.name} Package`;
+      document.getElementById('tier-panel-title').textContent = `${pkg.name} Deliverables for ${ind.name}`;
+      document.getElementById('tier-panel-sub').textContent = `When you send a client their ${pkg.name} link, they see these exact live work items for ${ind.name}:`;
+      document.getElementById('preview-dash-link').textContent = `Open ${pkg.name} Dashboard →`;
+      document.getElementById('preview-dash-link').setAttribute('href', `client-dashboard.html?industry=${ind.id}&package=${previewTier}`);
+      document.getElementById('preview-dash-link').setAttribute('data-base-href', `client-dashboard.html?package=${previewTier}`);
+
+      document.querySelectorAll('[data-preview-tier]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-preview-tier') === previewTier);
+      });
+
+      document.getElementById('tier-deliverables-preview').innerHTML = items
+        .slice(0, 5)
+        .map(
+          (item) => `
+          <li>
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <div>
+              <strong>${item.title}</strong>
+              <span>${item.note}</span>
+            </div>
+          </li>
+        `
+        )
+        .join('');
+
+      blocks3d.setTier(pkg.layerCount);
+    }
+
+    document.querySelectorAll('[data-preview-tier]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        previewTier = btn.getAttribute('data-preview-tier');
+        renderTierPreview();
+      });
+    });
+
+    function hydrate(ind) {
+      renderPricingCards(ind);
+      renderTierPreview();
+    }
+
+    hydrate(getIndustry());
+    onIndustryChange(hydrate);
+  </script>
+</body>
+</html>

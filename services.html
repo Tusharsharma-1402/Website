@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-industry="education">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services — Luma Studio</title>
+  <meta name="description" content="Explore Luma Studio's full range of services: modern 3D-enhanced websites, online booking and menus, brand design, 24/7 smart assistants, and ongoing care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.2rem, 5vh, 3.8rem)); padding-bottom: 1.5rem;">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem;">
+          <div style="max-width:650px;">
+            <span class="kicker" id="services-kicker">Our Services · Education</span>
+            <h1 class="title-xl">Everything we craft <span class="sweet-serif">for your brand.</span></h1>
+            <p class="subtitle" style="margin-top:0.85rem;">
+              Click any service below to see exactly what we build for <strong data-sector-value>Education</strong>—no complicated jargon, just real work that helps you grow.
+            </p>
+          </div>
+          <button type="button" class="btn btn--secondary" id="services-switch-btn">
+            Switch Industry (<span data-sector-value>Education</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D SERVICE EXPLORER -->
+    <section class="section section--tight" aria-label="Interactive Service Explorer">
+      <div class="container">
+        <div class="studio-grid">
+          <div class="stage-box" id="service-3d-viewport" aria-label="Interactive 3D service visual">
+            <div class="stage-bar-top">
+              <span class="soft-badge" id="service-badge">Service · Modern 3D-Enhanced Websites</span>
+              <span class="soft-badge">Drag gently to spin</span>
+            </div>
+
+            <div class="stage-bar-bottom">
+              <span class="soft-badge" id="service-sector-pill">Tailored for Education</span>
+              <a href="packages.html" data-internal-nav class="btn btn--primary" style="padding:0.6rem 1.2rem; font-size:0.84rem;">
+                See Packages &rarr;
+              </a>
+            </div>
+          </div>
+
+          <aside class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1.25rem;">
+            <div>
+              <span class="kicker">Tap a Service to Explore</span>
+              <div class="choice-stack" id="service-selector-list" style="margin-top:0.6rem;"></div>
+            </div>
+
+            <div style="padding:1.05rem 1.15rem; border-radius:14px; background:var(--accent-soft);">
+              <div class="small-muted" style="font-size:0.78rem; font-weight:700; color:var(--accent-deep);" id="example-heading">
+                What this looks like for Education
+              </div>
+              <p id="example-body" style="font-size:0.93rem; color:var(--ink-primary); margin-top:0.35rem; line-height:1.6;"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL VISUAL WORK STYLE -->
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-intro">
+          <span class="kicker">Craft &amp; Consistency</span>
+          <h2 class="title-lg">Designed to look effortless everywhere your customers meet you.</h2>
+        </div>
+
+        <div class="three-col">
+          <article class="gallery-item">
+            <div class="gallery-media">
+              <img src="assets/images/studio-light.jpg" alt="Clean modern brand identity textures and 3D visual elements" loading="lazy" />
+            </div>
+            <div>
+              <h3 class="title-md" style="font-size:1.18rem;">Clean 3D &amp; Visual Design</h3>
+              <p class="small-muted" style="margin-top:0.3rem;">Soft, modern visuals, clean typography, and custom brand assets that stand out immediately.</p>
+            </div>
+          </article>
+
+          <article class="gallery-item">
+            <div class="gallery-media">
+              <img src="assets/images/cafe-light.jpg" alt="Bright sunlit specialty café digital experience" loading="lazy" />
+            </div>
+            <div>
+              <h3 class="title-md" style="font-size:1.18rem;">Menus, Booking &amp; Ordering</h3>
+              <p class="small-muted" style="margin-top:0.3rem;">Smooth mobile flows for table reservations, hotel stays, school visits, and pickup orders.</p>
+            </div>
+          </article>
+
+          <article class="gallery-item">
+            <div class="gallery-media">
+              <img src="assets/images/hotel-light.jpg" alt="Bright sunlit hotel and hospitality web experience" loading="lazy" />
+            </div>
+            <div>
+              <h3 class="title-md" style="font-size:1.18rem;">Tracked Live for Every Client</h3>
+              <p class="small-muted" style="margin-top:0.3rem;">Every task, file, and approval stays organized inside your personal Client Dashboard link.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT PAGE -->
+    <section class="section section--tight">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <span class="small-muted">Next up · Page 03</span>
+          <h2 class="title-md">Compare Our 3 Clear Packages</h2>
+        </div>
+        <a href="packages.html" data-internal-nav class="btn btn--primary">View Packages &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { CORE_SERVICES } from './js/data.js';
+    import { initShell, getIndustry, onIndustryChange, openSectorModal } from './js/shell.js';
+    import { mountServiceOrbScene } from './js/engine3d.js';
+
+    initShell('services');
+    document.getElementById('services-switch-btn')?.addEventListener('click', openSectorModal);
+
+    let activeServiceId = CORE_SERVICES[0].id;
+    const orb3d = mountServiceOrbScene(document.getElementById('service-3d-viewport'), getIndustry());
+
+    function renderServices() {
+      const ind = getIndustry();
+      const activeSvc = CORE_SERVICES.find((s) => s.id === activeServiceId) || CORE_SERVICES[0];
+
+      document.getElementById('services-kicker').textContent = `Our Services · ${ind.name}`;
+      document.getElementById('service-badge').textContent = `Service · ${activeSvc.title}`;
+      document.getElementById('service-sector-pill').textContent = `Tailored for ${ind.name}`;
+      document.getElementById('example-heading').textContent = `What this looks like for ${ind.name}`;
+      document.getElementById('example-body').textContent = ind.serviceExamples[activeSvc.id];
+
+      const list = document.getElementById('service-selector-list');
+      list.innerHTML = CORE_SERVICES.map(
+        (svc) => `
+        <button type="button" class="choice-btn ${svc.id === activeServiceId ? 'is-active' : ''}" data-svc-id="${svc.id}" id="svc-btn-${svc.id}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <strong style="font-size:0.93rem;">${svc.title}</strong>
+            <span class="small-muted" style="font-size:0.74rem; font-weight:600;">${svc.tag}</span>
+          </div>
+          <span class="small-muted" style="display:block; font-size:0.81rem; margin-top:0.2rem;">${svc.summary}</span>
+        </button>
+      `
+      ).join('');
+
+      list.querySelectorAll('[data-svc-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeServiceId = btn.getAttribute('data-svc-id');
+          orb3d.setService(activeServiceId);
+          renderServices();
+        });
+      });
+
+      orb3d.setIndustry(ind);
+    }
+
+    renderServices();
+    onIndustryChange(renderServices);
+  </script>
+</body>
+</html>

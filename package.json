@@ -1,0 +1,10 @@
+{
+  "name": "luma-studio-3d",
+  "version": "1.0.0",
+  "description": "Luma Studio — Bright, Simple, Interactive 3D Multi-Industry Website",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "start": "python3 -m http.server 4173"
+  }
+}

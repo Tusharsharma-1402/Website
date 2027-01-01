@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-industry="education">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Work Dashboard — Luma Studio</title>
+  <meta name="description" content="Live shareable Client Dashboard where Luma Studio clients track every deliverable, approval, timeline update, and shared file according to their active package." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- CLIENT WORKSPACE HEADER -->
+    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2rem, 4.5vh, 3.4rem)); padding-bottom: 1.5rem;">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem;">
+          <div>
+            <span class="kicker" id="dash-kicker">Client Work Dashboard · Growth Package</span>
+            <h1 class="title-xl" id="dash-client-heading">Meridian Academy</h1>
+            <p class="subtitle" style="margin-top:0.55rem;" id="dash-subtitle">
+              Track every deliverable, live progress update, design approval, and shared file included in your active Luma Studio package.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn--primary" id="copy-client-link-btn">
+              Copy Shareable Client Link
+            </button>
+            <button type="button" class="btn btn--secondary" id="toggle-client-view-btn">
+              Preview as Client
+            </button>
+          </div>
+        </div>
+
+        <!-- STUDIO LINK BUILDER BAR (Hidden automatically when client opens ?view=client link) -->
+        <div class="share-toolbar" id="studio-link-toolbar" style="margin-top:1.5rem;" role="region" aria-label="Customize shareable client link">
+          <div class="field">
+            <label for="dash-client-input">Client Business Name</label>
+            <input type="text" id="dash-client-input" placeholder="e.g. Sunbeam Coffee & Bakehouse" />
+          </div>
+
+          <div class="field">
+            <label for="dash-industry-select">Industry</label>
+            <select id="dash-industry-select">
+              <option value="education">Education</option>
+              <option value="hospitality">Hospitality</option>
+              <option value="cafes">Cafés</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="retail">Retail</option>
+              <option value="architecture">Real Estate</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dash-package-select">Active Package</label>
+            <select id="dash-package-select">
+              <option value="starter">Starter ($1,490)</option>
+              <option value="growth">Growth ($2,950)</option>
+              <option value="complete">Complete Partner ($4,800)</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn--soft" id="apply-client-link-btn" style="height:46px;">
+            Update Preview
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE PACKAGE OVERVIEW + 3D PROGRESS RING -->
+    <section class="section section--tight" aria-label="Project Status Overview">
+      <div class="container">
+        <div class="dash-grid">
+          <!-- LEFT COLUMN: DELIVERABLES SCOPED TO ACTIVE PACKAGE -->
+          <div style="display:flex; flex-direction:column; gap:1.5rem;">
+            <!-- SUMMARY PROGRESS CARD -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+                <div>
+                  <span class="kicker" id="summary-pkg-pill">Active Package: Growth</span>
+                  <h2 class="title-md" id="summary-status-title">Work is moving smoothly on schedule</h2>
+                  <p class="small-muted" style="margin-top:0.25rem;" id="summary-counts">3 completed · 2 in progress · 2 scheduled</p>
+                </div>
+                <strong id="summary-percent" style="font-size:2rem; color:var(--accent-deep); line-height:1;">43%</strong>
+              </div>
+              <div class="dash-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="dash-progress-aria">
+                <div class="dash-progress-fill" id="dash-progress-fill" style="width:43%;"></div>
+              </div>
+            </div>
+
+            <!-- DELIVERABLES LIST -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem; margin-bottom:1.15rem;">
+                <div>
+                  <h2 class="title-md">Your Package Deliverables</h2>
+                  <p class="small-muted" id="deliverables-sub">Everything included in your Growth package</p>
+                </div>
+                <div class="pill-switch" role="group" aria-label="Filter work status">
+                  <button type="button" class="pill-switch__btn is-active" data-filter="all" id="filter-all">All</button>
+                  <button type="button" class="pill-switch__btn" data-filter="completed" id="filter-completed">Done</button>
+                  <button type="button" class="pill-switch__btn" data-filter="in_progress" id="filter-active">In Progress</button>
+                  <button type="button" class="pill-switch__btn" data-filter="scheduled" id="filter-scheduled">Upcoming</button>
+                </div>
+              </div>
+
+              <div class="choice-stack" id="dash-deliverables-list"></div>
+            </div>
+
+            <!-- OPTIONAL HIGHER-TIER ITEMS -->
+            <div class="card" id="upgrade-preview-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+                <div>
+                  <h3 class="title-md" style="font-size:1.25rem;">Available if You Upgrade Later</h3>
+                  <p class="small-muted">Extra work items unlocked in higher packages—never charged unless you ask.</p>
+                </div>
+                <a href="packages.html" data-internal-nav class="btn btn--soft" style="padding:0.55rem 1rem; font-size:0.82rem;">
+                  Compare Packages
+                </a>
+              </div>
+              <div class="choice-stack" id="dash-locked-list"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: 3D RING + APPROVALS + FILES -->
+          <div style="display:flex; flex-direction:column; gap:1.5rem;">
+            <!-- 3D PROGRESS RING -->
+            <div class="stage-box" id="dash-3d-ring" style="min-height:270px;" aria-label="3D live project progress indicator">
+              <div class="stage-bar-top">
+                <span class="soft-badge" id="ring-pkg-badge">Growth Plan</span>
+                <span class="soft-badge" id="ring-timeline-badge">4–5 Weeks</span>
+              </div>
+              <span class="canvas-hint" id="ring-caption">Live Progress Visual · Drag to Spin</span>
+            </div>
+
+            <!-- DESIGN & WORK APPROVALS -->
+            <div class="card">
+              <span class="kicker">Ready for Your Review</span>
+              <h2 class="title-md">Quick Approvals</h2>
+              <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">Tap Approve when a piece of work looks good, or ask for a quick tweak.</p>
+              <div class="choice-stack" id="dash-approvals-list"></div>
+            </div>
+
+            <!-- SHARED FILES & LINKS -->
+            <div class="card">
+              <span class="kicker">Shared Vault</span>
+              <h2 class="title-md">Your Live Links &amp; Files</h2>
+              <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">Files unlocked for your active package stay here anytime you need them.</p>
+              <div class="choice-stack" id="dash-files-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { INDUSTRIES, PACKAGES, getDashboardDeliverables } from './js/data.js';
+    import { initShell, getIndustry, setIndustry, onIndustryChange, showToast } from './js/shell.js';
+    import { mountProgressRingScene } from './js/engine3d.js';
+
+    initShell('dashboard');
+
+    const params = new URLSearchParams(window.location.search);
+    let activePackageId = PACKAGES[params.get('package')] ? params.get('package') : 'growth';
+    let customClientName = params.get('client') || '';
+    let isClientView = params.get('view') === 'client';
+    let statusFilter = 'all';
+
+    // Load saved approval responses from localStorage
+    const APPROVAL_KEY = 'luma_client_approvals_v1';
+    function loadApprovalsMap() {
+      try {
+        return JSON.parse(localStorage.getItem(APPROVAL_KEY) || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+    function saveApprovalsMap(map) {
+      try {
+        localStorage.setItem(APPROVAL_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    const ring3d = mountProgressRingScene(document.getElementById('dash-3d-ring'), getIndustry().accentHex, 50);
+
+    function syncUrlParams() {
+      const ind = getIndustry();
+      const url = new URL(window.location.href);
+      url.searchParams.set('industry', ind.id);
+      url.searchParams.set('package', activePackageId);
+      const displayName = customClientName.trim() || ind.sampleClient;
+      url.searchParams.set('client', displayName);
+      if (isClientView) {
+        url.searchParams.set('view', 'client');
+      } else {
+        url.searchParams.delete('view');
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function buildShareableClientUrl() {
+      const ind = getIndustry();
+      const url = new URL(window.location.href);
+      url.searchParams.set('industry', ind.id);
+      url.searchParams.set('package', activePackageId);
+      url.searchParams.set('client', customClientName.trim() || ind.sampleClient);
+      url.searchParams.set('view', 'client');
+      return url.toString();
+    }
+
+    const STATUS_LABELS = {
+      completed: 'Completed',
+      in_progress: 'In Progress',
+      scheduled: 'Scheduled'
+    };
+
+    function renderDashboard() {
+      const ind = getIndustry();
+      const pkg = PACKAGES[activePackageId];
+      const clientTitle = customClientName.trim() || ind.sampleClient;
+      const { items, locked } = getDashboardDeliverables(ind.id, activePackageId);
+
+      // Update toolbar controls
+      const toolbar = document.getElementById('studio-link-toolbar');
+      toolbar.hidden = isClientView;
+      document.getElementById('toggle-client-view-btn').textContent = isClientView ? 'Show Link Builder' : 'Preview as Client';
+      document.getElementById('dash-client-input').value = clientTitle;
+      document.getElementById('dash-industry-select').value = ind.id;
+      document.getElementById('dash-package-select').value = activePackageId;
+
+      // Update Headings
+      document.getElementById('dash-kicker').textContent = `${ind.name} · ${pkg.name} Package`;
+      document.getElementById('dash-client-heading').textContent = clientTitle;
+      document.getElementById('summary-pkg-pill').textContent = `Active Package: ${pkg.name} (${pkg.price})`;
+      document.getElementById('deliverables-sub').textContent = `All ${items.length} work items included in your ${pkg.name} package for ${ind.name}`;
+      document.getElementById('ring-pkg-badge').textContent = `${pkg.name} Plan`;
+      document.getElementById('ring-timeline-badge').textContent = pkg.timeline;
+
+      // Progress calculation
+      const doneCount = items.filter((i) => i.status === 'completed').length;
+      const activeCount = items.filter((i) => i.status === 'in_progress').length;
+      const upcomingCount = items.filter((i) => i.status === 'scheduled').length;
+      const weightedPct = Math.round(((doneCount + activeCount * 0.45) / Math.max(1, items.length)) * 100);
+
+      document.getElementById('summary-counts').textContent = `${doneCount} completed · ${activeCount} in progress · ${upcomingCount} upcoming`;
+      document.getElementById('summary-percent').textContent = `${weightedPct}%`;
+      document.getElementById('dash-progress-fill').style.width = `${weightedPct}%`;
+      document.getElementById('dash-progress-aria').setAttribute('aria-valuenow', String(weightedPct));
+      document.getElementById('ring-caption').textContent = `${weightedPct}% Complete · Drag to Spin`;
+
+      ring3d.update(ind.accentHex, weightedPct);
+
+      // Render deliverables list with filter
+      const filtered = statusFilter === 'all' ? items : items.filter((i) => i.status === statusFilter);
+      const delivContainer = document.getElementById('dash-deliverables-list');
+      delivContainer.innerHTML = filtered.length
+        ? filtered
+            .map(
+              (item) => `
+            <div class="deliverable-item" id="deliv-${item.id}">
+              <span class="check-circle" aria-hidden="true">${item.status === 'completed' ? '✓' : '•'}</span>
+              <div>
+                <strong style="font-size:0.94rem; display:block;">${item.title}</strong>
+                <span class="small-muted" style="display:block; font-size:0.84rem; margin-top:0.15rem;">${item.note}</span>
+                <span class="small-muted" style="display:inline-block; font-size:0.75rem; margin-top:0.35rem;">${item.phase} · ${item.updated}</span>
+              </div>
+              <span class="status-pill status-pill--${item.status}">${STATUS_LABELS[item.status]}</span>
+            </div>
+          `
+            )
+            .join('')
+        : `<p class="small-muted" style="padding:0.75rem 0;">No tasks in this filter right now.</p>`;
+
+      // Render locked upgrade preview items
+      const upgradeCard = document.getElementById('upgrade-preview-card');
+      if (locked.length === 0) {
+        upgradeCard.hidden = true;
+      } else {
+        upgradeCard.hidden = false;
+        document.getElementById('dash-locked-list').innerHTML = locked
+          .map(
+            (item) => `
+            <div class="deliverable-item is-locked">
+              <span class="check-circle" aria-hidden="true" style="background:#efeae2; color:#8a8279;">+</span>
+              <div>
+                <strong style="font-size:0.92rem; display:block;">${item.title}</strong>
+                <span class="small-muted" style="display:block; font-size:0.82rem; margin-top:0.15rem;">${item.note}</span>
+              </div>
+              <span class="status-pill status-pill--locked">In ${PACKAGES[item.tier].name}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Render approvals
+      const savedMap = loadApprovalsMap();
+      const approvalsList = document.getElementById('dash-approvals-list');
+      approvalsList.innerHTML = ind.approvals
+        .map((app) => {
+          const storageKey = `${ind.id}:${activePackageId}:${app.id}`;
+          const state = savedMap[storageKey] || app.status;
+          return `
+            <div class="approval-card" id="approval-${app.id}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <strong style="font-size:0.92rem;">${app.title}</strong>
+                <span class="status-pill ${state === 'approved' ? 'status-pill--completed' : state === 'tweak' ? 'status-pill--in_progress' : 'status-pill--scheduled'}">
+                  ${state === 'approved' ? 'Approved' : state === 'tweak' ? 'Edit Requested' : 'Needs Review'}
+                </span>
+              </div>
+              <span class="small-muted" style="font-size:0.82rem;">${app.summary}</span>
+              <div style="display:flex; gap:0.5rem; margin-top:0.2rem;">
+                <button type="button" class="btn btn--soft" data-approve="${storageKey}" style="padding:0.45rem 0.9rem; font-size:0.78rem;">
+                  Approve
+                </button>
+                <button type="button" class="btn btn--secondary" data-tweak="${storageKey}" style="padding:0.45rem 0.9rem; font-size:0.78rem;">
+                  Request Edit
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      approvalsList.querySelectorAll('[data-approve]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const map = loadApprovalsMap();
+          map[btn.getAttribute('data-approve')] = 'approved';
+          saveApprovalsMap(map);
+          showToast('Marked as approved for your Luma Studio team');
+          renderDashboard();
+        });
+      });
+
+      approvalsList.querySelectorAll('[data-tweak]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const map = loadApprovalsMap();
+          map[btn.getAttribute('data-tweak')] = 'tweak';
+          saveApprovalsMap(map);
+          showToast('Edit note logged — our designer will follow up');
+          renderDashboard();
+        });
+      });
+
+      // Render shared files unlocked for active package
+      document.getElementById('dash-files-list').innerHTML = pkg.sharedFiles
+        .map(
+          (f, idx) => `
+          <div class="file-row">
+            <div>
+              <strong style="font-size:0.88rem; display:block;">${f.name}</strong>
+              <span class="small-muted" style="font-size:0.76rem;">${f.type} · ${f.updated}</span>
+            </div>
+            <button type="button" class="btn btn--soft" data-open-file="${f.name}" id="file-btn-${idx}" style="padding:0.4rem 0.85rem; font-size:0.78rem;">
+              Open
+            </button>
+          </div>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('[data-open-file]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast(`Opened "${btn.getAttribute('data-open-file')}"`);
+        });
+      });
+
+      syncUrlParams();
+    }
+
+    // Filter buttons
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        statusFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderDashboard();
+      });
+    });
+
+    // Studio Link Builder controls
+    document.getElementById('apply-client-link-btn')?.addEventListener('click', () => {
+      customClientName = document.getElementById('dash-client-input').value.trim();
+      activePackageId = document.getElementById('dash-package-select').value;
+      const chosenInd = document.getElementById('dash-industry-select').value;
+      if (chosenInd !== getIndustry().id) {
+        setIndustry(chosenInd, { silent: true });
+      }
+      renderDashboard();
+      showToast('Client dashboard preview updated');
+    });
+
+    document.getElementById('dash-package-select')?.addEventListener('change', (e) => {
+      activePackageId = e.target.value;
+      renderDashboard();
+    });
+
+    document.getElementById('dash-industry-select')?.addEventListener('change', (e) => {
+      customClientName = '';
+      setIndustry(e.target.value);
+    });
+
+    document.getElementById('toggle-client-view-btn')?.addEventListener('click', () => {
+      isClientView = !isClientView;
+      renderDashboard();
+      showToast(isClientView ? 'Viewing clean Client Link mode' : 'Showing Studio Link Builder');
+    });
+
+    document.getElementById('copy-client-link-btn')?.addEventListener('click', async () => {
+      const shareUrl = buildShareableClientUrl();
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Shareable client dashboard link copied!');
+      } catch (_) {
+        showToast('Client link ready in your browser address bar');
+      }
+    });
+
+    onIndustryChange(() => {
+      customClientName = '';
+      renderDashboard();
+    });
+
+    renderDashboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-industry="education">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luma Studio — Modern 3D Websites, Branding &amp; Live Client Dashboard</title>
+  <meta name="description" content="Luma Studio designs bright, modern 3D-enhanced websites, brand identities, smart booking tools, and gives every client a live dashboard link to track their package work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- BRIGHT SUNLIT HERO + 3D SCULPTURE -->
+    <section class="hero" aria-label="Welcome to Luma Studio">
+      <div class="container">
+        <div class="hero-split">
+          <div class="hero-text">
+            <span class="kicker" id="hero-kicker">Tailored for Education</span>
+            <h1 class="title-xl">
+              Modern 3D websites<br />
+              that feel <span class="sweet-serif">simple &amp; sweet.</span>
+            </h1>
+            <p class="subtitle" id="hero-summary">
+              We build modern websites, smooth online admission inquiry flows, brand visuals, and smart 24/7 parent support—all tracked cleanly in your live client dashboard.
+            </p>
+            <div class="hero-buttons">
+              <a href="packages.html" data-internal-nav class="btn btn--primary" id="hero-cta-packages">
+                Explore Packages &rarr;
+              </a>
+              <a href="client-dashboard.html?package=growth" data-internal-nav class="btn btn--secondary" id="hero-cta-dashboard">
+                Preview Client Dashboard
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-3d-card" id="home-canvas" aria-label="Interactive 3D sculpture — drag to spin">
+            <span class="canvas-hint">Drag gently to spin the 3D preview</span>
+          </div>
+        </div>
+
+        <!-- 6-INDUSTRY PICKER -->
+        <div id="inline-industry-picker"></div>
+      </div>
+    </section>
+
+    <!-- INDUSTRY SPOTLIGHT -->
+    <section class="section section--tinted" aria-labelledby="spotlight-title">
+      <div class="container">
+        <div class="section-intro">
+          <span class="kicker" id="spotlight-kicker">Made for Education</span>
+          <h2 class="title-lg" id="spotlight-title">For Schools, Colleges &amp; Universities</h2>
+          <p class="subtitle" id="spotlight-headline">
+            A warm, clear digital presence that helps families choose your institution with confidence.
+          </p>
+        </div>
+
+        <div class="spotlight-grid">
+          <figure class="photo-card">
+            <img src="assets/images/campus-hub.jpg" alt="Sunlit studio industry showcase" id="spotlight-img" />
+            <figcaption class="photo-caption" id="spotlight-caption">
+              Modern school &amp; college digital ecosystem
+            </figcaption>
+          </figure>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1.5rem;">
+            <div>
+              <h3 class="title-md">How we help your business</h3>
+              <ul class="simple-list" id="spotlight-list"></ul>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <a href="services.html" data-internal-nav class="btn btn--soft">
+                View All Services &rarr;
+              </a>
+              <a href="client-dashboard.html?package=growth" data-internal-nav class="btn btn--secondary">
+                See Live Client Tracker
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE ALL 5 PAGES -->
+    <section class="section" aria-labelledby="explore-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="kicker">How Luma Studio Works</span>
+          <h2 class="title-lg" id="explore-heading">Clear services, clear packages, and complete transparency.</h2>
+          <p class="subtitle">
+            Every client receives a personal shareable dashboard link showing live progress, approvals, and files for the exact package they chose.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <a href="services.html" data-internal-nav class="service-card" id="card-services">
+            <div>
+              <span class="service-card__num">Page 02 · Services</span>
+              <h3>Websites, Branding &amp; Smart Tools</h3>
+              <p>Explore every service we offer—from 3D-enhanced websites and online booking to menus, branding, and 24/7 customer replies.</p>
+            </div>
+            <span class="service-card__link">Explore Services &rarr;</span>
+          </a>
+
+          <a href="packages.html" data-internal-nav class="service-card" id="card-packages">
+            <div>
+              <span class="service-card__num">Page 03 · Packages</span>
+              <h3>3 Simple Packages</h3>
+              <p>Compare Starter, Growth, and Complete Partner tiers with clear deliverables, timelines, and zero hidden surprises.</p>
+            </div>
+            <span class="service-card__link">Compare Packages &rarr;</span>
+          </a>
+
+          <a href="client-dashboard.html?package=growth" data-internal-nav class="service-card" id="card-dashboard">
+            <div>
+              <span class="service-card__num">Page 04 · Client Dashboard</span>
+              <h3>Live Shareable Client Work Tracker</h3>
+              <p>Give every client a private link where they can see completed work, active tasks, shared files, and approve designs according to their package.</p>
+            </div>
+            <span class="service-card__link">Open Client Dashboard &rarr;</span>
+          </a>
+
+          <a href="contact.html" data-internal-nav class="service-card" id="card-contact">
+            <div>
+              <span class="service-card__num">Page 05 · Get Started</span>
+              <h3>Start Your Project</h3>
+              <p>Pick your industry and package, tell us about your business, and instantly generate a preview link to your future Client Dashboard.</p>
+            </div>
+            <span class="service-card__link">Start a Conversation &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initShell, renderInlineIndustryPicker, getIndustry, onIndustryChange } from './js/shell.js';
+    import { mountHomeScene } from './js/engine3d.js';
+
+    initShell('home');
+    renderInlineIndustryPicker('inline-industry-picker');
+
+    const home3d = mountHomeScene(document.getElementById('home-canvas'), getIndustry());
+
+    function updateHome(ind) {
+      document.getElementById('hero-kicker').textContent = `Tailored for ${ind.name}`;
+      document.getElementById('hero-summary').textContent = ind.summary;
+
+      document.getElementById('spotlight-kicker').textContent = `Made for ${ind.name}`;
+      document.getElementById('spotlight-title').textContent = ind.fullTitle;
+      document.getElementById('spotlight-headline').textContent = ind.headline;
+      document.getElementById('spotlight-caption').textContent = ind.imageCaption;
+
+      const img = document.getElementById('spotlight-img');
+      if (img && img.getAttribute('src') !== ind.image) {
+        img.style.opacity = '0.4';
+        setTimeout(() => {
+          img.src = ind.image;
+          img.alt = ind.imageCaption;
+          img.style.opacity = '1';
+        }, 140);
+      }
+
+      document.getElementById('spotlight-list').innerHTML = ind.highlights
+        .map(
+          (item) => `
+          <li>
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <div>
+              <strong>${item.title}</strong>
+              <span>${item.desc}</span>
+            </div>
+          </li>
+        `
+        )
+        .join('');
+
+      home3d.setIndustry(ind);
+    }
+
+    updateHome(getIndustry());
+    onIndustryChange(updateHome);
+  </script>
+</body>
+</html>
