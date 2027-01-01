@@ -216,6 +216,7 @@ textarea {
 
 .section {
   padding-block: clamp(3.8rem, 7.2vw, 6.5rem);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 .section--tight {
