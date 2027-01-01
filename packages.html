@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lead Calculator &amp; Packages — Luma Studio</title>
-  <meta name="description" content="Calculate how many monthly leads your budget can generate across Education, Hospitality, Cafés, Healthcare, Retail, and Real Estate, and compare Luma Studio's 3 transparent packages." />
+  <title>Lead Projector &amp; Transparent Packages — LUMA STUDIO</title>
+  <meta name="description" content="Explore Low, Expected, and High lead projections by monthly ad budget and compare LUMA STUDIO's Starter, Growth, and Complete Partner packages with full inclusions and exclusions." />
+  <link rel="canonical" href="https://tusharsharma-1402.github.io/Website/packages.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lead Projector & Transparent Packages — LUMA STUDIO" />
+  <meta property="og:description" content="Transparent monthly ad budget lead projections (Low, Expected, High) and clear agency packages with zero hidden fees." />
+  <meta property="og:url" content="https://tusharsharma-1402.github.io/Website/packages.html" />
+  <meta property="og:image" content="https://tusharsharma-1402.github.io/Website/assets/images/studio-light.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,15 +21,15 @@
 <body>
   <header id="site-header"></header>
 
-  <main>
+  <main id="main-content">
     <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.2rem, 5vh, 3.6rem)); padding-bottom: 1.5rem;">
       <div class="container">
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem;">
-          <div style="max-width:690px;">
-            <span class="kicker" id="pkg-kicker">Lead Calculator &amp; Plans · Education</span>
-            <h1 class="title-xl">Forecast <span class="sweet-serif">your leads</span> &amp; pick your plan.</h1>
+          <div style="max-width:720px;">
+            <span class="kicker" id="pkg-kicker">Planning &amp; Pricing · Education</span>
+            <h1 class="title-xl">Transparent <span class="sweet-serif">lead projections</span> &amp; clear plans.</h1>
             <p class="subtitle" style="margin-top:0.85rem;">
-              Adjust your monthly budget below to estimate inquiries, bookings, and cost per lead for <strong data-sector-value>Education</strong>—then choose the package that matches your goals.
+              Model Low, Expected, and High monthly enquiry projections from your media budget—and inspect exact deliverables, exclusions, and reporting cadence across all three packages.
             </p>
           </div>
           <button type="button" class="btn btn--secondary" id="pkg-switch-btn">
@@ -32,60 +39,60 @@
       </div>
     </section>
 
-    <!-- FULL BUDGET-TO-LEADS CALCULATOR -->
-    <section class="section section--tight" aria-label="Budget to Leads Calculator">
+    <!-- FULL TRANSPARENT LEAD PROJECTOR -->
+    <section class="section section--tight" aria-label="Budget to Leads Projector">
       <div class="container">
         <div id="packages-lead-calculator"></div>
       </div>
     </section>
 
-    <!-- 3 TRANSPARENT PACKAGES -->
+    <!-- 3 CONSISTENT PACKAGES WITH FULL TRANSPARENCY -->
     <section class="section section--tinted" aria-labelledby="plans-heading">
       <div class="container">
         <div class="section-intro">
-          <span class="kicker">Transparent Pricing</span>
-          <h2 class="title-lg" id="plans-heading">Three clear packages—every one includes a live Client Dashboard.</h2>
+          <span class="kicker">Agency Build &amp; Growth Packages</span>
+          <h2 class="title-lg" id="plans-heading">Clear scope, explicit exclusions, zero surprises.</h2>
+          <p class="subtitle">
+            All package fees below cover LUMA STUDIO design, engineering, and setup work. Paid advertising budgets are paid directly by the client to Google or Meta so you always own your ad accounts.
+          </p>
         </div>
 
         <div class="pricing-grid" id="pricing-grid"></div>
       </div>
     </section>
 
-    <!-- INTERACTIVE 3D PACKAGE LAYERS PREVIEW -->
-    <section class="section" aria-label="Interactive 3D Package Comparison">
+    <!-- INTERACTIVE 3D TIER ARCHITECTURE PREVIEW -->
+    <section class="section" aria-label="Interactive 3D Package Architecture">
       <div class="container">
         <div class="studio-grid">
-          <div class="stage-box" id="pkg-3d-stage" style="min-height:400px;" aria-label="3D package tier blocks">
+          <div class="stage-box" id="pkg-3d-stage" style="min-height:390px;" aria-label="3D package tier visual">
             <div class="stage-bar-top">
-              <span class="soft-badge" id="pkg-3d-badge">Previewing · Growth Package</span>
+              <span class="soft-badge" id="pkg-3d-badge">Inspecting · Growth Package</span>
               <span class="soft-badge">Drag to spin</span>
             </div>
 
             <div class="stage-bar-bottom">
-              <div class="pill-switch" role="group" aria-label="Preview package layers">
+              <div class="pill-switch" role="group" aria-label="Select package tier to inspect">
                 <button type="button" class="pill-switch__btn" data-preview-tier="starter" id="tier-btn-starter">Starter</button>
                 <button type="button" class="pill-switch__btn is-active" data-preview-tier="growth" id="tier-btn-growth">Growth</button>
                 <button type="button" class="pill-switch__btn" data-preview-tier="complete" id="tier-btn-complete">Complete</button>
               </div>
-              <a href="client-dashboard.html?package=growth" data-internal-nav class="btn btn--primary" id="preview-dash-link" style="padding:0.55rem 1.15rem; font-size:0.82rem;">
-                Open Growth Dashboard &rarr;
+              <a href="client-dashboard.html" data-internal-nav class="btn btn--primary" style="padding:0.55rem 1.15rem; font-size:0.82rem;">
+                Inspect Client Portal Demo &rarr;
               </a>
             </div>
           </div>
 
-          <aside class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1.25rem;">
+          <aside class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1.2rem;">
             <div>
-              <span class="kicker">Included in Client Dashboard</span>
-              <h2 class="title-md" id="tier-panel-title">Growth Deliverables</h2>
-              <p class="small-muted" style="margin-top:0.35rem;" id="tier-panel-sub">
-                When you send a client their Growth link, they see these exact live work items:
-              </p>
-
+              <span class="kicker">Scope Breakdown</span>
+              <h2 class="title-md" id="tier-panel-title">Growth Package Scope</h2>
+              <p class="small-muted" id="tier-reporting" style="margin-top:0.35rem;"></p>
               <ul class="simple-list" id="tier-deliverables-preview"></ul>
             </div>
 
-            <a href="contact.html" data-internal-nav class="btn btn--soft" style="width:100%;">
-              Need a custom plan? Talk to us &rarr;
+            <a href="contact.html" data-internal-nav class="btn btn--soft" id="tier-enquire-link" style="width:100%;">
+              Request Quotation for Growth &rarr;
             </a>
           </aside>
         </div>
@@ -96,10 +103,12 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { PACKAGES, PACKAGE_ORDER, getDashboardDeliverables, getPackagePrice } from './js/data.js';
+    import { PACKAGES, PACKAGE_ORDER, getPackagePrice } from './js/data.js';
     import { initShell, getIndustry, onIndustryChange, getCurrency, onCurrencyChange, openSectorModal } from './js/shell.js';
-    import { mountPackageBlocksScene } from './js/engine3d.js';
+    import { lazyMount3D } from './js/engine3d-loader.js';
     import { mountLeadCalculator } from './js/lead-calculator.js';
+    import { trackEvent } from './js/analytics.js';
+    import { escapeHtml } from './js/security.js';
 
     initShell('packages');
     document.getElementById('pkg-switch-btn')?.addEventListener('click', openSectorModal);
@@ -107,7 +116,7 @@
     mountLeadCalculator('packages-lead-calculator');
 
     let previewTier = 'growth';
-    const blocks3d = mountPackageBlocksScene(document.getElementById('pkg-3d-stage'), 4);
+    const blocks3d = lazyMount3D(document.getElementById('pkg-3d-stage'), 'mountPackageBlocksScene', () => [4]);
 
     function renderPricingCards() {
       const ind = getIndustry();
@@ -119,71 +128,68 @@
         return `
           <article class="pricing-card ${isPopular ? 'is-featured' : ''}" id="pkg-card-${id}">
             <div>
-              <span class="service-card__num">${pkg.badge}</span>
-              <h3 class="title-md" style="margin-top:0.8rem;">${pkg.name}</h3>
+              <span class="service-card__num">${escapeHtml(pkg.badge)}</span>
+              <h3 class="title-md" style="margin-top:0.8rem;">${escapeHtml(pkg.name)}</h3>
               <div style="display:flex; align-items:baseline; gap:0.6rem; margin-top:0.55rem;">
-                <span class="price-figure">${getPackagePrice(id, curr)}</span>
-                <span class="small-muted">${pkg.timeline}</span>
+                <span class="price-figure">${escapeHtml(getPackagePrice(id, curr))}</span>
+                <span class="small-muted">${escapeHtml(pkg.timeline)}</span>
               </div>
-              <p class="small-muted" style="margin-top:0.65rem; font-size:0.9rem;">${pkg.summary}</p>
+              <p class="small-muted" style="margin-top:0.65rem; font-size:0.9rem;">${escapeHtml(pkg.summary)}</p>
 
-              <ul class="simple-list" style="margin-top:1.25rem; gap:0.75rem;">
-                ${pkg.features
+              <div style="margin-top:1.15rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--accent-deep);">Included</div>
+              <ul class="simple-list" style="margin-top:0.55rem; gap:0.6rem;">
+                ${pkg.included
                   .map(
                     (f) => `
                   <li>
                     <span class="check-circle" aria-hidden="true">✓</span>
-                    <span style="color:var(--ink-primary); font-size:0.88rem;">${f}</span>
+                    <span style="color:var(--ink-primary); font-size:0.86rem;">${escapeHtml(f)}</span>
                   </li>
                 `
                   )
                   .join('')}
               </ul>
+
+              <div class="pkg-meta-box">
+                <div><strong>Excluded:</strong> ${escapeHtml(pkg.excluded.join(' · '))}</div>
+                <div><strong>Additional Charges:</strong> ${escapeHtml(pkg.additionalCharges)}</div>
+                <div><strong>Reporting:</strong> ${escapeHtml(pkg.reportingFrequency)}</div>
+              </div>
             </div>
 
             <div style="display:flex; flex-direction:column; gap:0.6rem; padding-top:0.5rem;">
-              <a href="client-dashboard.html?industry=${ind.id}&package=${id}&currency=${curr}" class="btn ${isPopular ? 'btn--primary' : 'btn--soft'}" id="open-dash-${id}" style="width:100%;">
-                Preview ${pkg.name} Dashboard &rarr;
-              </a>
-              <a href="contact.html?industry=${ind.id}&package=${id}&currency=${curr}" class="btn btn--secondary" style="width:100%;">
-                Choose ${pkg.name}
+              <a href="contact.html?industry=${ind.id}&package=${id}&currency=${curr}" class="btn ${isPopular ? 'btn--primary' : 'btn--soft'}" data-select-pkg="${id}" id="choose-pkg-${id}" style="width:100%;">
+                Select ${escapeHtml(pkg.name)} &amp; Request Quote &rarr;
               </a>
             </div>
           </article>
         `;
       }).join('');
+
+      grid.querySelectorAll('[data-select-pkg]').forEach((a) => {
+        a.addEventListener('click', () => {
+          trackEvent('package_selected', { package: a.getAttribute('data-select-pkg'), industry: ind.id, currency: curr });
+        });
+      });
     }
 
     function renderTierPreview() {
       const ind = getIndustry();
       const pkg = PACKAGES[previewTier];
-      const { items } = getDashboardDeliverables(ind.id, previewTier);
 
-      document.getElementById('pkg-kicker').textContent = `Lead Calculator & Plans · ${ind.name}`;
-      document.getElementById('pkg-3d-badge').textContent = `Previewing · ${pkg.name} Package`;
-      document.getElementById('tier-panel-title').textContent = `${pkg.name} Deliverables for ${ind.name}`;
-      document.getElementById('tier-panel-sub').textContent = `When you send a client their ${pkg.name} link, they see these exact live work items for ${ind.name}:`;
-      document.getElementById('preview-dash-link').textContent = `Open ${pkg.name} Dashboard →`;
-      document.getElementById('preview-dash-link').setAttribute('href', `client-dashboard.html?industry=${ind.id}&package=${previewTier}`);
-      document.getElementById('preview-dash-link').setAttribute('data-base-href', `client-dashboard.html?package=${previewTier}`);
+      document.getElementById('pkg-kicker').textContent = `Planning & Pricing · ${ind.name}`;
+      document.getElementById('pkg-3d-badge').textContent = `Inspecting · ${pkg.name} Package`;
+      document.getElementById('tier-panel-title').textContent = `${pkg.name} Scope (${pkg.timeline})`;
+      document.getElementById('tier-reporting').textContent = `Reporting cadence: ${pkg.reportingFrequency}`;
+      document.getElementById('tier-enquire-link').textContent = `Request Quotation for ${pkg.name} →`;
+      document.getElementById('tier-enquire-link').setAttribute('href', `contact.html?industry=${ind.id}&package=${previewTier}&currency=${getCurrency()}`);
 
       document.querySelectorAll('[data-preview-tier]').forEach((b) => {
         b.classList.toggle('is-active', b.getAttribute('data-preview-tier') === previewTier);
       });
 
-      document.getElementById('tier-deliverables-preview').innerHTML = items
-        .slice(0, 5)
-        .map(
-          (item) => `
-          <li>
-            <span class="check-circle" aria-hidden="true">✓</span>
-            <div>
-              <strong>${item.title}</strong>
-              <span>${item.note}</span>
-            </div>
-          </li>
-        `
-        )
+      document.getElementById('tier-deliverables-preview').innerHTML = pkg.included
+        .map((item) => `<li><span class="check-circle" aria-hidden="true">✓</span><span style="color:var(--ink-primary);">${escapeHtml(item)}</span></li>`)
         .join('');
 
       blocks3d.setTier(pkg.layerCount);

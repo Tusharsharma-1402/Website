@@ -1,0 +1,36 @@
+# Supabase Local / Deployment Configuration for LUMA STUDIO
+project_id = "luma-studio"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+max_rows = 500
+
+[db]
+port = 54322
+major_version = 15
+
+[storage]
+enabled = true
+file_size_limit = "25MiB"
+
+[auth]
+enabled = true
+site_url = "https://tusharsharma-1402.github.io/Website"
+additional_redirect_urls = [
+  "https://tusharsharma-1402.github.io/Website/client-dashboard.html",
+  "https://tusharsharma-1402.github.io/Website/admin.html",
+  "http://localhost:4173/client-dashboard.html",
+  "http://localhost:4173/admin.html"
+]
+enable_signup = false
+
+[functions.submit-lead]
+verify_jwt = false
+
+[functions.client-portal]
+verify_jwt = false
+
+[functions.admin-actions]
+verify_jwt = true

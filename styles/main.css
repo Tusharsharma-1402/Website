@@ -411,6 +411,7 @@ textarea {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--ink-primary);
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s var(--ease-expo), border-color 0.2s ease;
@@ -1609,5 +1610,419 @@ textarea {
 
   .hero-trust-row {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   CTO PLATFORM UPGRADE — Accessibility, Dark/Light Contrast Bands,
+   Scenarios, Concept Case Studies, Auth Portal, Admin & Reduced Motion
+   ========================================================================== */
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 1100;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Honeypot anti-spam field — invisible to humans, accessible to bots only */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Dark Architectural Contrast Band (Alternates with bright porcelain) */
+.section--dark {
+  background: linear-gradient(180deg, #14161b 0%, #101216 100%);
+  color: #f4f1ea;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section--dark .title-lg,
+.section--dark .title-md,
+.section--dark h3,
+.section--dark strong {
+  color: #f7f4ee;
+}
+
+.section--dark .subtitle,
+.section--dark .small-muted,
+.section--dark p {
+  color: #b4b9c2;
+}
+
+.section--dark .kicker {
+  color: #e6b97a;
+}
+
+.section--dark .kicker::before {
+  background: #e6b97a;
+}
+
+.dark-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  transition: transform 0.25s var(--ease-expo), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.dark-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(230, 185, 122, 0.45);
+  background: rgba(255, 255, 255, 0.065);
+}
+
+/* Process Steps & Tech Stack Grid */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.process-step-num {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #e6b97a;
+  letter-spacing: 0.06em;
+  display: inline-block;
+  margin-bottom: 0.55rem;
+}
+
+.tech-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tech-pill {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #eef0f4;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* 12-Services Catalog Grid */
+.services-12-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.service-mini-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: transform 0.22s var(--ease-expo), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.service-mini-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* Lead Calculator Scenarios & Disclosures */
+.projection-banner {
+  padding: 0.9rem 1.05rem;
+  border-radius: 14px;
+  background: #fff8eb;
+  border: 1px solid #f2d399;
+  color: #5c3d0c;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.projection-banner strong {
+  font-size: 0.82rem;
+  color: #422b07;
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.scenario-card {
+  background: #ffffff;
+  border: 1px solid var(--line-subtle);
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.scenario-card--featured {
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 10px 24px var(--accent-shadow);
+}
+
+.scenario-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.scenario-card--featured .scenario-label {
+  color: var(--accent-deep);
+}
+
+.scenario-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.scenario-card--featured .scenario-num {
+  color: var(--accent-deep);
+}
+
+/* Demo vs Authentic Client Portal Banners */
+.demo-banner {
+  padding: 0.95rem 1.25rem;
+  border-radius: 16px;
+  background: #fff6e5;
+  border: 1.5px solid #e6b35a;
+  color: #5c3b08;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.auth-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: #e6f6ef;
+  color: #166534;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.alert-box {
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.alert-box--info {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--ink-primary);
+}
+
+.alert-box--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.alert-box--success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+/* Concept Case Studies Grid */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.concept-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease-expo), box-shadow 0.25s ease;
+}
+
+.concept-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.concept-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.concept-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.concept-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 22, 27, 0.84);
+  color: #f7f4ee;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.concept-card__body {
+  padding: 1.45rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+/* Reduced-Motion / Non-WebGL Static 3D Fallback */
+.stage-static-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #ede4d6 100%);
+}
+
+.stage-static-orb {
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--accent) 55%, var(--accent-deep) 100%);
+  box-shadow: 0 24px 45px var(--accent-shadow);
+}
+
+.stage-static-ring {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 6px solid rgba(220, 165, 90, 0.65);
+  transform: rotateX(62deg) rotateZ(-22deg);
+}
+
+/* Floating WhatsApp CTA (Rendered only when configured) */
+.wa-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 450;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: #15803d;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(21, 128, 61, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.wa-fab:hover {
+  background: #166534;
+  transform: translateY(-2px);
+}
+
+/* Package Exclusion / Transparency Block */
+.pkg-meta-box {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line-medium);
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* Admin Console Table */
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.admin-table th {
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1020px) {
+  .process-grid,
+  .services-12-grid,
+  .concept-grid,
+  .scenario-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -1,12 +1,14 @@
 /**
- * Luma Studio — Reusable Interactive Budget-to-Leads Calculator
- * Lets clients slide their monthly budget (in ₹ INR or $ USD), pick their industry & strategy,
- * watch 3D growth pillars rise in real time, and see exact projected leads, conversions, CPL & ROI.
+ * LUMA STUDIO — Transparent Budget-to-Leads Projector Component
+ * Shows Low / Expected / High scenarios, clearly labels ALL outputs as projections,
+ * explicitly separates Advertising Budget from Agency Fees, and tracks `calculator_used`.
  */
 
-import { CURRENCIES, STRATEGIES, INDUSTRIES, INDUSTRY_ORDER, calculateLeadForecast } from './data.js';
+import { CURRENCIES, STRATEGIES, INDUSTRIES, INDUSTRY_ORDER, calculateLeadForecast, getPackagePrice } from './data.js';
 import { getIndustry, setIndustry, onIndustryChange, getCurrency, setCurrency, onCurrencyChange } from './shell.js';
-import { mountLeadBarsScene } from './engine3d.js';
+import { lazyMount3D } from './engine3d-loader.js';
+import { trackEvent } from './analytics.js';
+import { escapeHtml } from './security.js';
 
 export function mountLeadCalculator(containerId) {
   const host = document.getElementById(containerId);
@@ -15,16 +17,17 @@ export function mountLeadCalculator(containerId) {
   let currency = getCurrency();
   let budget = CURRENCIES[currency].defaultBudget;
   let strategyId = 'balanced';
+  let hasTrackedUse = false;
 
   host.innerHTML = `
     <div class="lead-calc-shell" id="lead-calculator-widget">
       <div class="lead-calc-grid">
-        <!-- LEFT: INTERACTIVE BUDGET & STRATEGY CONTROLS -->
+        <!-- LEFT: BUDGET & ASSUMPTION CONTROLS -->
         <div class="lead-calc-controls">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
             <div>
-              <span class="kicker" style="margin-bottom:0.25rem;">Interactive Lead Estimator</span>
-              <h3 class="title-md">Check leads for your budget</h3>
+              <span class="kicker" style="margin-bottom:0.25rem;">Transparent Planning Tool</span>
+              <h3 class="title-md">Lead &amp; Budget Projector</h3>
             </div>
             <div class="pill-switch" role="group" aria-label="Choose currency">
               <button type="button" class="pill-switch__btn ${currency === 'INR' ? 'is-active' : ''}" data-curr="INR" id="calc-curr-inr">₹ INR</button>
@@ -32,19 +35,17 @@ export function mountLeadCalculator(containerId) {
             </div>
           </div>
 
-          <!-- INDUSTRY SELECT INSIDE CALCULATOR -->
           <div class="field">
-            <label for="calc-industry-select">Your Industry</label>
+            <label for="calc-industry-select">Industry</label>
             <select id="calc-industry-select">
-              ${INDUSTRY_ORDER.map((id) => `<option value="${id}">${INDUSTRIES[id].name} (${INDUSTRIES[id].shortSub})</option>`).join('')}
+              ${INDUSTRY_ORDER.map((id) => `<option value="${id}">${escapeHtml(INDUSTRIES[id].name)} (${escapeHtml(INDUSTRIES[id].shortSub)})</option>`).join('')}
             </select>
           </div>
 
-          <!-- MONTHLY BUDGET SLIDER -->
           <div>
             <div class="budget-readout-row">
-              <label for="calc-budget-slider" style="font-size:0.86rem; font-weight:700; color:var(--ink-primary);">Monthly Marketing Budget</label>
-              <span class="budget-amount-display" id="calc-budget-display">₹45,000<span style="font-size:0.9rem; font-weight:600; color:var(--ink-muted);">/mo</span></span>
+              <label for="calc-budget-slider" style="font-size:0.86rem; font-weight:700; color:var(--ink-primary);">Monthly Advertising Budget (Media Spend)</label>
+              <span class="budget-amount-display" id="calc-budget-display">₹50,000<span style="font-size:0.9rem; font-weight:600; color:var(--ink-muted);">/mo</span></span>
             </div>
 
             <div class="budget-slider-wrap">
@@ -56,29 +57,27 @@ export function mountLeadCalculator(containerId) {
                 max="${CURRENCIES[currency].maxBudget}"
                 step="${CURRENCIES[currency].step}"
                 value="${budget}"
-                aria-label="Monthly Marketing Budget"
+                aria-label="Monthly Advertising Budget"
               />
               <div class="slider-ticks">
-                <span id="calc-tick-min">₹10,000</span>
-                <span id="calc-tick-mid">₹1,50,000</span>
+                <span id="calc-tick-min">₹15,000</span>
+                <span id="calc-tick-mid">₹1,57,500</span>
                 <span id="calc-tick-max">₹3,00,000</span>
               </div>
             </div>
 
-            <!-- QUICK BUDGET PRESETS -->
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.75rem;" id="calc-quick-budgets"></div>
           </div>
 
-          <!-- STRATEGY SELECTOR -->
           <div>
-            <div style="font-size:0.84rem; font-weight:700; color:var(--ink-primary); margin-bottom:0.55rem;">Growth Approach</div>
+            <div style="font-size:0.84rem; font-weight:700; color:var(--ink-primary); margin-bottom:0.55rem;">Channel Approach</div>
             <div class="strategy-grid">
               ${Object.values(STRATEGIES)
                 .map(
                   (st) => `
                 <button type="button" class="strategy-btn ${st.id === strategyId ? 'is-active' : ''}" data-strategy="${st.id}" id="calc-strat-${st.id}">
-                  <strong>${st.name}</strong>
-                  <span>${st.desc}</span>
+                  <strong>${escapeHtml(st.name)}</strong>
+                  <span>${escapeHtml(st.desc)}</span>
                 </button>
               `
                 )
@@ -86,77 +85,89 @@ export function mountLeadCalculator(containerId) {
             </div>
           </div>
 
-          <!-- LIVE 3D GROWTH PILLARS -->
-          <div class="calc-3d-mini" id="calc-3d-stage" aria-label="Interactive 3D lead growth pillars">
-            <span class="canvas-hint" style="bottom:0.65rem; font-size:0.72rem;">Live 3D Growth Projection · Drag to Spin</span>
+          <div class="calc-3d-mini" id="calc-3d-stage" aria-label="Illustrative 3D scenario bar visual">
+            <span class="canvas-hint" style="bottom:0.65rem; font-size:0.72rem;">Illustrative 3D Projection Visual · Drag to Spin</span>
           </div>
         </div>
 
-        <!-- RIGHT: LIVE PROJECTED LEADS & ROI OUTPUT -->
+        <!-- RIGHT: LOW / EXPECTED / HIGH SCENARIOS + TRANSPARENT DISCLOSURE -->
         <div class="lead-calc-results" aria-live="polite">
-          <div style="display:flex; flex-direction:column; gap:1.1rem;">
-            <div class="lead-hero-metric">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <span style="font-size:0.82rem; font-weight:700; color:var(--ink-secondary);" id="calc-lead-unit">Estimated Monthly Admission Inquiries</span>
-                <span class="status-pill status-pill--completed" id="calc-roi-badge">Est. 4.8× Potential Return</span>
-              </div>
-              <div class="lead-big-figure" id="calc-leads-range">174 – 242</div>
-              <p class="small-muted" style="margin-top:0.3rem; font-size:0.84rem;" id="calc-leads-sub">
-                Projected for <strong style="color:var(--ink-primary);">Education</strong> at ₹45,000/month
-              </p>
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="projection-banner">
+              <strong>Illustrative Projection Only — Not a Guarantee</strong>
+              <span>Advertising budget is paid directly to ad platforms (Google/Meta) and is separate from Luma Studio agency package fees. Actual results vary by offer, market competition, and sales follow-up.</span>
             </div>
 
-            <!-- 3 KEY NUMBERS -->
-            <div class="lead-kpi-grid">
+            <!-- ASSUMED INPUTS -->
+            <div class="lead-kpi-grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));">
               <div class="lead-kpi-box">
-                <strong id="calc-conversions">49 / mo</strong>
-                <span id="calc-conversion-label">Campus Visits Booked</span>
+                <strong id="calc-assumed-cpl">₹260</strong>
+                <span>Assumed Baseline Cost Per Lead</span>
               </div>
               <div class="lead-kpi-box">
-                <strong id="calc-cpl">₹220</strong>
-                <span>Est. Cost Per Lead</span>
-              </div>
-              <div class="lead-kpi-box">
-                <strong id="calc-reach">9,800+</strong>
-                <span>Monthly Local Reach</span>
+                <strong id="calc-assumed-conv">22%</strong>
+                <span>Assumed Enquiry Conversion Rate</span>
               </div>
             </div>
 
-            <!-- CHANNEL BREAKDOWN -->
-            <div style="background:rgba(255,255,255,0.88); border:1px solid var(--line-subtle); border-radius:16px; padding:1rem 1.15rem;">
+            <!-- 3 EXPLICIT SCENARIOS: LOW / EXPECTED / HIGH -->
+            <div class="scenario-grid" id="calc-scenarios-grid">
+              <div class="scenario-card" id="scen-low">
+                <span class="scenario-label">Low Scenario</span>
+                <strong class="scenario-num" id="scen-low-leads">147</strong>
+                <span class="small-muted" id="scen-low-meta">~26 qualified · ₹338 CPL</span>
+              </div>
+              <div class="scenario-card scenario-card--featured" id="scen-expected">
+                <span class="scenario-label">Expected Scenario</span>
+                <strong class="scenario-num" id="scen-exp-leads">192</strong>
+                <span class="small-muted" id="scen-exp-meta">~42 qualified · ₹260 CPL</span>
+              </div>
+              <div class="scenario-card" id="scen-high">
+                <span class="scenario-label">High Scenario</span>
+                <strong class="scenario-num" id="scen-high-leads">246</strong>
+                <span class="small-muted" id="scen-high-meta">~65 qualified · ₹203 CPL</span>
+              </div>
+            </div>
+
+            <p class="small-muted" style="font-size:0.82rem;" id="calc-unit-explainer">
+              Projected monthly <strong>Admission Enquiries</strong> and possible <strong>Qualified Visit / Counselling Requests</strong> for Education.
+            </p>
+
+            <!-- CHANNEL ALLOCATION MIX -->
+            <div style="background:rgba(255,255,255,0.9); border:1px solid var(--line-subtle); border-radius:16px; padding:0.95rem 1.1rem;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:0.86rem;">Where Your Leads Come From</strong>
-                <span class="small-muted" style="font-size:0.76rem;" id="calc-strat-label">Balanced Growth Mix</span>
+                <strong style="font-size:0.84rem;">Suggested Channel Allocation</strong>
+                <span class="small-muted" style="font-size:0.75rem;" id="calc-strat-label">Balanced Funnel</span>
               </div>
               <div class="channel-bar" aria-hidden="true">
                 <div class="channel-seg--google" id="seg-google" style="width:42%;"></div>
-                <div class="channel-seg--meta" id="seg-meta" style="width:35%;"></div>
-                <div class="channel-seg--website" id="seg-website" style="width:23%;"></div>
+                <div class="channel-seg--meta" id="seg-meta" style="width:36%;"></div>
+                <div class="channel-seg--website" id="seg-website" style="width:22%;"></div>
               </div>
               <div class="channel-legend">
-                <span><i class="legend-dot" style="background:var(--accent);"></i>Google Search: <strong id="leg-google">86</strong></span>
-                <span><i class="legend-dot" style="background:#f59e0b;"></i>Instagram / Meta: <strong id="leg-meta">72</strong></span>
-                <span><i class="legend-dot" style="background:#0f766e;"></i>Website &amp; Maps: <strong id="leg-website">47</strong></span>
+                <span><i class="legend-dot" style="background:var(--accent);"></i>Google Search: <strong id="leg-google">42%</strong></span>
+                <span><i class="legend-dot" style="background:#f59e0b;"></i>Meta / Instagram: <strong id="leg-meta">36%</strong></span>
+                <span><i class="legend-dot" style="background:#0f766e;"></i>Website &amp; SEO: <strong id="leg-website">22%</strong></span>
               </div>
             </div>
           </div>
 
-          <!-- SMART PACKAGE RECOMMENDATION + ACTION -->
-          <div style="background:#ffffff; border:1px solid var(--line-subtle); border-radius:16px; padding:1.1rem 1.25rem; display:flex; flex-direction:column; gap:0.85rem; box-shadow:var(--shadow-sm);">
+          <!-- SUGGESTED AGENCY PACKAGE (SEPARATE FROM AD SPEND) -->
+          <div style="background:#ffffff; border:1px solid var(--line-subtle); border-radius:16px; padding:1.05rem 1.2rem; display:flex; flex-direction:column; gap:0.8rem; box-shadow:var(--shadow-sm);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
               <div>
-                <span class="small-muted" style="font-size:0.75rem; font-weight:700;">Recommended Package for This Budget</span>
-                <strong id="calc-rec-pkg" style="display:block; font-family:var(--font-display); font-size:1.1rem; color:var(--ink-primary);">Growth Package</strong>
+                <span class="small-muted" style="font-size:0.74rem; font-weight:700;">Suggested Agency Build Package (Separate from Ad Spend)</span>
+                <strong id="calc-rec-pkg" style="display:block; font-family:var(--font-display); font-size:1.08rem; color:var(--ink-primary);">Growth Package — ₹59,999</strong>
               </div>
-              <span class="status-pill status-pill--in_progress" id="calc-est-rev">Est. Pipeline: ₹22,05,000</span>
+              <span class="status-pill status-pill--in_progress" id="calc-rec-time">4–5 Weeks</span>
             </div>
 
             <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-              <a href="client-dashboard.html" class="btn btn--primary" id="calc-open-dash-btn" style="flex:1;">
-                See Live Lead Dashboard &rarr;
+              <a href="contact.html" class="btn btn--primary" id="calc-lock-budget-btn" style="flex:1;">
+                Request Quotation With This Plan &rarr;
               </a>
-              <a href="contact.html" class="btn btn--secondary" id="calc-lock-budget-btn" style="flex:1;">
-                Start With This Budget
+              <a href="client-dashboard.html" class="btn btn--secondary" id="calc-open-demo-btn" style="flex:1;">
+                Explore Portal Demo
               </a>
             </div>
           </div>
@@ -165,23 +176,20 @@ export function mountLeadCalculator(containerId) {
     </div>
   `;
 
-  const bars3d = mountLeadBarsScene(document.getElementById('calc-3d-stage'), getIndustry());
+  const bars3d = lazyMount3D(document.getElementById('calc-3d-stage'), 'mountLeadBarsScene', () => [getIndustry()]);
 
   const slider = document.getElementById('calc-budget-slider');
   const indSelect = document.getElementById('calc-industry-select');
 
   function renderQuickPresets() {
     const cur = CURRENCIES[currency];
-    const presets = currency === 'INR'
-      ? [20000, 45000, 100000, 200000]
-      : [500, 1500, 3500, 7500];
-
+    const presets = currency === 'INR' ? [25000, 50000, 100000, 200000] : [500, 1500, 3500, 7500];
     const wrap = document.getElementById('calc-quick-budgets');
     wrap.innerHTML = presets
       .map(
         (val) => `
         <button type="button" class="soft-badge" data-quick-budget="${val}" style="cursor:pointer; font-size:0.75rem; padding:0.32rem 0.75rem; ${val === budget ? 'border-color:var(--accent); color:var(--accent-deep); background:var(--accent-soft);' : ''}">
-          ${cur.format(val)}
+          ${escapeHtml(cur.format(val))}
         </button>
       `
       )
@@ -191,17 +199,16 @@ export function mountLeadCalculator(containerId) {
       btn.addEventListener('click', () => {
         budget = Number(btn.getAttribute('data-quick-budget'));
         slider.value = String(budget);
-        updateCalc();
+        updateCalc(true);
       });
     });
   }
 
-  function updateCalc() {
+  function updateCalc(userInteracted = false) {
     const ind = getIndustry();
     const cur = CURRENCIES[currency];
     indSelect.value = ind.id;
 
-    // Update slider bounds & fill track %
     slider.min = String(cur.minBudget);
     slider.max = String(cur.maxBudget);
     slider.step = String(cur.step);
@@ -218,42 +225,50 @@ export function mountLeadCalculator(containerId) {
     const f = calculateLeadForecast(ind.id, budget, currency, strategyId);
 
     document.getElementById('calc-budget-display').innerHTML =
-      `${f.budgetFormatted}<span style="font-size:0.9rem; font-weight:600; color:var(--ink-muted);">/mo</span>`;
-    document.getElementById('calc-lead-unit').textContent = `Estimated Monthly ${ind.leadBenchmarks.leadUnit}`;
-    document.getElementById('calc-leads-range').textContent = `${f.minLeads} – ${f.maxLeads}`;
-    document.getElementById('calc-leads-sub').innerHTML =
-      `Projected for <strong style="color:var(--ink-primary);">${ind.name}</strong> at ${f.budgetFormatted}/month`;
-    document.getElementById('calc-roi-badge').textContent = `Est. ${f.roiText} Potential Return`;
+      `${escapeHtml(f.adBudgetFormatted)}<span style="font-size:0.9rem; font-weight:600; color:var(--ink-muted);">/mo</span>`;
 
-    document.getElementById('calc-conversions').textContent = `${f.conversions} / mo`;
-    document.getElementById('calc-conversion-label').textContent = ind.leadBenchmarks.conversionUnit;
-    document.getElementById('calc-cpl').textContent = f.cplFormatted;
-    document.getElementById('calc-reach').textContent = `${f.reach.toLocaleString('en-IN')}+`;
+    document.getElementById('calc-assumed-cpl').textContent = f.assumedCplFormatted;
+    document.getElementById('calc-assumed-conv').textContent = f.assumedConvRatePercent;
 
-    document.getElementById('calc-strat-label').textContent = `${f.strategy.name} Mix`;
+    document.getElementById('scen-low-leads').textContent = String(f.scenarios.low.leads);
+    document.getElementById('scen-low-meta').textContent = `~${f.scenarios.low.enquiries} enquiries · ${f.scenarios.low.cplFormatted} CPL`;
+
+    document.getElementById('scen-exp-leads').textContent = String(f.scenarios.expected.leads);
+    document.getElementById('scen-exp-meta').textContent = `~${f.scenarios.expected.enquiries} enquiries · ${f.scenarios.expected.cplFormatted} CPL`;
+
+    document.getElementById('scen-high-leads').textContent = String(f.scenarios.high.leads);
+    document.getElementById('scen-high-meta').textContent = `~${f.scenarios.high.enquiries} enquiries · ${f.scenarios.high.cplFormatted} CPL`;
+
+    document.getElementById('calc-unit-explainer').innerHTML =
+      `Illustrative monthly <strong>${escapeHtml(ind.planningAssumptions.leadUnit)}</strong> and possible <strong>${escapeHtml(ind.planningAssumptions.conversionUnit)}</strong> for ${escapeHtml(ind.name)}.`;
+
+    document.getElementById('calc-strat-label').textContent = f.strategy.name;
     document.getElementById('seg-google').style.width = `${f.mix.google}%`;
     document.getElementById('seg-meta').style.width = `${f.mix.meta}%`;
     document.getElementById('seg-website').style.width = `${f.mix.website}%`;
-    document.getElementById('leg-google').textContent = `${f.channelLeads.google}`;
-    document.getElementById('leg-meta').textContent = `${f.channelLeads.meta}`;
-    document.getElementById('leg-website').textContent = `${f.channelLeads.website}`;
+    document.getElementById('leg-google').textContent = `${f.mix.google}%`;
+    document.getElementById('leg-meta').textContent = `${f.mix.meta}%`;
+    document.getElementById('leg-website').textContent = `${f.mix.website}%`;
 
-    document.getElementById('calc-rec-pkg').textContent = `${f.recommendedPkg.name} Package (${f.recommendedPkg.timeline})`;
-    document.getElementById('calc-est-rev').textContent = `Est. Value: ${f.estRevenueFormatted}`;
+    const pkgPrice = getPackagePrice(f.recommendedPkgId, currency);
+    document.getElementById('calc-rec-pkg').textContent = `${f.recommendedPkg.name} Package — ${pkgPrice}`;
+    document.getElementById('calc-rec-time').textContent = f.recommendedPkg.timeline;
 
-    const dashUrl = `client-dashboard.html?industry=${ind.id}&package=${f.recommendedPkgId}&budget=${budget}&currency=${currency}`;
     const contactUrl = `contact.html?industry=${ind.id}&package=${f.recommendedPkgId}&budget=${budget}&currency=${currency}`;
-    document.getElementById('calc-open-dash-btn').setAttribute('href', dashUrl);
     document.getElementById('calc-lock-budget-btn').setAttribute('href', contactUrl);
 
     renderQuickPresets();
     bars3d.update(ind.accentHex, ratio, f.mix);
+
+    if (userInteracted && !hasTrackedUse) {
+      hasTrackedUse = true;
+      trackEvent('calculator_used', { industry: ind.id, currency, budget, strategy: strategyId });
+    }
   }
 
-  // Event listeners
   slider.addEventListener('input', (e) => {
     budget = Number(e.target.value);
-    updateCalc();
+    updateCalc(true);
   });
 
   indSelect.addEventListener('change', (e) => {
@@ -268,7 +283,7 @@ export function mountLeadCalculator(containerId) {
       budget = CURRENCIES[currency].defaultBudget;
       setCurrency(currency);
       host.querySelectorAll('[data-curr]').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-curr') === currency));
-      updateCalc();
+      updateCalc(true);
     });
   });
 
@@ -276,20 +291,24 @@ export function mountLeadCalculator(containerId) {
     btn.addEventListener('click', () => {
       strategyId = btn.getAttribute('data-strategy');
       host.querySelectorAll('[data-strategy]').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-strategy') === strategyId));
-      updateCalc();
+      updateCalc(true);
     });
   });
 
-  onIndustryChange(() => updateCalc());
+  document.getElementById('calc-lock-budget-btn')?.addEventListener('click', () => {
+    trackEvent('package_selected', { source: 'calculator', industry: getIndustry().id, budget, currency });
+  });
+
+  onIndustryChange(() => updateCalc(false));
   onCurrencyChange((c) => {
     if (c !== currency) {
       currency = c;
       budget = CURRENCIES[currency].defaultBudget;
       host.querySelectorAll('[data-curr]').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-curr') === currency));
-      updateCalc();
+      updateCalc(false);
     }
   });
 
-  updateCalc();
+  updateCalc(false);
   return { updateCalc };
 }

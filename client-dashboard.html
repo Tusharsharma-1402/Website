@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Client Work &amp; Lead Dashboard — Luma Studio</title>
-  <meta name="description" content="Live shareable Client Dashboard where Luma Studio clients track every package deliverable, monthly leads generated from their budget, design approvals, and shared files." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Client Portal — LUMA STUDIO</title>
+  <meta name="description" content="Authenticated LUMA STUDIO Client Portal for verified project progress, deliverable approvals, private file vault downloads, and verified campaign reporting." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,173 +15,227 @@
 <body>
   <header id="site-header"></header>
 
-  <main>
-    <!-- CLIENT WORKSPACE HEADER -->
-    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2rem, 4.5vh, 3.4rem)); padding-bottom: 1.5rem;">
+  <main id="main-content">
+    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2rem, 4.5vh, 3.2rem)); padding-bottom: 1.25rem;">
       <div class="container">
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem;">
           <div>
-            <span class="kicker" id="dash-kicker">Client Work Dashboard · Growth Package</span>
-            <h1 class="title-xl" id="dash-client-heading">Meridian Academy</h1>
-            <p class="subtitle" style="margin-top:0.55rem;" id="dash-subtitle">
-              Track live project deliverables, monthly leads generated from your budget, design approvals, and shared files—all in one link.
+            <span class="kicker" id="portal-kicker">Client Portal</span>
+            <h1 class="title-xl" id="portal-heading">Client Workspace</h1>
+            <p class="subtitle" style="margin-top:0.5rem;" id="portal-subtitle">
+              Switch between the clearly labelled Demo Environment or sign in to Authentic Client Mode for verified project data, approvals, and private files.
             </p>
           </div>
-          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn--primary" id="copy-client-link-btn">
-              Copy Shareable Client Link
+
+          <div class="pill-switch" role="tablist" aria-label="Portal environment mode">
+            <button type="button" class="pill-switch__btn is-active" role="tab" aria-selected="true" id="tab-demo-mode" data-mode="demo">
+              Demo Mode (Illustrative)
             </button>
-            <button type="button" class="btn btn--secondary" id="toggle-client-view-btn">
-              Preview as Client
+            <button type="button" class="pill-switch__btn" role="tab" aria-selected="false" id="tab-client-mode" data-mode="client">
+              Authentic Client Sign-In
             </button>
           </div>
-        </div>
-
-        <!-- STUDIO LINK BUILDER BAR (Hidden automatically when client opens ?view=client link) -->
-        <div class="share-toolbar" id="studio-link-toolbar" style="margin-top:1.5rem;" role="region" aria-label="Customize shareable client link">
-          <div class="field">
-            <label for="dash-client-input">Client Business Name</label>
-            <input type="text" id="dash-client-input" placeholder="e.g. Sunbeam Coffee & Bakehouse" />
-          </div>
-
-          <div class="field">
-            <label for="dash-industry-select">Industry</label>
-            <select id="dash-industry-select">
-              <option value="education">Education</option>
-              <option value="hospitality">Hospitality</option>
-              <option value="cafes">Cafés</option>
-              <option value="healthcare">Healthcare</option>
-              <option value="retail">Retail</option>
-              <option value="architecture">Real Estate</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="dash-package-select">Active Package</label>
-            <select id="dash-package-select">
-              <option value="starter">Starter</option>
-              <option value="growth">Growth</option>
-              <option value="complete">Complete Partner</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="dash-budget-input">Monthly Ad Budget (<span id="dash-curr-sym">₹</span>)</label>
-            <input type="number" id="dash-budget-input" min="5000" step="5000" value="45000" />
-          </div>
-
-          <button type="button" class="btn btn--soft" id="apply-client-link-btn" style="height:46px;">
-            Update Preview
-          </button>
         </div>
       </div>
     </section>
 
-    <!-- LIVE PACKAGE OVERVIEW + LEADS TRACKER + 3D PROGRESS RING -->
-    <section class="section section--tight" aria-label="Project Status Overview">
+    <!-- ====================================================================
+         ENVIRONMENT A: DEMO MODE (STRICTLY ILLUSTRATIVE)
+         ==================================================================== -->
+    <section class="section section--tight" id="demo-environment" aria-label="Demo Environment">
       <div class="container">
+        <div class="demo-banner" role="note" id="demo-disclosure-banner">
+          <div>
+            <strong>DEMO ENVIRONMENT — All displayed data is illustrative.</strong>
+            <div style="font-size:0.84rem; margin-top:0.15rem;">
+              No real client performance is shown here. Switch to <em>Authentic Client Sign-In</em> to access verified backend project data.
+            </div>
+          </div>
+          <button type="button" class="btn btn--primary" id="switch-to-auth-btn" style="padding:0.58rem 1.1rem; font-size:0.82rem;">
+            Sign In to Client Account &rarr;
+          </button>
+        </div>
+
         <div class="dash-grid">
-          <!-- LEFT COLUMN: LEADS + DELIVERABLES -->
-          <div style="display:flex; flex-direction:column; gap:1.5rem;">
-            <!-- LIVE MONTHLY LEADS & BUDGET CARD -->
-            <div class="card" style="background:linear-gradient(155deg, #ffffff 0%, var(--accent-soft) 100%); border-color:var(--accent-border);">
+          <div style="display:flex; flex-direction:column; gap:1.4rem;">
+            <!-- ILLUSTRATIVE METRICS -->
+            <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem;">
                 <div>
-                  <span class="kicker" style="margin-bottom:0.35rem;">Live Lead Performance · This Month</span>
-                  <h2 class="title-md" id="dash-leads-headline">Projected Monthly Lead Pace</h2>
+                  <span class="kicker" style="margin-bottom:0.3rem;">Illustrative Sample Metrics</span>
+                  <h2 class="title-md">Campaign Snapshot (Demo Sample)</h2>
                 </div>
-                <span class="status-pill status-pill--completed" id="dash-budget-pill">Budget: ₹45,000/mo</span>
+                <span class="status-pill status-pill--scheduled">Illustrative Only</span>
               </div>
-
-              <div class="lead-kpi-grid" style="margin-top:1.1rem;">
-                <div class="lead-kpi-box">
-                  <strong id="dash-leads-target" style="color:var(--accent-deep);">174 – 242</strong>
-                  <span id="dash-leads-unit">Monthly Leads Target</span>
-                </div>
-                <div class="lead-kpi-box">
-                  <strong id="dash-leads-live">148</strong>
-                  <span>Captured So Far (Month-to-Date)</span>
-                </div>
-                <div class="lead-kpi-box">
-                  <strong id="dash-leads-cpl">₹210</strong>
-                  <span>Actual Avg Cost Per Lead</span>
-                </div>
-              </div>
+              <p class="small-muted" id="demo-metrics-note" style="margin-top:0.35rem;"></p>
+              <div class="lead-kpi-grid" style="margin-top:1rem; grid-template-columns:repeat(4, minmax(0, 1fr));" id="demo-metrics-grid"></div>
             </div>
 
-            <!-- SUMMARY PROGRESS CARD -->
+            <!-- ILLUSTRATIVE TASKS -->
             <div class="card">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
-                <div>
-                  <span class="kicker" id="summary-pkg-pill">Active Package: Growth</span>
-                  <h2 class="title-md" id="summary-status-title">Package deliverables on schedule</h2>
-                  <p class="small-muted" style="margin-top:0.25rem;" id="summary-counts">3 completed · 2 in progress · 2 upcoming</p>
-                </div>
-                <strong id="summary-percent" style="font-family:var(--font-display); font-size:2.1rem; color:var(--accent-deep); line-height:1;">43%</strong>
-              </div>
-              <div class="dash-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="dash-progress-aria">
-                <div class="dash-progress-fill" id="dash-progress-fill" style="width:43%;"></div>
-              </div>
-            </div>
-
-            <!-- DELIVERABLES LIST -->
-            <div class="card">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem; margin-bottom:1.15rem;">
-                <div>
-                  <h2 class="title-md">Your Package Deliverables</h2>
-                  <p class="small-muted" id="deliverables-sub">Everything included in your Growth package</p>
-                </div>
-                <div class="pill-switch" role="group" aria-label="Filter work status">
-                  <button type="button" class="pill-switch__btn is-active" data-filter="all" id="filter-all">All</button>
-                  <button type="button" class="pill-switch__btn" data-filter="completed" id="filter-completed">Done</button>
-                  <button type="button" class="pill-switch__btn" data-filter="in_progress" id="filter-active">In Progress</button>
-                  <button type="button" class="pill-switch__btn" data-filter="scheduled" id="filter-scheduled">Upcoming</button>
-                </div>
-              </div>
-
-              <div class="choice-stack" id="dash-deliverables-list"></div>
-            </div>
-
-            <!-- OPTIONAL HIGHER-TIER ITEMS -->
-            <div class="card" id="upgrade-preview-card">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
-                <div>
-                  <h3 class="title-md" style="font-size:1.25rem;">Available if You Upgrade Later</h3>
-                  <p class="small-muted">Extra work items unlocked in higher packages—never added unless you request them.</p>
-                </div>
-                <a href="packages.html" data-internal-nav class="btn btn--soft" style="padding:0.55rem 1rem; font-size:0.82rem;">
-                  Compare Packages
-                </a>
-              </div>
-              <div class="choice-stack" id="dash-locked-list"></div>
+              <h2 class="title-md">Sample Project Deliverables</h2>
+              <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">In Authentic Client Mode, tasks are fetched from PostgreSQL and updated by your project manager.</p>
+              <div class="choice-stack" id="demo-tasks-list"></div>
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: VIVID 3D RING + APPROVALS + FILES -->
-          <div style="display:flex; flex-direction:column; gap:1.5rem;">
-            <!-- 3D PROGRESS RING -->
-            <div class="stage-box" id="dash-3d-ring" style="min-height:275px;" aria-label="3D live project progress indicator">
+          <div style="display:flex; flex-direction:column; gap:1.4rem;">
+            <div class="stage-box" id="demo-3d-ring" style="min-height:255px;" aria-label="Illustrative 3D visual">
               <div class="stage-bar-top">
-                <span class="soft-badge" id="ring-pkg-badge">Growth Plan</span>
-                <span class="soft-badge" id="ring-timeline-badge">4–5 Weeks</span>
+                <span class="soft-badge">Demo Mode Visual</span>
+                <span class="soft-badge">Illustrative Only</span>
               </div>
-              <span class="canvas-hint" id="ring-caption">Live Progress Visual · Drag to Spin</span>
+              <span class="canvas-hint">Drag to spin</span>
             </div>
 
-            <!-- DESIGN & WORK APPROVALS -->
             <div class="card">
-              <span class="kicker">Ready for Your Review</span>
-              <h2 class="title-md">Quick Approvals</h2>
-              <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">Tap Approve when a piece of work looks good, or ask for a quick tweak.</p>
-              <div class="choice-stack" id="dash-approvals-list"></div>
+              <span class="kicker">Illustrative Approval Queue</span>
+              <h2 class="title-md">Sample Deliverable Approvals</h2>
+              <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">Real approvals require client authentication and are saved to the database across all devices.</p>
+              <div class="choice-stack" id="demo-approvals-list"></div>
             </div>
 
-            <!-- SHARED FILES & LINKS -->
             <div class="card">
-              <span class="kicker">Shared Vault</span>
-              <h2 class="title-md">Your Live Links &amp; Files</h2>
-              <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">Files unlocked for your active package stay here anytime you need them.</p>
-              <div class="choice-stack" id="dash-files-list"></div>
+              <span class="kicker">Private Vault Preview</span>
+              <h2 class="title-md">Sample Shared Files</h2>
+              <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">Authentic client files are stored in a private bucket and downloaded via temporary 60-second signed URLs.</p>
+              <div class="choice-stack" id="demo-files-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ENVIRONMENT B: AUTHENTIC CLIENT MODE (SERVER-VERIFIED ONLY)
+         ==================================================================== -->
+    <section class="section section--tight" id="authentic-environment" hidden aria-label="Authentic Client Portal">
+      <div class="container">
+        <!-- CONFIG WARNING WHEN SUPABASE IS NOT YET CONNECTED -->
+        <div class="alert-box alert-box--info" id="auth-config-notice" hidden style="margin-bottom:1.5rem;">
+          <strong>Backend awaiting Supabase credentials:</strong> Authentic Client Mode connects to your Supabase Auth, PostgreSQL RLS tables, and <code>client-portal</code> Edge Function. Add your public <code>supabaseUrl</code> and <code>supabaseAnonKey</code> in <code>js/config.js</code> after deploying the migrations in <code>supabase/migrations/</code>. See <code>docs/SETUP_AND_DEPLOYMENT.md</code>.
+        </div>
+
+        <!-- AUTHENTICATION GATE -->
+        <div id="client-auth-gate" class="card" style="max-width:760px; margin:0 auto;">
+          <span class="kicker">Authorised Client Access</span>
+          <h2 class="title-md">Sign in to your verified client workspace</h2>
+          <p class="small-muted" style="margin-top:0.35rem;">
+            Access is strictly verified server-side. URL parameters or local storage are never accepted as proof of authorisation.
+          </p>
+
+          <div class="pill-switch" role="tablist" aria-label="Authentication method" style="margin-top:1.25rem;">
+            <button type="button" class="pill-switch__btn is-active" data-auth-tab="password" id="auth-tab-password">Email &amp; Password</button>
+            <button type="button" class="pill-switch__btn" data-auth-tab="magic" id="auth-tab-magic">Magic Link</button>
+            <button type="button" class="pill-switch__btn" data-auth-tab="token" id="auth-tab-token">Client Access Key</button>
+          </div>
+
+          <div id="auth-error-box" class="alert-box alert-box--error" hidden style="margin-top:1rem;" role="alert"></div>
+          <div id="auth-success-box" class="alert-box alert-box--success" hidden style="margin-top:1rem;" role="status"></div>
+
+          <!-- METHOD 1: EMAIL + PASSWORD -->
+          <form id="form-auth-password" class="simple-form" style="margin-top:1.25rem;" novalidate>
+            <div class="field">
+              <label for="login-email">Client Email</label>
+              <input type="email" id="login-email" autocomplete="email" required placeholder="client@company.com" />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" autocomplete="current-password" required placeholder="Enter your password" />
+            </div>
+            <div class="field field--full">
+              <button type="submit" class="btn btn--primary" id="btn-login-password">Sign In Securely &rarr;</button>
+            </div>
+          </form>
+
+          <!-- METHOD 2: MAGIC LINK -->
+          <form id="form-auth-magic" class="simple-form" style="margin-top:1.25rem;" hidden novalidate>
+            <div class="field field--full">
+              <label for="magic-email">Registered Client Email</label>
+              <input type="email" id="magic-email" autocomplete="email" required placeholder="client@company.com" />
+            </div>
+            <div class="field field--full">
+              <button type="submit" class="btn btn--primary" id="btn-login-magic">Send One-Time Sign-In Link &rarr;</button>
+            </div>
+          </form>
+
+          <!-- METHOD 3: CRYPTOGRAPHICALLY RANDOM ACCESS KEY (SHA-256 verified server-side) -->
+          <form id="form-auth-token" class="simple-form" style="margin-top:1.25rem;" hidden novalidate>
+            <div class="field field--full">
+              <label for="access-key-input">Agency-Issued Client Access Key</label>
+              <input type="password" id="access-key-input" autocomplete="off" required placeholder="Paste the 64-character access key issued by Luma Studio" />
+              <span class="small-muted" style="font-size:0.78rem;">Verified against SHA-256 hashes on the server. Never shared in browser URLs.</span>
+            </div>
+            <div class="field field--full">
+              <button type="submit" class="btn btn--primary" id="btn-login-token">Verify Access Key &rarr;</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- VERIFIED CLIENT WORKSPACE (Rendered strictly from server response) -->
+        <div id="client-verified-workspace" hidden>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+              <span class="auth-verified-badge" id="verified-badge">Verified Client Session</span>
+              <strong id="verified-business-name" style="font-family:var(--font-display); font-size:1.35rem;"></strong>
+              <span class="small-muted" id="verified-package-meta"></span>
+            </div>
+            <div style="display:flex; gap:0.6rem;">
+              <button type="button" class="btn btn--secondary" id="btn-refresh-workspace" style="padding:0.55rem 1rem; font-size:0.84rem;">Refresh Data</button>
+              <button type="button" class="btn btn--soft" id="btn-sign-out" style="padding:0.55rem 1rem; font-size:0.84rem;">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <!-- LEFT: VERIFIED CAMPAIGN METRICS + PROJECTS & TASKS -->
+            <div style="display:flex; flex-direction:column; gap:1.5rem;">
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                  <div>
+                    <span class="kicker" style="margin-bottom:0.25rem;">Verified Backend Reporting</span>
+                    <h2 class="title-md">Actual Campaign Performance</h2>
+                  </div>
+                  <span class="small-muted" id="verified-metrics-period">Latest verified period</span>
+                </div>
+                <div class="lead-kpi-grid" id="verified-metrics-grid" style="margin-top:1rem; grid-template-columns:repeat(4, minmax(0, 1fr));"></div>
+              </div>
+
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.75rem;">
+                  <div>
+                    <h2 class="title-md" id="verified-project-title">Active Project Deliverables</h2>
+                    <p class="small-muted" id="verified-project-summary" style="margin-top:0.2rem;"></p>
+                  </div>
+                  <strong id="verified-progress-pct" style="font-family:var(--font-display); font-size:1.6rem; color:var(--accent-deep);">—</strong>
+                </div>
+                <div class="dash-progress-bar" style="margin-bottom:1.15rem;">
+                  <div class="dash-progress-fill" id="verified-progress-fill" style="width:0%;"></div>
+                </div>
+                <div class="choice-stack" id="verified-tasks-list"></div>
+              </div>
+
+              <div class="card">
+                <span class="kicker">Reports Archive</span>
+                <h2 class="title-md">Monthly Reports</h2>
+                <div class="choice-stack" id="verified-reports-list" style="margin-top:0.9rem;"></div>
+              </div>
+            </div>
+
+            <!-- RIGHT: REAL APPROVALS + PRIVATE SIGNED FILE VAULT -->
+            <div style="display:flex; flex-direction:column; gap:1.5rem;">
+              <div class="card">
+                <span class="kicker">Shared Client Approvals</span>
+                <h2 class="title-md">Pending &amp; Past Deliverables</h2>
+                <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">All approvals and change requests are persisted in the database and notify your agency team.</p>
+                <div class="choice-stack" id="verified-approvals-list"></div>
+              </div>
+
+              <div class="card">
+                <span class="kicker">Private Storage Vault</span>
+                <h2 class="title-md">Confidential Project Files</h2>
+                <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">Files are served via temporary 60-second signed links after server-side authorisation.</p>
+                <div class="choice-stack" id="verified-files-list"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -191,277 +246,442 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { PACKAGES, CURRENCIES, getDashboardDeliverables, getPackagePrice, calculateLeadForecast } from './js/data.js';
-    import { initShell, getIndustry, setIndustry, onIndustryChange, getCurrency, showToast } from './js/shell.js';
-    import { mountProgressRingScene } from './js/engine3d.js';
+    import { DEMO_WORKSPACE, CURRENCIES } from './js/data.js';
+    import { isSupabaseConfigured } from './js/config.js';
+    import { initShell, showToast } from './js/shell.js';
+    import { lazyMount3D } from './js/engine3d-loader.js';
+    import { createEl, formatBytes, formatDateShort, safeUrl } from './js/security.js';
+    import {
+      consumeAuthHashIfPresent,
+      getAuthSession,
+      getStoredClientToken,
+      saveClientToken,
+      signInWithPassword,
+      requestMagicLink,
+      signOut,
+      fetchClientWorkspace,
+      submitClientApproval,
+      requestSignedFileUrl
+    } from './js/supabase-client.js';
 
     initShell('dashboard');
+    consumeAuthHashIfPresent();
 
-    const params = new URLSearchParams(window.location.search);
-    let activePackageId = PACKAGES[params.get('package')] ? params.get('package') : 'growth';
-    let activeCurrency = CURRENCIES[params.get('currency')] ? params.get('currency') : getCurrency();
-    let activeBudget = Number(params.get('budget')) || CURRENCIES[activeCurrency].defaultBudget;
-    let customClientName = params.get('client') || '';
-    let isClientView = params.get('view') === 'client';
-    let statusFilter = 'all';
+    const demoEnv = document.getElementById('demo-environment');
+    const authEnv = document.getElementById('authentic-environment');
+    const tabDemo = document.getElementById('tab-demo-mode');
+    const tabClient = document.getElementById('tab-client-mode');
+    const authGate = document.getElementById('client-auth-gate');
+    const verifiedWorkspace = document.getElementById('client-verified-workspace');
+    const authErrorBox = document.getElementById('auth-error-box');
+    const authSuccessBox = document.getElementById('auth-success-box');
 
-    const APPROVAL_KEY = 'luma_client_approvals_v2';
-    function loadApprovalsMap() {
-      try { return JSON.parse(localStorage.getItem(APPROVAL_KEY) || '{}'); } catch (_) { return {}; }
-    }
-    function saveApprovalsMap(map) {
-      try { localStorage.setItem(APPROVAL_KEY, JSON.stringify(map)); } catch (_) {}
-    }
+    // Mount subtle 3D ring strictly for Demo Mode visual
+    lazyMount3D(document.getElementById('demo-3d-ring'), 'mountProgressRingScene', () => [0x2563eb, 50]);
 
-    const ring3d = mountProgressRingScene(document.getElementById('dash-3d-ring'), getIndustry().accentHex, 50);
+    function setMode(mode) {
+      const isClient = mode === 'client';
+      demoEnv.hidden = isClient;
+      authEnv.hidden = !isClient;
+      tabDemo.classList.toggle('is-active', !isClient);
+      tabDemo.setAttribute('aria-selected', String(!isClient));
+      tabClient.classList.toggle('is-active', isClient);
+      tabClient.setAttribute('aria-selected', String(isClient));
 
-    function syncUrlParams() {
-      const ind = getIndustry();
-      const url = new URL(window.location.href);
-      url.searchParams.set('industry', ind.id);
-      url.searchParams.set('package', activePackageId);
-      url.searchParams.set('budget', String(activeBudget));
-      url.searchParams.set('currency', activeCurrency);
-      url.searchParams.set('client', customClientName.trim() || ind.sampleClient);
-      if (isClientView) url.searchParams.set('view', 'client');
-      else url.searchParams.delete('view');
-      window.history.replaceState({}, '', url.toString());
-    }
+      document.getElementById('auth-config-notice').hidden = !isClient || isSupabaseConfigured();
 
-    function buildShareableClientUrl() {
-      const ind = getIndustry();
-      const url = new URL(window.location.href);
-      url.searchParams.set('industry', ind.id);
-      url.searchParams.set('package', activePackageId);
-      url.searchParams.set('budget', String(activeBudget));
-      url.searchParams.set('currency', activeCurrency);
-      url.searchParams.set('client', customClientName.trim() || ind.sampleClient);
-      url.searchParams.set('view', 'client');
-      return url.toString();
-    }
-
-    const STATUS_LABELS = { completed: 'Completed', in_progress: 'In Progress', scheduled: 'Scheduled' };
-
-    function renderDashboard() {
-      const ind = getIndustry();
-      const pkg = PACKAGES[activePackageId];
-      const cur = CURRENCIES[activeCurrency];
-      const clientTitle = customClientName.trim() || ind.sampleClient;
-      const { items, locked } = getDashboardDeliverables(ind.id, activePackageId);
-
-      // Lead forecast tied to active budget & industry
-      const forecast = calculateLeadForecast(ind.id, activeBudget, activeCurrency, 'balanced');
-      const liveMtdLeads = Math.max(4, Math.round(forecast.midLeads * 0.72));
-      const actualCpl = cur.format(Math.max(30, forecast.cplDisplay * 0.94));
-
-      document.getElementById('dash-budget-pill').textContent = `Budget: ${forecast.budgetFormatted}/mo`;
-      document.getElementById('dash-leads-headline').textContent = `${ind.leadBenchmarks.leadUnit} · On Track`;
-      document.getElementById('dash-leads-target').textContent = `${forecast.minLeads} – ${forecast.maxLeads}`;
-      document.getElementById('dash-leads-unit').textContent = `Monthly ${ind.leadBenchmarks.leadUnit} Target`;
-      document.getElementById('dash-leads-live').textContent = String(liveMtdLeads);
-      document.getElementById('dash-leads-cpl').textContent = actualCpl;
-
-      // Toolbar controls
-      document.getElementById('studio-link-toolbar').hidden = isClientView;
-      document.getElementById('toggle-client-view-btn').textContent = isClientView ? 'Show Link Builder' : 'Preview as Client';
-      document.getElementById('dash-client-input').value = clientTitle;
-      document.getElementById('dash-industry-select').value = ind.id;
-      document.getElementById('dash-package-select').value = activePackageId;
-      document.getElementById('dash-budget-input').value = String(activeBudget);
-      document.getElementById('dash-curr-sym').textContent = cur.symbol;
-
-      // Headings
-      document.getElementById('dash-kicker').textContent = `${ind.name} · ${pkg.name} Package`;
-      document.getElementById('dash-client-heading').textContent = clientTitle;
-      document.getElementById('summary-pkg-pill').textContent = `Active Package: ${pkg.name} (${getPackagePrice(activePackageId, activeCurrency)})`;
-      document.getElementById('deliverables-sub').textContent = `All ${items.length} work items included in your ${pkg.name} package for ${ind.name}`;
-      document.getElementById('ring-pkg-badge').textContent = `${pkg.name} Plan`;
-      document.getElementById('ring-timeline-badge').textContent = pkg.timeline;
-
-      // Progress calculation
-      const doneCount = items.filter((i) => i.status === 'completed').length;
-      const activeCount = items.filter((i) => i.status === 'in_progress').length;
-      const upcomingCount = items.filter((i) => i.status === 'scheduled').length;
-      const weightedPct = Math.round(((doneCount + activeCount * 0.45) / Math.max(1, items.length)) * 100);
-
-      document.getElementById('summary-counts').textContent = `${doneCount} completed · ${activeCount} in progress · ${upcomingCount} upcoming`;
-      document.getElementById('summary-percent').textContent = `${weightedPct}%`;
-      document.getElementById('dash-progress-fill').style.width = `${weightedPct}%`;
-      document.getElementById('dash-progress-aria').setAttribute('aria-valuenow', String(weightedPct));
-      document.getElementById('ring-caption').textContent = `${weightedPct}% Complete · Drag to Spin`;
-
-      ring3d.update(ind.accentHex, weightedPct);
-
-      // Deliverables
-      const filtered = statusFilter === 'all' ? items : items.filter((i) => i.status === statusFilter);
-      const delivContainer = document.getElementById('dash-deliverables-list');
-      delivContainer.innerHTML = filtered.length
-        ? filtered
-            .map(
-              (item) => `
-            <div class="deliverable-item" id="deliv-${item.id}">
-              <span class="check-circle" aria-hidden="true">${item.status === 'completed' ? '✓' : '•'}</span>
-              <div>
-                <strong style="font-size:0.94rem; display:block;">${item.title}</strong>
-                <span class="small-muted" style="display:block; font-size:0.84rem; margin-top:0.15rem;">${item.note}</span>
-                <span class="small-muted" style="display:inline-block; font-size:0.75rem; margin-top:0.35rem;">${item.phase} · ${item.updated}</span>
-              </div>
-              <span class="status-pill status-pill--${item.status}">${STATUS_LABELS[item.status]}</span>
-            </div>
-          `
-            )
-            .join('')
-        : `<p class="small-muted" style="padding:0.75rem 0;">No tasks in this filter right now.</p>`;
-
-      // Locked upgrade items
-      const upgradeCard = document.getElementById('upgrade-preview-card');
-      if (locked.length === 0) {
-        upgradeCard.hidden = true;
-      } else {
-        upgradeCard.hidden = false;
-        document.getElementById('dash-locked-list').innerHTML = locked
-          .map(
-            (item) => `
-            <div class="deliverable-item is-locked">
-              <span class="check-circle" aria-hidden="true" style="background:#efeae2; color:#8a8279;">+</span>
-              <div>
-                <strong style="font-size:0.92rem; display:block;">${item.title}</strong>
-                <span class="small-muted" style="display:block; font-size:0.82rem; margin-top:0.15rem;">${item.note}</span>
-              </div>
-              <span class="status-pill status-pill--locked">In ${PACKAGES[item.tier].name}</span>
-            </div>
-          `
-          )
-          .join('');
+      if (isClient && (getAuthSession() || getStoredClientToken())) {
+        loadVerifiedWorkspace();
       }
+    }
 
-      // Approvals
-      const savedMap = loadApprovalsMap();
-      const approvalsList = document.getElementById('dash-approvals-list');
-      approvalsList.innerHTML = ind.approvals
-        .map((app) => {
-          const storageKey = `${ind.id}:${activePackageId}:${app.id}`;
-          const state = savedMap[storageKey] || app.status;
-          return `
-            <div class="approval-card" id="approval-${app.id}">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                <strong style="font-size:0.92rem;">${app.title}</strong>
-                <span class="status-pill ${state === 'approved' ? 'status-pill--completed' : state === 'tweak' ? 'status-pill--in_progress' : 'status-pill--scheduled'}">
-                  ${state === 'approved' ? 'Approved' : state === 'tweak' ? 'Edit Requested' : 'Needs Review'}
-                </span>
-              </div>
-              <span class="small-muted" style="font-size:0.82rem;">${app.summary}</span>
-              <div style="display:flex; gap:0.5rem; margin-top:0.2rem;">
-                <button type="button" class="btn btn--soft" data-approve="${storageKey}" style="padding:0.45rem 0.9rem; font-size:0.78rem;">
-                  Approve
-                </button>
-                <button type="button" class="btn btn--secondary" data-tweak="${storageKey}" style="padding:0.45rem 0.9rem; font-size:0.78rem;">
-                  Request Edit
-                </button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
+    tabDemo.addEventListener('click', () => setMode('demo'));
+    tabClient.addEventListener('click', () => setMode('client'));
+    document.getElementById('switch-to-auth-btn')?.addEventListener('click', () => setMode('client'));
 
-      approvalsList.querySelectorAll('[data-approve]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const map = loadApprovalsMap();
-          map[btn.getAttribute('data-approve')] = 'approved';
-          saveApprovalsMap(map);
-          showToast('Marked as approved for your Luma Studio team');
-          renderDashboard();
-        });
-      });
+    // =========================================================================
+    // RENDER DEMO MODE (Strictly labelled illustrative — zero fake persistence)
+    // =========================================================================
+    function renderDemoMode() {
+      const d = DEMO_WORKSPACE;
+      document.getElementById('demo-metrics-note').textContent = d.campaign_metrics.note;
 
-      approvalsList.querySelectorAll('[data-tweak]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const map = loadApprovalsMap();
-          map[btn.getAttribute('data-tweak')] = 'tweak';
-          saveApprovalsMap(map);
-          showToast('Edit request saved — our designer will follow up');
-          renderDashboard();
-        });
-      });
-
-      // Shared Files
-      document.getElementById('dash-files-list').innerHTML = pkg.sharedFiles
-        .map(
-          (f, idx) => `
-          <div class="file-row">
-            <div>
-              <strong style="font-size:0.88rem; display:block;">${f.name}</strong>
-              <span class="small-muted" style="font-size:0.76rem;">${f.type} · ${f.updated}</span>
-            </div>
-            <button type="button" class="btn btn--soft" data-open-file="${f.name}" id="file-btn-${idx}" style="padding:0.4rem 0.85rem; font-size:0.78rem;">
-              Open
-            </button>
-          </div>
-        `
+      const mGrid = document.getElementById('demo-metrics-grid');
+      mGrid.replaceChildren(
+        ...[
+          ['Ad Spend', d.campaign_metrics.actual_ad_spend],
+          ['Leads', d.campaign_metrics.actual_leads],
+          ['Cost / Lead', d.campaign_metrics.actual_cpl],
+          ['Enquiries', d.campaign_metrics.actual_conversions]
+        ].map(([label, val]) =>
+          createEl('div', { className: 'lead-kpi-box' }, [
+            createEl('strong', { text: val }),
+            createEl('span', { text: label })
+          ])
         )
-        .join('');
+      );
 
-      document.querySelectorAll('[data-open-file]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          showToast(`Opened "${btn.getAttribute('data-open-file')}"`);
-        });
-      });
+      const tasksEl = document.getElementById('demo-tasks-list');
+      tasksEl.replaceChildren(
+        ...d.tasks.map((t) =>
+          createEl('div', { className: 'deliverable-item' }, [
+            createEl('span', { className: 'check-circle', text: t.status === 'completed' ? '✓' : '•' }),
+            createEl('div', {}, [
+              createEl('strong', { text: t.title, style: 'display:block; font-size:0.93rem;' }),
+              createEl('span', { className: 'small-muted', text: `${t.phase} · ${t.description}`, style: 'display:block; font-size:0.82rem; margin-top:0.15rem;' })
+            ]),
+            createEl('span', { className: `status-pill status-pill--${t.status === 'review' ? 'in_progress' : t.status}`, text: t.status.replace('_', ' ') })
+          ])
+        )
+      );
 
-      syncUrlParams();
+      const appEl = document.getElementById('demo-approvals-list');
+      appEl.replaceChildren(
+        ...d.approvals.map((a) =>
+          createEl('div', { className: 'approval-card' }, [
+            createEl('div', { style: 'display:flex; justify-content:space-between; align-items:center; gap:0.5rem;' }, [
+              createEl('strong', { text: a.title, style: 'font-size:0.9rem;' }),
+              createEl('span', { className: `status-pill ${a.status === 'approved' ? 'status-pill--completed' : 'status-pill--scheduled'}`, text: a.status === 'approved' ? 'Sample Approved' : 'Sample Pending' })
+            ]),
+            createEl('span', { className: 'small-muted', text: a.description, style: 'font-size:0.82rem;' }),
+            createEl('button', {
+              type: 'button',
+              className: 'btn btn--secondary',
+              style: 'width:fit-content; padding:0.42rem 0.9rem; font-size:0.78rem;',
+              text: 'Sign in to submit real approvals',
+              onClick: () => setMode('client')
+            })
+          ])
+        )
+      );
+
+      const filesEl = document.getElementById('demo-files-list');
+      filesEl.replaceChildren(
+        ...d.files.map((f) =>
+          createEl('div', { className: 'file-row' }, [
+            createEl('div', {}, [
+              createEl('strong', { text: f.file_name, style: 'display:block; font-size:0.88rem;' }),
+              createEl('span', { className: 'small-muted', text: `${f.category} · ${formatBytes(f.file_size_bytes)} · ${f.note}`, style: 'font-size:0.76rem;' })
+            ]),
+            createEl('span', { className: 'status-pill status-pill--locked', text: 'Demo Only' })
+          ])
+        )
+      );
     }
 
-    document.querySelectorAll('[data-filter]').forEach((btn) => {
+    // =========================================================================
+    // AUTHENTIC CLIENT MODE (Server-Verified Data Only — "Data unavailable" if empty)
+    // =========================================================================
+    function showAuthAlert(type, msg) {
+      authErrorBox.hidden = type !== 'error';
+      authSuccessBox.hidden = type !== 'success';
+      if (type === 'error') authErrorBox.textContent = msg;
+      if (type === 'success') authSuccessBox.textContent = msg;
+    }
+
+    // Switch auth tabs
+    document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        statusFilter = btn.getAttribute('data-filter');
-        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        renderDashboard();
+        const chosen = btn.getAttribute('data-auth-tab');
+        document.querySelectorAll('[data-auth-tab]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        document.getElementById('form-auth-password').hidden = chosen !== 'password';
+        document.getElementById('form-auth-magic').hidden = chosen !== 'magic';
+        document.getElementById('form-auth-token').hidden = chosen !== 'token';
+        authErrorBox.hidden = true;
+        authSuccessBox.hidden = true;
       });
     });
 
-    document.getElementById('apply-client-link-btn')?.addEventListener('click', () => {
-      customClientName = document.getElementById('dash-client-input').value.trim();
-      activePackageId = document.getElementById('dash-package-select').value;
-      const enteredBudget = Number(document.getElementById('dash-budget-input').value);
-      if (enteredBudget > 0) activeBudget = enteredBudget;
-      const chosenInd = document.getElementById('dash-industry-select').value;
-      if (chosenInd !== getIndustry().id) setIndustry(chosenInd, { silent: true });
-      renderDashboard();
-      showToast('Client dashboard preview updated');
-    });
-
-    document.getElementById('dash-package-select')?.addEventListener('change', (e) => {
-      activePackageId = e.target.value;
-      renderDashboard();
-    });
-
-    document.getElementById('dash-industry-select')?.addEventListener('change', (e) => {
-      customClientName = '';
-      setIndustry(e.target.value);
-    });
-
-    document.getElementById('toggle-client-view-btn')?.addEventListener('click', () => {
-      isClientView = !isClientView;
-      renderDashboard();
-      showToast(isClientView ? 'Viewing clean Client Link mode' : 'Showing Studio Link Builder');
-    });
-
-    document.getElementById('copy-client-link-btn')?.addEventListener('click', async () => {
-      const shareUrl = buildShareableClientUrl();
+    document.getElementById('form-auth-password').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authErrorBox.hidden = true;
+      const email = document.getElementById('login-email').value.trim();
+      const pw = document.getElementById('login-password').value;
+      const btn = document.getElementById('btn-login-password');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
       try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast('Shareable client dashboard link copied!');
-      } catch (_) {
-        showToast('Client link ready in your browser address bar');
+        await signInWithPassword(email, pw);
+        await loadVerifiedWorkspace();
+      } catch (err) {
+        showAuthAlert('error', err.message || 'Sign-in failed.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In Securely →';
       }
     });
 
-    onIndustryChange(() => {
-      customClientName = '';
-      renderDashboard();
+    document.getElementById('form-auth-magic').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authErrorBox.hidden = true;
+      const email = document.getElementById('magic-email').value.trim();
+      const btn = document.getElementById('btn-login-magic');
+      btn.disabled = true;
+      btn.textContent = 'Sending link...';
+      try {
+        await requestMagicLink(email, 'client-dashboard.html');
+        showAuthAlert('success', 'Check your inbox for your one-time sign-in link.');
+      } catch (err) {
+        showAuthAlert('error', err.message || 'Could not send magic link.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send One-Time Sign-In Link →';
+      }
     });
 
-    renderDashboard();
+    document.getElementById('form-auth-token').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authErrorBox.hidden = true;
+      const token = document.getElementById('access-key-input').value.trim();
+      if (token.length < 32) {
+        showAuthAlert('error', 'Please enter a valid 64-character client access key.');
+        return;
+      }
+      const btn = document.getElementById('btn-login-token');
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+      try {
+        saveClientToken(token);
+        const ok = await loadVerifiedWorkspace(token);
+        if (!ok) saveClientToken('');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Verify Access Key →';
+      }
+    });
+
+    async function loadVerifiedWorkspace(explicitToken = '') {
+      const res = await fetchClientWorkspace(explicitToken);
+      if (!res.ok) {
+        authGate.hidden = false;
+        verifiedWorkspace.hidden = true;
+        showAuthAlert('error', res.error || 'Could not load verified client workspace.');
+        return false;
+      }
+
+      authGate.hidden = true;
+      verifiedWorkspace.hidden = false;
+      renderVerifiedWorkspace(res.data);
+      return true;
+    }
+
+    function renderVerifiedWorkspace(payload) {
+      const { client, projects, tasks, campaign_metrics, approvals, files, reports } = payload;
+      const cur = CURRENCIES[client.currency] || CURRENCIES.INR;
+
+      document.getElementById('verified-business-name').textContent = client.business_name;
+      document.getElementById('verified-package-meta').textContent = `${client.industry} · ${client.active_package} package`;
+
+      // 1. Verified Campaign Metrics (NEVER fabricate numbers — show "Data unavailable")
+      const latest = Array.isArray(campaign_metrics) && campaign_metrics.length ? campaign_metrics[0] : null;
+      const metricsGrid = document.getElementById('verified-metrics-grid');
+      if (!latest) {
+        document.getElementById('verified-metrics-period').textContent = 'No verified campaign rows yet';
+        metricsGrid.replaceChildren(
+          ...['Actual Ad Spend', 'Verified Leads', 'Actual Cost / Lead', 'Verified Conversions'].map((label) =>
+            createEl('div', { className: 'lead-kpi-box' }, [
+              createEl('strong', { text: 'Data unavailable', style: 'font-size:0.95rem; color:var(--ink-muted);' }),
+              createEl('span', { text: label })
+            ])
+          )
+        );
+      } else {
+        document.getElementById('verified-metrics-period').textContent = `${formatDateShort(latest.period_start)} – ${formatDateShort(latest.period_end)} (${latest.data_source})`;
+        const spendVal = latest.actual_ad_spend !== null && latest.actual_ad_spend !== undefined ? cur.format(latest.actual_ad_spend) : 'Data unavailable';
+        const leadsVal = latest.actual_leads !== null && latest.actual_leads !== undefined ? String(latest.actual_leads) : 'Data unavailable';
+        const cplVal = latest.actual_ad_spend > 0 && latest.actual_leads > 0 ? cur.format(latest.actual_ad_spend / latest.actual_leads) : 'Data unavailable';
+        const convVal = latest.actual_conversions !== null && latest.actual_conversions !== undefined ? String(latest.actual_conversions) : 'Data unavailable';
+
+        metricsGrid.replaceChildren(
+          ...[
+            ['Actual Ad Spend', spendVal],
+            ['Verified Leads', leadsVal],
+            ['Actual Cost / Lead', cplVal],
+            ['Verified Conversions', convVal]
+          ].map(([label, val]) =>
+            createEl('div', { className: 'lead-kpi-box' }, [
+              createEl('strong', { text: val }),
+              createEl('span', { text: label })
+            ])
+          )
+        );
+      }
+
+      // 2. Project & Tasks Progress (computed strictly from verified database task rows)
+      const mainProj = projects[0] || null;
+      document.getElementById('verified-project-title').textContent = mainProj ? mainProj.title : 'Active Project Deliverables';
+      document.getElementById('verified-project-summary').textContent = mainProj ? (mainProj.summary || `Status: ${mainProj.status}`) : 'No active project assigned yet.';
+
+      const totalTasks = tasks.length;
+      const doneTasks = tasks.filter((t) => t.status === 'completed').length;
+      const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      document.getElementById('verified-progress-pct').textContent = totalTasks > 0 ? `${pct}%` : 'Data unavailable';
+      document.getElementById('verified-progress-fill').style.width = `${pct}%`;
+
+      const tasksWrap = document.getElementById('verified-tasks-list');
+      if (!tasks.length) {
+        tasksWrap.replaceChildren(createEl('p', { className: 'small-muted', text: 'No project tasks recorded yet.' }));
+      } else {
+        tasksWrap.replaceChildren(
+          ...tasks.map((t) =>
+            createEl('div', { className: 'deliverable-item' }, [
+              createEl('span', { className: 'check-circle', text: t.status === 'completed' ? '✓' : '•' }),
+              createEl('div', {}, [
+                createEl('strong', { text: t.title, style: 'display:block; font-size:0.93rem;' }),
+                createEl('span', { className: 'small-muted', text: t.description || t.phase, style: 'display:block; font-size:0.82rem; margin-top:0.15rem;' }),
+                createEl('span', { className: 'small-muted', text: `${t.phase}${t.due_date ? ' · Due ' + formatDateShort(t.due_date) : ''}`, style: 'display:inline-block; font-size:0.75rem; margin-top:0.25rem;' })
+              ]),
+              createEl('span', { className: `status-pill status-pill--${t.status === 'review' ? 'in_progress' : t.status}`, text: t.status.replace('_', ' ') })
+            ])
+          )
+        );
+      }
+
+      // 3. Real Server-Persisted Approvals
+      const approvalsWrap = document.getElementById('verified-approvals-list');
+      if (!approvals.length) {
+        approvalsWrap.replaceChildren(createEl('p', { className: 'small-muted', text: 'No deliverables awaiting review.' }));
+      } else {
+        approvalsWrap.replaceChildren(
+          ...approvals.map((app) => {
+            const feedbackInput = createEl('textarea', {
+              placeholder: 'Optional feedback or requested revisions...',
+              style: 'width:100%; min-height:68px; padding:0.65rem; border-radius:10px; border:1px solid var(--line-medium); font-size:0.84rem; background:#ffffff;'
+            });
+            feedbackInput.value = app.client_feedback || '';
+
+            const handleDecision = async (decision, btn) => {
+              btn.disabled = true;
+              const prevText = btn.textContent;
+              btn.textContent = 'Saving...';
+              const res = await submitClientApproval(app.id, decision, feedbackInput.value.trim());
+              if (!res.ok) {
+                showToast(res.error || 'Could not save decision');
+                btn.disabled = false;
+                btn.textContent = prevText;
+                return;
+              }
+              showToast(decision === 'approved' ? 'Approval saved to server' : 'Change request saved to server');
+              await loadVerifiedWorkspace();
+            };
+
+            const approveBtn = createEl('button', {
+              type: 'button',
+              className: 'btn btn--soft',
+              style: 'padding:0.45rem 0.9rem; font-size:0.78rem;',
+              text: 'Approve',
+              onClick: (e) => handleDecision('approved', e.currentTarget)
+            });
+
+            const changesBtn = createEl('button', {
+              type: 'button',
+              className: 'btn btn--secondary',
+              style: 'padding:0.45rem 0.9rem; font-size:0.78rem;',
+              text: 'Request Changes',
+              onClick: (e) => handleDecision('changes_requested', e.currentTarget)
+            });
+
+            return createEl('div', { className: 'approval-card' }, [
+              createEl('div', { style: 'display:flex; justify-content:space-between; align-items:center; gap:0.5rem;' }, [
+                createEl('strong', { text: app.title, style: 'font-size:0.92rem;' }),
+                createEl('span', {
+                  className: `status-pill ${app.status === 'approved' ? 'status-pill--completed' : app.status === 'changes_requested' ? 'status-pill--in_progress' : 'status-pill--scheduled'}`,
+                  text: app.status.replace('_', ' ')
+                })
+              ]),
+              app.description ? createEl('span', { className: 'small-muted', text: app.description, style: 'font-size:0.82rem;' }) : null,
+              app.preview_url
+                ? createEl('a', { href: safeUrl(app.preview_url), target: '_blank', rel: 'noopener noreferrer', className: 'service-card__link', text: 'Open Deliverable Preview →', style: 'font-size:0.8rem;' })
+                : null,
+              app.decided_at
+                ? createEl('span', { className: 'small-muted', text: `Last updated ${formatDateShort(app.decided_at)}${app.decided_by_name ? ' by ' + app.decided_by_name : ''}`, style: 'font-size:0.75rem;' })
+                : null,
+              feedbackInput,
+              createEl('div', { style: 'display:flex; gap:0.5rem; flex-wrap:wrap;' }, [approveBtn, changesBtn])
+            ]);
+          })
+        );
+      }
+
+      // 4. Private Signed File Vault (Real 60-second signed URLs — zero fake toasts)
+      const filesWrap = document.getElementById('verified-files-list');
+      if (!files.length) {
+        filesWrap.replaceChildren(createEl('p', { className: 'small-muted', text: 'No private files uploaded yet.' }));
+      } else {
+        filesWrap.replaceChildren(
+          ...files.map((f) => {
+            const openFile = async (download, btn) => {
+              btn.disabled = true;
+              const res = await requestSignedFileUrl(f.id, download);
+              btn.disabled = false;
+              if (!res.ok || !res.data?.signed_url) {
+                showToast(res.error || 'Could not authorise file access');
+                return;
+              }
+              window.open(res.data.signed_url, '_blank', 'noopener,noreferrer');
+            };
+
+            return createEl('div', { className: 'file-row' }, [
+              createEl('div', {}, [
+                createEl('strong', { text: f.file_name, style: 'display:block; font-size:0.88rem;' }),
+                createEl('span', { className: 'small-muted', text: `${f.category} · ${formatBytes(f.file_size_bytes)} · ${formatDateShort(f.created_at)}`, style: 'font-size:0.76rem;' })
+              ]),
+              createEl('div', { style: 'display:flex; gap:0.4rem;' }, [
+                createEl('button', { type: 'button', className: 'btn btn--soft', style: 'padding:0.4rem 0.8rem; font-size:0.76rem;', text: 'View', onClick: (e) => openFile(false, e.currentTarget) }),
+                createEl('button', { type: 'button', className: 'btn btn--secondary', style: 'padding:0.4rem 0.8rem; font-size:0.76rem;', text: 'Download', onClick: (e) => openFile(true, e.currentTarget) })
+              ])
+            ]);
+          })
+        );
+      }
+
+      // 5. Monthly Reports Archive
+      const reportsWrap = document.getElementById('verified-reports-list');
+      if (!reports.length) {
+        reportsWrap.replaceChildren(createEl('p', { className: 'small-muted', text: 'No monthly reports published yet.' }));
+      } else {
+        reportsWrap.replaceChildren(
+          ...reports.map((r) =>
+            createEl('div', { className: 'file-row' }, [
+              createEl('div', {}, [
+                createEl('strong', { text: r.title, style: 'display:block; font-size:0.9rem;' }),
+                createEl('span', { className: 'small-muted', text: `${formatDateShort(r.reporting_month)}${r.executive_summary ? ' · ' + r.executive_summary : ''}`, style: 'font-size:0.8rem;' })
+              ]),
+              r.file_id
+                ? createEl('button', {
+                    type: 'button',
+                    className: 'btn btn--soft',
+                    style: 'padding:0.4rem 0.85rem; font-size:0.78rem;',
+                    text: 'Download PDF',
+                    onClick: async (e) => {
+                      e.currentTarget.disabled = true;
+                      const res = await requestSignedFileUrl(r.file_id, true);
+                      e.currentTarget.disabled = false;
+                      if (res.ok && res.data?.signed_url) window.open(res.data.signed_url, '_blank', 'noopener,noreferrer');
+                      else showToast(res.error || 'Report download unavailable');
+                    }
+                  })
+                : createEl('span', { className: 'small-muted', text: 'Summary only' })
+            ])
+          )
+        );
+      }
+    }
+
+    document.getElementById('btn-refresh-workspace')?.addEventListener('click', () => loadVerifiedWorkspace());
+    document.getElementById('btn-sign-out')?.addEventListener('click', async () => {
+      await signOut();
+      verifiedWorkspace.hidden = true;
+      authGate.hidden = false;
+      showToast('Signed out cleanly');
+    });
+
+    renderDemoMode();
+    if (getAuthSession() || getStoredClientToken()) {
+      setMode('client');
+    } else {
+      setMode('demo');
+    }
   </script>
 </body>
 </html>

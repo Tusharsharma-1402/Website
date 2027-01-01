@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-industry="education">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — LUMA STUDIO</title>
+  <meta name="description" content="LUMA STUDIO Privacy Policy detailing how project enquiries, authenticated client workspace data, private files, and privacy-first analytics are handled securely." />
+  <link rel="canonical" href="https://tusharsharma-1402.github.io/Website/privacy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.4rem, 5vh, 4rem));">
+      <div class="container" style="max-width:860px;">
+        <span class="kicker">Legal &amp; Data Protection</span>
+        <h1 class="title-lg">Privacy Policy</h1>
+        <p class="small-muted" style="margin-top:0.5rem;">Last updated: January 2027 · LUMA STUDIO</p>
+
+        <div class="card" style="margin-top:1.75rem; display:flex; flex-direction:column; gap:1.35rem;">
+          <div>
+            <h2 class="title-md" style="font-size:1.25rem;">1. Information We Collect</h2>
+            <p class="small-muted" style="margin-top:0.45rem; font-size:0.94rem;">
+              When you submit a project enquiry via our Contact page, we collect only the details you explicitly provide: your name, business name, email address, optional phone number, industry, required service, estimated budget, project notes, and your explicit consent timestamp.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="title-md" style="font-size:1.25rem;">2. How We Use Your Data</h2>
+            <p class="small-muted" style="margin-top:0.45rem; font-size:0.94rem;">
+              Enquiry details are used solely to review your requirements, prepare a tailored quotation, and communicate with you about your requested project. We never sell, rent, or trade your personal contact information to third parties.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="title-md" style="font-size:1.25rem;">3. Client Portal Security &amp; Confidential Files</h2>
+            <p class="small-muted" style="margin-top:0.45rem; font-size:0.94rem;">
+              Active client workspaces are protected by server-side authentication, PostgreSQL Row Level Security (RLS) isolating every organisation's records, SHA-256 hashed access tokens, and private file storage buckets served exclusively via short-lived (60-second) signed URLs. Private portal pages are excluded from search-engine indexing via <code>noindex, nofollow</code> directives.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="title-md" style="font-size:1.25rem;">4. Analytics &amp; Browser Storage</h2>
+            <p class="small-muted" style="margin-top:0.45rem; font-size:0.94rem;">
+              We use lightweight local preferences only to remember your selected industry and currency across public pages. Privacy-conscious event analytics respect browser <em>Do Not Track</em> signals and do not deploy invasive cross-site advertising cookies.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="title-md" style="font-size:1.25rem;">5. Data Access, Correction &amp; Deletion</h2>
+            <p class="small-muted" style="margin-top:0.45rem; font-size:0.94rem;">
+              You may request access to, correction of, or permanent deletion of your enquiry or client records at any time by writing to <a href="mailto:hello@lumastudio.co" style="color:var(--accent-deep); font-weight:700;">hello@lumastudio.co</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initShell } from './js/shell.js';
+    initShell('privacy');
+  </script>
+</body>
+</html>

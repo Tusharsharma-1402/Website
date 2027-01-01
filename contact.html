@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get Started — Luma Studio</title>
-  <meta name="description" content="Choose your industry, monthly lead budget, and package with Luma Studio, and immediately generate a personalized shareable Client Dashboard link." />
+  <title>Start a Project &amp; Request a Quotation — LUMA STUDIO</title>
+  <meta name="description" content="Submit your project requirements to LUMA STUDIO. Verified server-side enquiry submission with unique reference ID, privacy consent, and clear next steps." />
+  <link rel="canonical" href="https://tusharsharma-1402.github.io/Website/contact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Start a Project — LUMA STUDIO" />
+  <meta property="og:description" content="Request a tailored quotation or book a strategy call with LUMA STUDIO." />
+  <meta property="og:url" content="https://tusharsharma-1402.github.io/Website/contact.html" />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,14 +20,14 @@
 <body>
   <header id="site-header"></header>
 
-  <main>
+  <main id="main-content">
     <section class="section" style="padding-top: calc(var(--header-height) + clamp(2.2rem, 5vh, 3.6rem)); padding-bottom: 1.5rem;">
       <div class="container">
-        <div style="max-width:670px;">
-          <span class="kicker" id="contact-kicker">Get Started · Education</span>
-          <h1 class="title-xl">Lock your <span class="sweet-serif">lead plan</span> &amp; launch fast.</h1>
+        <div style="max-width:700px;">
+          <span class="kicker" id="contact-kicker">Start a Project · Education</span>
+          <h1 class="title-xl">Tell us what you're <span class="sweet-serif">building next.</span></h1>
           <p class="subtitle" style="margin-top:0.85rem;">
-            Share your business name, monthly lead budget, and preferred package below—we'll create an instant shareable preview of your live Client Dashboard.
+            Share your requirements below for a tailored quotation and roadmap. Submissions are validated and persisted securely to our backend—we never generate fake confirmations.
           </p>
         </div>
 
@@ -29,67 +35,98 @@
       </div>
     </section>
 
-    <section class="section section--tight" aria-label="Project inquiry form">
+    <section class="section section--tight" aria-label="Project enquiry form">
       <div class="container">
         <div class="card">
-          <div style="padding:0.95rem 1.2rem; margin-bottom:1.5rem; border-radius:16px; background:var(--accent-soft); border:1px solid var(--accent-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-            <div>
-              <div class="small-muted" style="font-size:0.76rem; font-weight:700; color:var(--accent-deep);">Attached Lead Forecast</div>
-              <div id="contact-forecast-banner" style="font-size:0.95rem; font-weight:700; color:var(--ink-primary); margin-top:0.15rem;"></div>
-            </div>
-            <a href="packages.html" data-internal-nav class="soft-badge">Adjust in Calculator</a>
+          <div id="backend-status-banner" class="alert-box alert-box--info" hidden style="margin-bottom:1.25rem;">
+            <strong>Live Backend Configuration Pending:</strong> This form connects directly to the <code>submit-lead</code> Supabase Edge Function. Once your Supabase URL and public anon key are set in <code>js/config.js</code>, submissions will persist to PostgreSQL and return a verified <code>LUMA-…</code> reference ID. Until then, you can reach us directly via <a id="direct-email-fallback" href="mailto:hello@lumastudio.co" style="font-weight:700; text-decoration:underline;">hello@lumastudio.co</a>.
           </div>
 
+          <div id="form-error-banner" class="alert-box alert-box--error" hidden role="alert" style="margin-bottom:1.25rem;"></div>
+
           <form class="simple-form" id="contact-form" novalidate>
-            <div class="field">
-              <label for="client-name">Your Name</label>
-              <input type="text" id="client-name" name="name" placeholder="e.g. Priya Sharma" required />
+            <!-- Anti-spam honeypot field -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website-hp">Leave this field empty</label>
+              <input type="text" id="website-hp" name="website_hp" tabindex="-1" autocomplete="off" />
             </div>
 
             <div class="field">
-              <label for="client-org">School, Hotel, Café or Business Name</label>
-              <input type="text" id="client-org" name="organization" placeholder="e.g. Sunbeam Coffee & Bakehouse" required />
+              <label for="client-name">Your Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="client-name" name="full_name" autocomplete="name" placeholder="e.g. Aarav Mehta" required minlength="2" maxlength="120" />
             </div>
 
             <div class="field">
-              <label for="client-email">Email Address</label>
-              <input type="email" id="client-email" name="email" placeholder="you@example.com" required />
+              <label for="client-org">Business or Organisation Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="client-org" name="business_name" autocomplete="organization" placeholder="e.g. Meridian Academy" required minlength="2" maxlength="160" />
             </div>
 
             <div class="field">
-              <label for="client-budget">Monthly Lead Budget (<span id="contact-curr-sym">₹</span>)</label>
-              <input type="number" id="client-budget" name="budget" min="5000" step="5000" value="45000" required />
+              <label for="client-email">Work Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="client-email" name="email" autocomplete="email" placeholder="name@organisation.com" required maxlength="254" />
             </div>
 
-            <div class="field field--full">
-              <label for="client-package">Preferred Studio Package</label>
-              <select id="client-package" name="package">
-                <option value="starter">Starter — Modern Website &amp; Live Dashboard</option>
-                <option value="growth" selected>Growth — Website, Booking, Brand Kit &amp; 24/7 Helper</option>
-                <option value="complete">Complete Partner — Full Website + Managed Lead Engine</option>
+            <div class="field">
+              <label for="client-phone">Phone / WhatsApp Number (optional)</label>
+              <input type="tel" id="client-phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210" maxlength="32" />
+            </div>
+
+            <div class="field">
+              <label for="client-service">Required Service <span aria-hidden="true">*</span></label>
+              <select id="client-service" name="required_service" required></select>
+            </div>
+
+            <div class="field">
+              <label for="client-package">Package Preference</label>
+              <select id="client-package" name="selected_package">
+                <option value="starter">Starter — Foundation Launch</option>
+                <option value="growth" selected>Growth — Website, Brand &amp; Automation</option>
+                <option value="complete">Complete Partner — Full Digital &amp; Growth System</option>
+                <option value="custom">Custom Scope / Enterprise</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="client-budget">Estimated Monthly Ad or Project Budget</label>
+              <input type="number" id="client-budget" name="estimated_budget" min="0" step="5000" placeholder="50000" />
+            </div>
+
+            <div class="field">
+              <label for="client-currency">Currency</label>
+              <select id="client-currency" name="budget_currency">
+                <option value="INR">₹ INR (Indian Rupee)</option>
+                <option value="USD">$ USD (US Dollar)</option>
               </select>
             </div>
 
             <div class="field field--full">
-              <label for="client-notes">Tell us a little about your goals (optional)</label>
-              <textarea id="client-notes" name="notes" placeholder="Share your target location, services, or timeline..."></textarea>
+              <label for="client-notes">Project Details &amp; Goals</label>
+              <textarea id="client-notes" name="project_details" maxlength="4000" placeholder="Share your website goals, target audience, timeline, or current challenges..."></textarea>
+            </div>
+
+            <div class="field field--full">
+              <label style="display:flex; align-items:flex-start; gap:0.65rem; font-weight:500; cursor:pointer;">
+                <input type="checkbox" id="privacy-consent" name="privacy_consent" required style="width:18px; height:18px; margin-top:2px; flex-shrink:0;" />
+                <span style="font-size:0.86rem; color:var(--ink-secondary);">
+                  I agree that LUMA STUDIO may store and review the details submitted above to respond to my enquiry in accordance with the <a href="privacy.html" style="color:var(--accent-deep); font-weight:700; text-decoration:underline;">Privacy Policy</a>.
+                </span>
+              </label>
             </div>
 
             <div class="field field--full" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.25rem;">
-              <span class="small-muted" id="form-status">We reply within 24 hours with a tailored roadmap.</span>
-              <button type="submit" class="btn btn--primary" id="submit-project-btn">Start Project &amp; Open Dashboard &rarr;</button>
+              <span class="small-muted" id="form-status">Validated and stored securely via Supabase Edge Function.</span>
+              <button type="submit" class="btn btn--primary" id="submit-project-btn">Submit Verified Enquiry &rarr;</button>
             </div>
           </form>
 
+          <!-- ONLY SHOWN AFTER CONFIRMED BACKEND PERSISTENCE -->
           <div id="contact-confirmation" hidden style="padding:1rem 0;">
-            <span class="kicker">Project Request Logged</span>
-            <h2 class="title-md" style="margin-top:0.3rem;">Thank you! Your Client Work &amp; Lead Dashboard is ready.</h2>
+            <span class="auth-verified-badge" id="confirmed-ref-badge">Enquiry Saved</span>
+            <h2 class="title-md" style="margin-top:0.75rem;">Thank you — your enquiry is recorded.</h2>
             <p class="subtitle" id="confirmation-text" style="margin-top:0.6rem;"></p>
             <div style="margin-top:1.35rem; display:flex; gap:0.85rem; flex-wrap:wrap;">
-              <a href="client-dashboard.html" class="btn btn--primary" id="generated-dashboard-link">
-                Open Your Live Client Dashboard &rarr;
-              </a>
-              <button type="button" class="btn btn--secondary" id="reset-form-btn">Send Another Inquiry</button>
+              <a href="packages.html" data-internal-nav class="btn btn--soft">Review Packages</a>
+              <button type="button" class="btn btn--secondary" id="reset-form-btn">Submit Another Enquiry</button>
             </div>
           </div>
         </div>
@@ -100,77 +137,164 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { PACKAGES, CURRENCIES, calculateLeadForecast } from './js/data.js';
+    import { ALL_SERVICES, PACKAGES, CURRENCIES } from './js/data.js';
+    import { CONFIG, isSupabaseConfigured } from './js/config.js';
     import { initShell, renderInlineIndustryPicker, getIndustry, onIndustryChange, getCurrency, showToast } from './js/shell.js';
+    import { isValidEmail, isValidPhone } from './js/security.js';
+    import { submitLeadToBackend } from './js/supabase-client.js';
+    import { trackEvent } from './js/analytics.js';
 
     initShell('contact');
     renderInlineIndustryPicker('contact-industry-picker');
 
+    // Populate all 12 core services in selector
+    const serviceSelect = document.getElementById('client-service');
+    ALL_SERVICES.forEach((svc) => {
+      const opt = document.createElement('option');
+      opt.value = svc.title;
+      opt.textContent = svc.title;
+      serviceSelect.appendChild(opt);
+    });
+    const customOpt = document.createElement('option');
+    customOpt.value = 'Full-Stack Digital Growth Retainer';
+    customOpt.textContent = 'Full-Stack Digital Growth Retainer';
+    serviceSelect.appendChild(customOpt);
+
+    // Pre-fill non-sensitive preferences from query params
     const params = new URLSearchParams(window.location.search);
     const activeCurr = CURRENCIES[params.get('currency')] ? params.get('currency') : getCurrency();
-    const budgetInput = document.getElementById('client-budget');
-    const pkgSelect = document.getElementById('client-package');
-
-    document.getElementById('contact-curr-sym').textContent = CURRENCIES[activeCurr].symbol;
-    budgetInput.value = String(Number(params.get('budget')) || CURRENCIES[activeCurr].defaultBudget);
-    if (params.get('package') && PACKAGES[params.get('package')]) {
-      pkgSelect.value = params.get('package');
+    document.getElementById('client-currency').value = activeCurr;
+    if (params.get('budget') && Number(params.get('budget')) > 0) {
+      document.getElementById('client-budget').value = String(Number(params.get('budget')));
+    }
+    if (params.get('package') && (PACKAGES[params.get('package')] || params.get('package') === 'custom')) {
+      document.getElementById('client-package').value = params.get('package');
+    }
+    if (params.get('service')) {
+      const wanted = params.get('service');
+      const match = Array.from(serviceSelect.options).find((o) => o.value.toLowerCase() === wanted.toLowerCase());
+      if (match) serviceSelect.value = match.value;
     }
 
-    function updateForecastBanner() {
-      const ind = getIndustry();
-      const budget = Math.max(CURRENCIES[activeCurr].minBudget, Number(budgetInput.value) || CURRENCIES[activeCurr].defaultBudget);
-      const f = calculateLeadForecast(ind.id, budget, activeCurr, 'balanced');
-      document.getElementById('contact-kicker').textContent = `Get Started · ${ind.name}`;
-      document.getElementById('contact-forecast-banner').textContent =
-        `${ind.name} at ${f.budgetFormatted}/mo → Est. ${f.minLeads}–${f.maxLeads} ${ind.leadBenchmarks.leadUnit} (~${f.conversions} ${ind.leadBenchmarks.conversionUnit})`;
+    // Honest backend status disclosure when Supabase isn't configured yet
+    if (!isSupabaseConfigured()) {
+      document.getElementById('backend-status-banner').hidden = false;
+      const emailLink = document.getElementById('direct-email-fallback');
+      emailLink.href = `mailto:${CONFIG.contactEmail}`;
+      emailLink.textContent = CONFIG.contactEmail;
     }
 
-    budgetInput.addEventListener('input', updateForecastBanner);
-
+    let trackedStart = false;
     const form = document.getElementById('contact-form');
-    const confirmBox = document.getElementById('contact-confirmation');
-    const statusEl = document.getElementById('form-status');
-
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('client-name').value.trim();
-      const org = document.getElementById('client-org').value.trim();
-      const email = document.getElementById('client-email').value.trim();
-      const budget = Number(budgetInput.value) || CURRENCIES[activeCurr].defaultBudget;
-      const pkgId = pkgSelect.value;
-
-      if (!name || !org || !email || !email.includes('@')) {
-        statusEl.textContent = 'Please add your name, business name, and a valid email address.';
-        statusEl.style.color = 'var(--accent-deep)';
-        return;
+    form.addEventListener('focusin', () => {
+      if (!trackedStart) {
+        trackedStart = true;
+        trackEvent('contact_started', { industry: getIndustry().id });
       }
+    });
 
-      const ind = getIndustry();
-      const pkg = PACKAGES[pkgId];
-      const f = calculateLeadForecast(ind.id, budget, activeCurr, 'balanced');
-      const dashHref = `client-dashboard.html?industry=${ind.id}&package=${pkgId}&budget=${budget}&currency=${activeCurr}&client=${encodeURIComponent(org)}&view=client`;
+    function hydrate(ind) {
+      document.getElementById('contact-kicker').textContent = `Start a Project · ${ind.name}`;
+    }
 
-      form.hidden = true;
-      confirmBox.hidden = false;
-      document.getElementById('confirmation-text').textContent =
-        `Hi ${name}, we've logged your ${pkg.name} plan for ${org} (${ind.name}, ${f.budgetFormatted}/mo targeting ${f.minLeads}–${f.maxLeads} monthly leads) and will write to ${email}. Open your live Client Dashboard link below.`;
-      document.getElementById('generated-dashboard-link').setAttribute('href', dashHref);
-      showToast('Project logged & personal dashboard link generated');
+    const errBanner = document.getElementById('form-error-banner');
+    const confirmBox = document.getElementById('contact-confirmation');
+    const submitBtn = document.getElementById('submit-project-btn');
+
+    function showError(msg) {
+      errBanner.textContent = msg;
+      errBanner.hidden = false;
+      errBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBanner.hidden = true;
+
+      const fullName = document.getElementById('client-name').value.trim();
+      const businessName = document.getElementById('client-org').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const requiredService = serviceSelect.value;
+      const selectedPackage = document.getElementById('client-package').value;
+      const budgetRaw = document.getElementById('client-budget').value.trim();
+      const budgetCurrency = document.getElementById('client-currency').value;
+      const projectDetails = document.getElementById('client-notes').value.trim();
+      const privacyConsent = document.getElementById('privacy-consent').checked;
+      const websiteHp = document.getElementById('website-hp').value;
+
+      // Strict frontend validation
+      if (fullName.length < 2) return showError('Please enter your full name (at least 2 characters).');
+      if (businessName.length < 2) return showError('Please enter your business or organisation name.');
+      if (!isValidEmail(email)) return showError('Please enter a valid email address.');
+      if (!isValidPhone(phone)) return showError('Please enter a valid phone number or leave it blank.');
+      if (budgetRaw !== '' && (!Number.isFinite(Number(budgetRaw)) || Number(budgetRaw) < 0)) {
+        return showError('Please enter a valid non-negative estimated budget.');
+      }
+      if (!privacyConsent) return showError('Please confirm that you agree to the Privacy Policy before submitting.');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting securely...';
+
+      const payload = {
+        full_name: fullName,
+        business_name: businessName,
+        email,
+        phone,
+        industry: getIndustry().id,
+        required_service: requiredService,
+        selected_package: selectedPackage,
+        estimated_budget: budgetRaw === '' ? null : Number(budgetRaw),
+        budget_currency: budgetCurrency,
+        project_details: projectDetails,
+        privacy_consent: true,
+        source_page: 'contact.html',
+        website_hp: websiteHp
+      };
+
+      try {
+        const res = await submitLeadToBackend(payload);
+        if (!res.ok) {
+          showError(
+            res.unconfigured
+              ? `Live database submission is not yet connected (js/config.js). Please configure Supabase per docs/SETUP_AND_DEPLOYMENT.md or email ${CONFIG.contactEmail} directly.`
+              : (res.error || 'Could not save your enquiry. Please try again.')
+          );
+          return;
+        }
+
+        // ONLY fire generate_lead & show success AFTER server confirms persistence!
+        const ref = res.data?.enquiry_ref || 'Confirmed';
+        trackEvent('generate_lead', {
+          enquiry_ref: ref,
+          industry: payload.industry,
+          package: selectedPackage,
+          currency: budgetCurrency
+        });
+
+        form.hidden = true;
+        confirmBox.hidden = false;
+        document.getElementById('confirmed-ref-badge').textContent = `Reference ID: ${ref}`;
+        document.getElementById('confirmation-text').textContent =
+          res.data?.message || `Your enquiry (${ref}) for ${businessName} has been saved. Our team will respond to ${email} within one business day.`;
+        showToast(`Enquiry saved (${ref})`);
+      } catch (err) {
+        showError('Network error while contacting the server. Please check your connection and try again.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Verified Enquiry →';
+      }
     });
 
     document.getElementById('reset-form-btn')?.addEventListener('click', () => {
       form.reset();
-      budgetInput.value = String(CURRENCIES[activeCurr].defaultBudget);
-      statusEl.textContent = 'We reply within 24 hours with a tailored roadmap.';
-      statusEl.style.color = '';
       confirmBox.hidden = true;
       form.hidden = false;
-      updateForecastBanner();
+      errBanner.hidden = true;
     });
 
-    updateForecastBanner();
-    onIndustryChange(updateForecastBanner);
+    hydrate(getIndustry());
+    onIndustryChange(hydrate);
   </script>
 </body>
 </html>

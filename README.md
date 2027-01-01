@@ -1,19 +1,23 @@
-# Luma Studio — Light, Sweet 5-Page 3D Website & Live Client Dashboard
+# LUMA STUDIO — Digital Growth & Technology Agency Platform
 
-A bright, friendly, easy-to-understand 5-page website built with HTML5, Vanilla CSS, ES6 JavaScript, and locally vendored Three.js.
+Production-ready frontend (GitHub Pages) paired with a complete **Supabase** backend architecture (PostgreSQL + RLS + Edge Functions + Private Storage).
 
-## 5 Pages
+## Public & Private Pages
 
-1. **`index.html` — Home**: Bright sunlit hero with an interactive 3D ceramic sculpture, 6-industry selector (*Education*, *Hospitality*, *Cafés*, *Healthcare*, *Retail*, *Real Estate*), and industry overview.
-2. **`services.html` — Services**: Full breakdown of Luma Studio's real services (3D-Enhanced Websites, Booking & Menus, Brand Design, 24/7 Smart Helper, Search & Care) with an interactive 3D preview and industry-specific examples.
-3. **`packages.html` — Packages**: 3 clear packages (**Starter**, **Growth**, **Complete Partner**), interactive 3D package blocks preview, and direct links into each package's Client Dashboard.
-4. **`client-dashboard.html` — Client Dashboard**: Shareable live work-tracking dashboard link (`?client=...&industry=...&package=...&view=client`) showing completion progress, package-scoped deliverables, one-click design approvals, shared files, and optional upgrade previews.
-5. **`contact.html` — Get Started**: Friendly inquiry form that logs project details and immediately generates a personalized shareable Client Dashboard link for the client.
+- **`index.html`** — Flagship Homepage (*We Build Digital Experiences That Drive Growth.*), lazy-loaded interactive 3D hero, 6-industry selector, transparent Lead Projector, Why Choose Luma, 4-Step Process, Technology Capabilities, and featured Concept Studies.
+- **`services.html`** — Complete 12-capability service directory with interactive 3D showcase and industry adaptation.
+- **`portfolio.html`** — Internal Concept Case Studies with full architecture breakdowns (explicitly labelled as concept projects; zero fabricated claims).
+- **`packages.html`** — Transparent Lead Projector (**Low / Expected / High** scenarios, separate ad spend vs. agency fees) + 3 packages (**Starter**, **Growth**, **Complete Partner**) with explicit inclusions, exclusions, additional charges, and reporting cadence.
+- **`contact.html`** — Real backend-connected lead enquiry form (`submit-lead` Edge Function) with validation, honeypot spam guard, rate limiting, duplicate detection, privacy consent, and verified `LUMA-…` enquiry reference IDs.
+- **`privacy.html`** — Privacy Policy detailing enquiry handling, authenticated portal security, private storage, and privacy-first analytics.
+- **`client-dashboard.html`** (`noindex, nofollow`) — Strictly separated **Demo Mode** (clearly labelled illustrative) and **Authentic Client Mode** (Supabase Auth + SHA-256 hashed access keys, server-verified metrics with `Data unavailable` fallback, persisted approvals, and 60-second signed private file URLs).
+- **`admin.html`** (`noindex, nofollow`) — Restricted Agency Administrator Console protected by Supabase Auth + `agency_admins` RLS for lead triage, minting hashed client access keys, reviewing approvals, and uploading confidential files.
 
-## Run Locally
+## Quick Commands
 
 ```bash
+npm test   # Run automated security, SEO, link, calculator & SQL integrity tests
 npm run dev
 ```
 
-Then open `http://localhost:4173`.
+See [`docs/SETUP_AND_DEPLOYMENT.md`](docs/SETUP_AND_DEPLOYMENT.md) for Supabase database, Edge Function, and security deployment instructions.

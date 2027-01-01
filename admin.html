@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-industry="education">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Agency Admin Console — LUMA STUDIO</title>
+  <meta name="description" content="Restricted LUMA STUDIO administrator console for managing leads, client accounts, project tasks, verified metrics, deliverable approvals, and private file uploads." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="section" style="padding-top: calc(var(--header-height) + clamp(2rem, 4.5vh, 3.2rem));">
+      <div class="container">
+        <span class="kicker">Restricted Operations</span>
+        <h1 class="title-lg">LUMA STUDIO Admin Console</h1>
+        <p class="small-muted" style="margin-top:0.35rem;">Protected by Supabase Auth JWT + PostgreSQL Row Level Security (<code>agency_admins</code>).</p>
+
+        <div id="admin-config-notice" class="alert-box alert-box--info" hidden style="margin-top:1.25rem;">
+          <strong>Supabase Configuration Required:</strong> Configure <code>supabaseUrl</code> and <code>supabaseAnonKey</code> in <code>js/config.js</code>, deploy migrations &amp; Edge Functions, and add your Auth user UUID to <code>public.agency_admins</code>.
+        </div>
+
+        <!-- ADMIN SIGN-IN -->
+        <div id="admin-login-card" class="card" style="max-width:540px; margin-top:1.5rem;">
+          <h2 class="title-md">Administrator Sign-In</h2>
+          <div id="admin-auth-error" class="alert-box alert-box--error" hidden style="margin-top:0.9rem;" role="alert"></div>
+          <form id="admin-login-form" class="simple-form" style="margin-top:1rem; grid-template-columns:1fr;" novalidate>
+            <div class="field">
+              <label for="admin-email">Admin Email</label>
+              <input type="email" id="admin-email" required autocomplete="email" placeholder="admin@lumastudio.co" />
+            </div>
+            <div class="field">
+              <label for="admin-password">Password</label>
+              <input type="password" id="admin-password" required autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn btn--primary" id="admin-login-btn">Sign In to Admin Console &rarr;</button>
+          </form>
+        </div>
+
+        <!-- ADMIN WORKSPACE -->
+        <div id="admin-workspace" hidden style="margin-top:1.5rem; display:flex; flex-direction:column; gap:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <span class="auth-verified-badge">Verified Agency Administrator</span>
+            <div style="display:flex; gap:0.6rem;">
+              <button type="button" class="btn btn--secondary" id="admin-refresh-btn" style="padding:0.5rem 1rem; font-size:0.84rem;">Refresh All</button>
+              <button type="button" class="btn btn--soft" id="admin-logout-btn" style="padding:0.5rem 1rem; font-size:0.84rem;">Sign Out</button>
+            </div>
+          </div>
+
+          <!-- 1. INCOMING LEADS -->
+          <div class="card">
+            <h2 class="title-md">Incoming Leads</h2>
+            <div class="admin-table-wrap" style="margin-top:1rem;">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Ref</th><th>Business</th><th>Contact</th><th>Service / Industry</th><th>Status</th></tr>
+                </thead>
+                <tbody id="admin-leads-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. MINT CLIENT ACCESS TOKEN + UPLOAD PRIVATE FILE -->
+          <div class="spotlight-grid">
+            <div class="card">
+              <h2 class="title-md">Mint Client Access Key</h2>
+              <p class="small-muted" style="margin-top:0.25rem;">Generates a 64-char random key via Edge Function and stores only its SHA-256 hash.</p>
+              <form id="mint-token-form" class="simple-form" style="margin-top:1rem; grid-template-columns:1fr;" novalidate>
+                <div class="field">
+                  <label for="token-client-select">Select Client</label>
+                  <select id="token-client-select" required></select>
+                </div>
+                <div class="field">
+                  <label for="token-label">Key Label</label>
+                  <input type="text" id="token-label" value="Client Portal Key" required />
+                </div>
+                <button type="submit" class="btn btn--primary">Generate One-Time Access Key</button>
+              </form>
+              <div id="mint-token-result" class="alert-box alert-box--success" hidden style="margin-top:1rem; word-break:break-all;"></div>
+            </div>
+
+            <div class="card">
+              <h2 class="title-md">Upload Private Client File</h2>
+              <p class="small-muted" style="margin-top:0.25rem;">Max 25 MB (PDF, PNG, JPG, WebP, SVG, DOCX, XLSX, PPTX, CSV, ZIP). Stored in private bucket.</p>
+              <form id="upload-file-form" class="simple-form" style="margin-top:1rem; grid-template-columns:1fr;" novalidate>
+                <div class="field">
+                  <label for="upload-project-select">Select Project</label>
+                  <select id="upload-project-select" required></select>
+                </div>
+                <div class="field">
+                  <label for="upload-category">Category</label>
+                  <select id="upload-category">
+                    <option value="Deliverable">Deliverable</option>
+                    <option value="Report">Report</option>
+                    <option value="Creative">Creative</option>
+                    <option value="Brand Asset">Brand Asset</option>
+                    <option value="Document">Document</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="upload-file-input">File</label>
+                  <input type="file" id="upload-file-input" required />
+                </div>
+                <button type="submit" class="btn btn--primary" id="upload-file-btn">Upload to Private Vault</button>
+              </form>
+              <div id="upload-status-box" class="alert-box alert-box--info" hidden style="margin-top:1rem;"></div>
+            </div>
+          </div>
+
+          <!-- 3. CLIENT APPROVALS OVERVIEW -->
+          <div class="card">
+            <h2 class="title-md">Deliverable Approvals &amp; Client Feedback</h2>
+            <div class="admin-table-wrap" style="margin-top:1rem;">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Deliverable</th><th>Status</th><th>Client Feedback</th><th>Updated</th></tr>
+                </thead>
+                <tbody id="admin-approvals-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { isSupabaseConfigured } from './js/config.js';
+    import { initShell, showToast } from './js/shell.js';
+    import { createEl, formatDateShort } from './js/security.js';
+    import {
+      getAuthSession,
+      signInWithPassword,
+      signOut,
+      restRequest,
+      invokeEdgeFunction,
+      uploadFileToSignedUrl
+    } from './js/supabase-client.js';
+
+    initShell('admin');
+
+    const configNotice = document.getElementById('admin-config-notice');
+    const loginCard = document.getElementById('admin-login-card');
+    const workspace = document.getElementById('admin-workspace');
+    const authErr = document.getElementById('admin-auth-error');
+
+    if (!isSupabaseConfigured()) configNotice.hidden = false;
+
+    let cachedProjects = [];
+
+    async function loadAdminData() {
+      try {
+        const [leads, clients, projects, approvals] = await Promise.all([
+          restRequest('leads', { query: 'select=id,enquiry_ref,full_name,business_name,email,industry,required_service,status,created_at&order=created_at.desc&limit=50' }),
+          restRequest('clients', { query: 'select=id,business_name,contact_email,active_package&order=created_at.desc' }),
+          restRequest('projects', { query: 'select=id,client_id,title,status&order=created_at.desc' }),
+          restRequest('client_approvals', { query: 'select=id,title,status,client_feedback,updated_at&order=updated_at.desc&limit=50' })
+        ]);
+
+        cachedProjects = projects;
+        loginCard.hidden = true;
+        workspace.hidden = false;
+
+        // Render Leads
+        const leadsBody = document.getElementById('admin-leads-tbody');
+        leadsBody.replaceChildren(
+          ...(leads.length
+            ? leads.map((l) =>
+                createEl('tr', {}, [
+                  createEl('td', { text: l.enquiry_ref }),
+                  createEl('td', { text: l.business_name }),
+                  createEl('td', { text: `${l.full_name} (${l.email})` }),
+                  createEl('td', { text: `${l.required_service} · ${l.industry}` }),
+                  createEl('td', {}, [createEl('span', { className: 'status-pill status-pill--in_progress', text: l.status })])
+                ])
+              )
+            : [createEl('tr', {}, [createEl('td', { colspan: '5', text: 'No leads recorded yet.' })])])
+        );
+
+        // Populate Client & Project dropdowns
+        const clientSel = document.getElementById('token-client-select');
+        clientSel.replaceChildren(
+          ...clients.map((c) => createEl('option', { value: c.id, text: `${c.business_name} (${c.active_package})` }))
+        );
+
+        const projSel = document.getElementById('upload-project-select');
+        projSel.replaceChildren(
+          ...projects.map((p) => createEl('option', { value: p.id, text: p.title }))
+        );
+
+        // Render Approvals
+        const appBody = document.getElementById('admin-approvals-tbody');
+        appBody.replaceChildren(
+          ...(approvals.length
+            ? approvals.map((a) =>
+                createEl('tr', {}, [
+                  createEl('td', { text: a.title }),
+                  createEl('td', {}, [createEl('span', { className: 'status-pill status-pill--scheduled', text: a.status })]),
+                  createEl('td', { text: a.client_feedback || '—' }),
+                  createEl('td', { text: formatDateShort(a.updated_at) })
+                ])
+              )
+            : [createEl('tr', {}, [createEl('td', { colspan: '4', text: 'No approvals yet.' })])])
+        );
+      } catch (err) {
+        authErr.textContent = err.message || 'Administrator access check failed.';
+        authErr.hidden = false;
+        loginCard.hidden = false;
+        workspace.hidden = true;
+      }
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authErr.hidden = true;
+      const btn = document.getElementById('admin-login-btn');
+      btn.disabled = true;
+      try {
+        await signInWithPassword(
+          document.getElementById('admin-email').value.trim(),
+          document.getElementById('admin-password').value
+        );
+        await loadAdminData();
+      } catch (err) {
+        authErr.textContent = err.message || 'Sign-in failed.';
+        authErr.hidden = false;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('mint-token-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const box = document.getElementById('mint-token-result');
+      box.hidden = true;
+      const res = await invokeEdgeFunction('admin-actions', {
+        action: 'mint_client_token',
+        client_id: document.getElementById('token-client-select').value,
+        label: document.getElementById('token-label').value.trim()
+      });
+      if (!res.ok) {
+        showToast(res.error || 'Could not create token');
+        return;
+      }
+      box.textContent = `Copy once (only hash stored): ${res.data.raw_token} — Expires ${formatDateShort(res.data.expires_at)}`;
+      box.hidden = false;
+    });
+
+    document.getElementById('upload-file-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusBox = document.getElementById('upload-status-box');
+      const file = document.getElementById('upload-file-input').files?.[0];
+      const projectId = document.getElementById('upload-project-select').value;
+      const proj = cachedProjects.find((p) => p.id === projectId);
+      if (!file || !proj) return;
+
+      if (file.size > 25 * 1024 * 1024) {
+        statusBox.textContent = 'File exceeds the 25 MB limit.';
+        statusBox.hidden = false;
+        return;
+      }
+
+      statusBox.textContent = 'Requesting scoped private upload URL...';
+      statusBox.hidden = false;
+
+      try {
+        const prep = await invokeEdgeFunction('admin-actions', {
+          action: 'create_signed_upload',
+          client_id: proj.client_id,
+          project_id: proj.id,
+          file_name: file.name,
+          mime_type: file.type || 'application/octet-stream',
+          file_size_bytes: file.size
+        });
+        if (!prep.ok) throw new Error(prep.error);
+
+        await uploadFileToSignedUrl(prep.data.signed_url, file);
+
+        await restRequest('client_files', {
+          method: 'POST',
+          body: {
+            project_id: proj.id,
+            client_id: proj.client_id,
+            file_name: file.name,
+            storage_path: prep.data.storage_path,
+            mime_type: file.type || 'application/octet-stream',
+            file_size_bytes: file.size,
+            category: document.getElementById('upload-category').value
+          }
+        });
+
+        statusBox.textContent = `Uploaded "${file.name}" securely to private vault.`;
+        document.getElementById('upload-file-input').value = '';
+      } catch (err) {
+        statusBox.textContent = err.message || 'Upload failed.';
+      }
+    });
+
+    document.getElementById('admin-refresh-btn')?.addEventListener('click', loadAdminData);
+    document.getElementById('admin-logout-btn')?.addEventListener('click', async () => {
+      await signOut();
+      workspace.hidden = true;
+      loginCard.hidden = false;
+      showToast('Signed out');
+    });
+
+    if (getAuthSession()) {
+      loadAdminData();
+    }
+  </script>
+</body>
+</html>

@@ -1,16 +1,21 @@
 /**
- * Luma Studio — Multi-Industry Services, Packages, Lead Benchmarks & Client Dashboard Data
- * Includes realistic Cost-Per-Lead (CPL) & conversion benchmarks in INR (default) and USD.
+ * LUMA STUDIO — Structured Agency Data, 12 Capabilities, Transparent Lead Projector,
+ * Consistent Packages, Internal Concept Projects & Illustrative Demo Data.
+ *
+ * INTEGRITY STANDARD:
+ * - Zero fabricated client awards, reviews, or claimed past performance outcomes.
+ * - All lead calculator outputs are explicitly labeled as illustrative planning projections.
+ * - All concept portfolio items are explicitly labeled as Internal Concept Projects.
  */
 
 export const CURRENCIES = {
   INR: {
     code: 'INR',
     symbol: '₹',
-    minBudget: 10000,
+    minBudget: 15000,
     maxBudget: 300000,
     step: 5000,
-    defaultBudget: 45000,
+    defaultBudget: 50000,
     usdRate: 84,
     format(amount) {
       return '₹' + Math.round(amount).toLocaleString('en-IN');
@@ -19,9 +24,9 @@ export const CURRENCIES = {
   USD: {
     code: 'USD',
     symbol: '$',
-    minBudget: 250,
+    minBudget: 300,
     maxBudget: 10000,
-    step: 250,
+    step: 100,
     defaultBudget: 1500,
     usdRate: 1,
     format(amount) {
@@ -33,87 +38,153 @@ export const CURRENCIES = {
 export const STRATEGIES = {
   balanced: {
     id: 'balanced',
-    name: 'Balanced Growth',
-    desc: 'Mix of website SEO, Instagram/Meta, and Google Search for steady qualified leads.',
+    name: 'Balanced Funnel',
+    desc: 'Combined Google Search, Meta Ads, and organic conversion landing pages.',
     cplMultiplier: 1.0,
     convMultiplier: 1.0,
-    mix: { google: 42, meta: 35, website: 23 }
+    mix: { google: 42, meta: 36, website: 22 }
   },
   volume: {
     id: 'volume',
-    name: 'Maximum Leads',
-    desc: 'High-intent ad focus to fill inquiries, walk-ins, and calls as fast as possible.',
-    cplMultiplier: 0.82,
+    name: 'Enquiry Volume Focus',
+    desc: 'Higher social & lead-form allocation aimed at broader top-of-funnel volume.',
+    cplMultiplier: 0.85,
     convMultiplier: 0.88,
-    mix: { google: 32, meta: 52, website: 16 }
+    mix: { google: 30, meta: 54, website: 16 }
   },
-  premium: {
-    id: 'premium',
-    name: 'High-Ticket Quality',
-    desc: 'Targeted search & premium brand funnels focused on higher-value clients.',
-    cplMultiplier: 1.28,
-    convMultiplier: 1.32,
-    mix: { google: 54, meta: 22, website: 24 }
+  quality: {
+    id: 'quality',
+    name: 'High-Intent Search Focus',
+    desc: 'Greater Google Search & qualification friction focused on ready-to-buy prospects.',
+    cplMultiplier: 1.25,
+    convMultiplier: 1.28,
+    mix: { google: 58, meta: 20, website: 22 }
   }
 };
+
+/**
+ * All 12 Core Digital Growth & Technology Capabilities of LUMA STUDIO.
+ */
+export const ALL_SERVICES = [
+  {
+    id: 'website-dev',
+    visualGroup: 'website',
+    category: 'Web & Product',
+    title: 'Website Design & Development',
+    shortDesc: 'High-speed, accessible, conversion-engineered websites with selective 3D craft and clean technical SEO.'
+  },
+  {
+    id: 'ecommerce',
+    visualGroup: 'website',
+    category: 'Web & Product',
+    title: 'E-commerce Development',
+    shortDesc: 'Frictionless online storefronts with crisp product architecture, fast mobile checkout, and analytics.'
+  },
+  {
+    id: 'digital-marketing',
+    visualGroup: 'growth',
+    category: 'Performance',
+    title: 'Digital Marketing Strategy',
+    shortDesc: 'Full-funnel customer acquisition roadmaps aligned to realistic budgets, channels, and measurable KPIs.'
+  },
+  {
+    id: 'paid-ads',
+    visualGroup: 'growth',
+    category: 'Performance',
+    title: 'Meta Ads & Google Ads',
+    shortDesc: 'Structured paid search and paid social campaigns with conversion tracking, creative testing, and transparent spend.'
+  },
+  {
+    id: 'seo',
+    visualGroup: 'growth',
+    category: 'Performance',
+    title: 'Search Engine Optimisation',
+    shortDesc: 'Technical SEO, structured schema, local Google Maps visibility, and search-aligned landing page architecture.'
+  },
+  {
+    id: 'social-media',
+    visualGroup: 'branding',
+    category: 'Brand & Creative',
+    title: 'Social Media Management',
+    shortDesc: 'Consistent editorial calendars, visual storytelling systems, and campaign-aligned social content.'
+  },
+  {
+    id: 'branding',
+    visualGroup: 'branding',
+    category: 'Brand & Creative',
+    title: 'Branding & Creative Design',
+    shortDesc: 'Distinctive visual identities, typography systems, ad creatives, brochures, and digital collateral.'
+  },
+  {
+    id: 'lead-systems',
+    visualGroup: 'booking',
+    category: 'Conversion',
+    title: 'Lead Generation Systems',
+    shortDesc: 'Dedicated landing pages, validated enquiry forms, WhatsApp routing, and structured CRM pipelines.'
+  },
+  {
+    id: 'automation',
+    visualGroup: 'automation',
+    category: 'Systems & AI',
+    title: 'Business Automation',
+    shortDesc: 'Automated enquiry routing, appointment confirmations, follow-up sequences, and operational workflows.'
+  },
+  {
+    id: 'ai-solutions',
+    visualGroup: 'automation',
+    category: 'Systems & AI',
+    title: 'AI-Powered Business Solutions',
+    shortDesc: 'Policy-grounded AI assistants for 24/7 FAQ support, lead qualification, and internal workflow acceleration.'
+  },
+  {
+    id: 'crm-dashboards',
+    visualGroup: 'booking',
+    category: 'Systems & AI',
+    title: 'CRM & Client Dashboard Development',
+    shortDesc: 'Secure authenticated portals for project tracking, deliverable approvals, private file vaults, and verified reporting.'
+  },
+  {
+    id: 'ui-ux-cro',
+    visualGroup: 'website',
+    category: 'Conversion',
+    title: 'UI/UX & Conversion Optimisation',
+    shortDesc: 'Evidence-based interface refinement, funnel friction audits, accessibility compliance, and A/B landing experiments.'
+  }
+];
 
 export const INDUSTRIES = {
   education: {
     id: 'education',
     name: 'Education',
     shortSub: 'Schools & Colleges',
-    fullTitle: 'Schools, Colleges & Universities',
-    headline: 'Fill admissions seats with a modern campus website, smart inquiry flows, and predictable parent leads.',
+    fullTitle: 'Schools, Colleges & Institutions',
+    headline: 'Structured admissions websites, parent enquiry flows, and transparent seasonal lead systems.',
     summary:
-      'We build high-trust school websites, smooth admission & tour booking systems, and targeted parent lead campaigns—all tracked live inside your Client Dashboard.',
-    image: 'assets/images/campus-hub.jpg',
-    imageCaption: 'Modern admissions hub & parent inquiry ecosystem',
-    sampleClient: 'Meridian Academy',
-    // Rich, saturated jewel-toned accents against warm porcelain background
+      'Built for schools, colleges, and training institutes seeking clear programme architecture, fast mobile usability, automated campus-visit scheduling, and trackable admission campaigns.',
+    imageWebp: 'assets/images/campus-hub.webp',
+    imageJpg: 'assets/images/campus-hub.jpg',
+    imageAlt: 'Bright modern educational campus atrium with natural oak and daylight skylight',
     accentHex: 0x2563eb,
     secondaryHex: 0xf59e0b,
-    deepHex: 0x1e3a8a,
     sceneShape: 'campus',
-    leadBenchmarks: {
-      cplInr: 220, // avg cost per parent admission inquiry in INR
-      conversionRate: 0.24, // 24% of leads book a campus visit / counseling call
-      dealValueInr: 45000, // avg annual tuition / admission value
-      leadUnit: 'Admission Inquiries',
-      conversionUnit: 'Campus Visits Booked'
+    planningAssumptions: {
+      assumedCplInr: 260,
+      assumedConvRate: 0.22,
+      leadUnit: 'Admission Enquiries',
+      conversionUnit: 'Qualified Visit / Counselling Requests'
     },
     highlights: [
-      { title: 'High-Trust Admissions Website', desc: 'Clear curriculum, facilities, fee guide, and fast mobile navigation built for busy parents.' },
-      { title: 'Instant Campus Visit Scheduling', desc: 'Parents book tours or request a prospectus in 30 seconds with WhatsApp & email confirmations.' },
-      { title: 'Predictable Admission Leads', desc: 'Targeted Google & Instagram parent campaigns synced straight to your counselor sheet.' }
+      { title: 'Structured Admissions Architecture', desc: 'Clear programme pages, fee/process clarity, and mobile-first navigation for busy parents.' },
+      { title: 'Validated Enquiry & Tour Booking', desc: 'Spam-protected forms with instant enquiry reference IDs and automated admissions routing.' },
+      { title: 'Search & Paid Admissions Campaigns', desc: 'Local SEO and seasonal Google/Meta campaigns tracked against verified enquiry counts.' }
     ],
-    serviceExamples: {
-      website: 'Fast 5-page school or college website with department pages, events calendar, and admissions guides.',
-      booking: 'Online admission inquiry form, Saturday tour calendar, and automatic counselor follow-ups.',
-      branding: 'Fresh institutional colors, digital prospectus PDF, admission banners, and social post kits.',
-      automation: '24/7 parent Q&A assistant on web & WhatsApp plus automated reminders before campus visits.',
-      growth: 'Local Google Search & Maps ranking plus targeted admission-season lead generation.'
-    },
-    dashboardItems: {
-      starter: [
-        { id: 'ed-1', title: '5-Page School Website Design & Launch', phase: 'Website', status: 'completed', updated: '2 days ago', note: 'Home, Admissions, Academics, Campus Life, and Contact live.' },
-        { id: 'ed-2', title: 'Mobile Speed & Parent UX Polish', phase: 'Performance', status: 'completed', updated: 'Yesterday', note: 'Tested cleanly across Android, iPhone, and desktop.' },
-        { id: 'ed-3', title: 'Online Admission Inquiry & Lead Form', phase: 'Leads', status: 'in_progress', updated: 'Today', note: 'Connecting instant WhatsApp & email alerts for counselors.' },
-        { id: 'ed-4', title: 'Google Maps & Local Search Setup', phase: 'Visibility', status: 'scheduled', updated: 'Next week', note: 'Updating photos, admission dates, and local search tags.' }
-      ],
-      growth: [
-        { id: 'ed-5', title: 'Campus Tour Calendar & Auto-Reminders', phase: 'Booking', status: 'in_progress', updated: 'Today', note: 'Parents can pick open Saturday tour slots automatically.' },
-        { id: 'ed-6', title: 'Admission Ad Creatives & Social Kit', phase: 'Design', status: 'completed', updated: '3 days ago', note: '12 ready-to-run parent lead ads & Instagram templates.' },
-        { id: 'ed-7', title: '24/7 Parent Admissions Helper', phase: 'Smart Tools', status: 'scheduled', updated: 'Next week', note: 'Answers fee, transport, and curriculum questions automatically.' }
-      ],
-      complete: [
-        { id: 'ed-8', title: 'Full Admission Lead Funnel & Retargeting', phase: 'Lead Engine', status: 'in_progress', updated: 'Today', note: 'Live Meta + Google parent lead tracking inside this dashboard.' },
-        { id: 'ed-9', title: 'Monthly Lead Reports & Priority Care', phase: 'Care Plan', status: 'scheduled', updated: 'Monthly', note: 'Monthly cost-per-lead optimization and ongoing site updates.' }
-      ]
-    },
-    approvals: [
-      { id: 'app-1', title: 'Admissions Landing Page & Inquiry Form', type: 'Design Review', summary: 'Updated Grade 1–12 overview and 1-tap tour booking button.', status: 'pending' },
-      { id: 'app-2', title: 'Parent Welcome WhatsApp Message', type: 'Automation', summary: 'Sent immediately after a parent requests the school prospectus.', status: 'approved' }
-    ]
+    serviceNotes: {
+      website: 'Multi-page academic website with clear curriculum paths, faculty highlights, and fast mobile speed.',
+      booking: 'Validated online admission forms, campus tour scheduling, and structured CRM handoff.',
+      branding: 'Cohesive institutional design system, digital prospectus layouts, and admission ad creatives.',
+      automation: 'Automated confirmation messages, visit reminders, and grounded FAQ assistants.',
+      growth: 'Local search optimisation and transparent Google/Meta admissions funnels.'
+    }
   },
 
   hospitality: {
@@ -121,284 +192,169 @@ export const INDUSTRIES = {
     name: 'Hospitality',
     shortSub: 'Hotels & Resorts',
     fullTitle: 'Hotels, Resorts & Boutique Stays',
-    headline: 'Drive commission-free direct room bookings with sunlit web craft and high-intent traveler campaigns.',
+    headline: 'Direct-booking websites, sunlit visual storytelling, and high-intent traveller acquisition.',
     summary:
-      'Stop losing 20% to booking apps. We design irresistible hotel websites, seamless direct reservations, and measurable traveler lead engines tracked live.',
-    image: 'assets/images/hotel-light.jpg',
-    imageCaption: 'Sunlit boutique stay & direct booking platform',
-    sampleClient: 'Solis Coastal Stay',
+      'Designed for boutique hotels, villas, and resorts aiming to strengthen direct reservation share, streamline guest communication, and track marketing spend clearly.',
+    imageWebp: 'assets/images/hotel-light.webp',
+    imageJpg: 'assets/images/hotel-light.jpg',
+    imageAlt: 'Bright coastal boutique resort terrace with travertine stone and ocean view',
     accentHex: 0xd96b27,
     secondaryHex: 0x0d9488,
-    deepHex: 0x7c2d12,
     sceneShape: 'resort',
-    leadBenchmarks: {
-      cplInr: 310,
-      conversionRate: 0.28,
-      dealValueInr: 18500,
-      leadUnit: 'Stay & Event Inquiries',
-      conversionUnit: 'Direct Bookings'
+    planningAssumptions: {
+      assumedCplInr: 340,
+      assumedConvRate: 0.24,
+      leadUnit: 'Stay & Event Enquiries',
+      conversionUnit: 'Direct Booking / Proposal Requests'
     },
     highlights: [
-      { title: 'Direct-First Hotel Website', desc: 'Sunlit room galleries, dining highlights, and transparent stay packages built to convert.' },
-      { title: 'Zero-Commission Booking Flow', desc: 'Fast date & room selection with airport transfer, spa, and dinner add-ons.' },
-      { title: 'Targeted Weekend & Wedding Leads', desc: 'Attract high-value weekend travelers, retreats, and destination event inquiries.' }
+      { title: 'Direct-First Property Website', desc: 'Fast-loading room showcases, amenity clarity, and mobile-optimised reservation journeys.' },
+      { title: 'Event, Retreat & Stay Funnels', desc: 'Dedicated enquiry flows for weekend stays, group retreats, and destination celebrations.' },
+      { title: 'Search & Social Traveller Reach', desc: 'Google Hotel visibility and targeted Meta campaigns with separate transparent ad budgets.' }
     ],
-    serviceExamples: {
-      website: 'Editorial resort website showcasing suites, dining, spa, nearby experiences, and seasonal offers.',
-      booking: 'Direct reservation flow with WhatsApp concierge handoff and instant room confirmation.',
-      branding: 'Calm visual identity, in-room QR guides, welcome cards, and resort ad visuals.',
-      automation: 'Multilingual guest FAQ assistant, pre-arrival check-in notes, and post-stay review prompts.',
-      growth: 'Google Hotel profile optimization and direct weekend-getaway lead campaigns.'
-    },
-    dashboardItems: {
-      starter: [
-        { id: 'ho-1', title: '5-Page Hotel Website & Room Showcases', phase: 'Website', status: 'completed', updated: '2 days ago', note: 'Suites, Dining, Experiences, Location, and Direct Booking ready.' },
-        { id: 'ho-2', title: 'Direct Stay Inquiry & Booking Flow', phase: 'Bookings', status: 'completed', updated: 'Yesterday', note: 'Synced cleanly to your front desk inbox and calendar.' },
-        { id: 'ho-3', title: 'Mobile Speed & Gallery Optimization', phase: 'Performance', status: 'in_progress', updated: 'Today', note: 'Crisp fast-loading room imagery across all phones.' },
-        { id: 'ho-4', title: 'Google Maps & Direct Stay Listing', phase: 'Visibility', status: 'scheduled', updated: 'Next week', note: 'Updating direct website link and suite highlights.' }
-      ],
-      growth: [
-        { id: 'ho-5', title: 'Spa, Transfer & Dining Add-On Upsells', phase: 'Revenue', status: 'in_progress', updated: 'Today', note: 'Let guests add airport pickup and sunset dinners easily.' },
-        { id: 'ho-6', title: 'In-Room QR Guide & Digital Menu', phase: 'Design', status: 'completed', updated: '3 days ago', note: 'Wi-Fi, dining menu, and local recommendations in one scan.' },
-        { id: 'ho-7', title: '24/7 Guest WhatsApp & Web Helper', phase: 'Smart Tools', status: 'scheduled', updated: 'Next week', note: 'Instant answers for check-in, family suites, and pet policy.' }
-      ],
-      complete: [
-        { id: 'ho-8', title: 'Weekend Getaway & Retreat Lead Ads', phase: 'Lead Engine', status: 'in_progress', updated: 'Today', note: 'Targeted high-intent traveler campaigns tracked live.' },
-        { id: 'ho-9', title: 'Monthly Direct Booking Reports & Care', phase: 'Care Plan', status: 'scheduled', updated: 'Monthly', note: 'Monthly ROAS review, seasonal offers, and priority updates.' }
-      ]
-    },
-    approvals: [
-      { id: 'app-1', title: 'Ocean Suite Page & Direct Offer Banner', type: 'Website Review', summary: 'Updated suite pricing cards and complimentary breakfast badge.', status: 'pending' },
-      { id: 'app-2', title: 'Pre-Arrival Guest Welcome Note', type: 'Automation', summary: 'Sent 24 hours before check-in with map pin and dining menu.', status: 'approved' }
-    ]
+    serviceNotes: {
+      website: 'Editorial hospitality site highlighting suites, dining, experiences, and clear direct-booking paths.',
+      booking: 'Structured reservation enquiry forms, stay package selectors, and front-desk notifications.',
+      branding: 'Cohesive digital identity, in-room QR guides, and calm seasonal campaign visuals.',
+      automation: 'Pre-arrival information flows, multilingual FAQ helpers, and review follow-ups.',
+      growth: 'Direct-booking search campaigns and destination SEO.'
+    }
   },
 
   cafes: {
     id: 'cafes',
-    name: 'Cafés',
+    name: 'Cafés & Dining',
     shortSub: 'Cafés, Bakeries & Dining',
-    fullTitle: 'Cafés, Bakeries & Artisanal Dining',
-    headline: 'Turn local coffee lovers into daily regulars with an appetizing website, QR menus, and local footfall campaigns.',
+    fullTitle: 'Cafés, Bakeries & Hospitality Dining',
+    headline: 'Mobile-first menus, effortless table & catering enquiries, and local neighbourhood visibility.',
     summary:
-      'From visual digital menus and table bookings to hyper-local Instagram & Google Maps campaigns—see every reservation, order, and deliverable live.',
-    image: 'assets/images/cafe-light.jpg',
-    imageCaption: 'Warm specialty café website, QR menu & local growth',
-    sampleClient: 'Sunbeam Coffee & Bakehouse',
+      'Crafted for specialty cafés, bakeries, and restaurants looking for clean digital menus, stronger Google Maps discovery, and consistent visual branding.',
+    imageWebp: 'assets/images/cafe-light.webp',
+    imageJpg: 'assets/images/cafe-light.jpg',
+    imageAlt: 'Bright sunlit minimalist specialty café with pale oak counter and ceramic cups',
     accentHex: 0xc2410c,
     secondaryHex: 0xd97706,
-    deepHex: 0x7c2d12,
     sceneShape: 'cafe',
-    leadBenchmarks: {
-      cplInr: 95,
-      conversionRate: 0.42,
-      dealValueInr: 1200,
-      leadUnit: 'Table & Catering Leads',
-      conversionUnit: 'Confirmed Visits / Orders'
+    planningAssumptions: {
+      assumedCplInr: 120,
+      assumedConvRate: 0.35,
+      leadUnit: 'Table, Order & Catering Enquiries',
+      conversionUnit: 'Confirmed Reservations / Orders'
     },
     highlights: [
-      { title: 'Appetizing Visual Menu & Story', desc: 'Clean mobile menu with signature drinks, pastries, dietary tags, and one-tap directions.' },
-      { title: 'Quick Table & Pickup Ordering', desc: 'Let regulars pre-order morning coffee or book weekend brunch tables effortlessly.' },
-      { title: 'Hyper-Local Footfall & Catering Leads', desc: 'Show up first on Google Maps & local Instagram feeds within 5 km of your café.' }
+      { title: 'Fast Mobile Visual Menu', desc: 'Clear menu categories, dietary badges, hours, and one-tap directions without clunky PDFs.' },
+      { title: 'Table & Catering Lead Capture', desc: 'Structured weekend booking and group catering forms with WhatsApp quick-contact.' },
+      { title: 'Local Maps & Neighbourhood Ads', desc: 'Geo-targeted local discovery campaigns built for nearby footfall and repeat visits.' }
     ],
-    serviceExamples: {
-      website: 'Bright, appetizing café website featuring signature drinks, bakery items, hours, and map pin.',
-      booking: 'Weekend table reservation flow, morning pickup ordering, and private catering inquiry form.',
-      branding: 'Warm café identity, printable QR table stands, coffee bag labels, and Instagram reels/post kits.',
-      automation: 'Instant WhatsApp replies for hours, vegan options, table availability, and review requests.',
-      growth: 'Local "best café near me" Google Maps ranking plus geo-targeted neighborhood offers.'
-    },
-    dashboardItems: {
-      starter: [
-        { id: 'ca-1', title: 'Café Website & Mobile Visual Menu', phase: 'Website', status: 'completed', updated: '2 days ago', note: 'Coffee, Pastries, Brunch, Story, and Visit Us live.' },
-        { id: 'ca-2', title: 'Print-Ready Table QR Stands', phase: 'Design', status: 'completed', updated: 'Yesterday', note: 'Clean cream & terracotta QR cards ready for tables.' },
-        { id: 'ca-3', title: 'Table Booking & Catering Inquiry Form', phase: 'Leads', status: 'in_progress', updated: 'Today', note: 'Instant alerts for weekend brunch & event inquiries.' },
-        { id: 'ca-4', title: 'Google Maps Menu & Local Ranking', phase: 'Visibility', status: 'scheduled', updated: 'Next week', note: 'Refreshing photos, popular items, and local keywords.' }
-      ],
-      growth: [
-        { id: 'ca-5', title: 'Morning Pickup & Bean Bag Store', phase: 'Ordering', status: 'in_progress', updated: 'Today', note: 'Skip-the-line pickup slots & whole-bean checkout.' },
-        { id: 'ca-6', title: 'Seasonal Drinks Social & Reel Kit', phase: 'Design', status: 'completed', updated: '3 days ago', note: '10 warm seasonal menu graphics ready to post.' },
-        { id: 'ca-7', title: 'WhatsApp Quick-Reply & Review Helper', phase: 'Smart Tools', status: 'scheduled', updated: 'Next week', note: 'Answers timing/allergen questions and invites 5-star reviews.' }
-      ],
-      complete: [
-        { id: 'ca-8', title: '5 km Neighborhood Footfall & Catering Ads', phase: 'Lead Engine', status: 'in_progress', updated: 'Today', note: 'Live local Instagram & Maps campaigns tracked daily.' },
-        { id: 'ca-9', title: 'Monthly Seasonal Menu Swaps & Care', phase: 'Care Plan', status: 'scheduled', updated: 'Monthly', note: 'Fast menu updates, loyalty promos, and monthly reports.' }
-      ]
-    },
-    approvals: [
-      { id: 'app-1', title: 'Spring Matcha & Pastry Menu Layout', type: 'Menu Review', summary: 'Updated seasonal drinks, prices, and vegan badges.', status: 'pending' },
-      { id: 'app-2', title: 'Printable Table QR Cards PDF', type: 'Brand Asset', summary: 'Ready for print with direct Google Review link included.', status: 'approved' }
-    ]
+    serviceNotes: {
+      website: 'Bright, appetizing café website with structured digital menu, story, hours, and directions.',
+      booking: 'Table reservation requests, catering enquiry forms, and simple online ordering integration.',
+      branding: 'Cohesive café identity, print-ready QR table cards, packaging templates, and social kits.',
+      automation: 'Instant hours/allergen replies, catering follow-ups, and guest feedback workflows.',
+      growth: 'Local Google Maps optimisation and radius-targeted neighbourhood Meta campaigns.'
+    }
   },
 
   healthcare: {
     id: 'healthcare',
     name: 'Healthcare',
     shortSub: 'Clinics & Wellness',
-    fullTitle: 'Clinics, Dental & Wellness Studios',
-    headline: 'Earn immediate patient trust and keep your appointment calendar steadily booked.',
+    fullTitle: 'Clinics, Dental & Wellness Practices',
+    headline: 'Calm, accessible clinic websites, structured appointment requests, and ethical local search.',
     summary:
-      'We build calm, reassuring clinic websites, effortless online appointment booking, and ethical local patient lead campaigns—with every metric tracked clearly.',
-    image: 'assets/images/campus-hub.jpg',
-    imageCaption: 'Calm clinic website & patient booking ecosystem',
-    sampleClient: 'Verve Wellness Clinic',
+      'Engineered for clinics, dental practices, and wellness studios needing WCAG-conscious clarity, doctor profile structure, and dependable appointment booking systems.',
+    imageWebp: 'assets/images/campus-hub.webp',
+    imageJpg: 'assets/images/campus-hub.jpg',
+    imageAlt: 'Bright airy architectural interior representing modern healthcare and wellness',
     accentHex: 0x0f766e,
     secondaryHex: 0x0284c7,
-    deepHex: 0x134e4a,
     sceneShape: 'wellness',
-    leadBenchmarks: {
-      cplInr: 185,
-      conversionRate: 0.36,
-      dealValueInr: 4800,
-      leadUnit: 'Patient Inquiries',
-      conversionUnit: 'Booked Consultations'
+    planningAssumptions: {
+      assumedCplInr: 220,
+      assumedConvRate: 0.32,
+      leadUnit: 'Consultation Enquiries',
+      conversionUnit: 'Booked Appointments'
     },
     highlights: [
-      { title: 'Reassuring Clinic & Doctor Pages', desc: 'Clear doctor credentials, plain-language treatment steps, and warm clinic photos.' },
-      { title: 'Frictionless Online Appointments', desc: 'Patients choose their doctor and slot online with automated reminders.' },
-      { title: 'Local High-Intent Patient Leads', desc: 'Appear first when nearby patients search for trusted dental, skin, or wellness care.' }
+      { title: 'Accessible Clinic & Doctor Pages', desc: 'Plain-language treatment guides, doctor qualifications, and reassuring visual hierarchy.' },
+      { title: 'Structured Appointment Flows', desc: 'Validated consultation booking requests with privacy consent and automated confirmations.' },
+      { title: 'Local Specialty Search Visibility', desc: 'High-intent Google Maps and search optimisation aligned to patient care guidelines.' }
     ],
-    serviceExamples: {
-      website: 'Clean, accessible clinic website with treatments, doctor profiles, transparent info, and directions.',
-      booking: 'Doctor-wise online appointment booking with quick pre-visit patient forms.',
-      branding: 'Calm visual identity, care instruction sheets, clinic signage, and educational social posts.',
-      automation: '24-hour SMS/WhatsApp reminders, easy rescheduling, and polite feedback requests.',
-      growth: 'High-trust Google Maps & Search campaigns for local specialty consultations.'
-    },
-    dashboardItems: {
-      starter: [
-        { id: 'he-1', title: 'Clinic Website & Treatment Guides', phase: 'Website', status: 'completed', updated: '2 days ago', note: 'Clear, reassuring pages for every core treatment.' },
-        { id: 'he-2', title: 'Doctor Profiles & Trust Credentials', phase: 'Content', status: 'completed', updated: 'Yesterday', note: 'Formatted degrees, timings, and patient reviews cleanly.' },
-        { id: 'he-3', title: 'Online Consultation Booking Flow', phase: 'Booking', status: 'in_progress', updated: 'Today', note: 'Connecting appointment requests to reception.' },
-        { id: 'he-4', title: 'Google Maps & Local Clinic SEO', phase: 'Visibility', status: 'scheduled', updated: 'Next week', note: 'Optimizing specialty treatments and clinic timings.' }
-      ],
-      growth: [
-        { id: 'he-5', title: 'Mobile Pre-Visit Intake Form', phase: 'Patient Flow', status: 'in_progress', updated: 'Today', note: 'Cuts reception waiting time for new patients.' },
-        { id: 'he-6', title: 'Automated 24-Hr Visit Reminders', phase: 'Smart Tools', status: 'completed', updated: '3 days ago', note: 'Reduces no-shows with polite one-tap confirmation.' },
-        { id: 'he-7', title: 'Patient Care Guides & Clinic Kit', phase: 'Design', status: 'scheduled', updated: 'Next week', note: 'Clean post-treatment care PDFs and social cards.' }
-      ],
-      complete: [
-        { id: 'he-8', title: 'Local Specialty Patient Lead Campaigns', phase: 'Lead Engine', status: 'in_progress', updated: 'Today', note: 'High-intent Google Search consultation campaigns live.' },
-        { id: 'he-9', title: 'Monthly Consultation Reports & Care', phase: 'Care Plan', status: 'scheduled', updated: 'Monthly', note: 'Monthly booking summary and ongoing clinic updates.' }
-      ]
-    },
-    approvals: [
-      { id: 'app-1', title: 'Dental & Preventive Care Page', type: 'Content Review', summary: 'Simplified treatment overview and patient FAQ.', status: 'pending' },
-      { id: 'app-2', title: 'Appointment Reminder Template', type: 'Patient Care', summary: 'Warm 24-hour reminder with parking instructions.', status: 'approved' }
-    ]
+    serviceNotes: {
+      website: 'Accessible, calm clinic website with treatment guides, doctor bios, and clear contact paths.',
+      booking: 'Online appointment request flows, pre-visit reminders, and front-desk notifications.',
+      branding: 'Restorative visual system, patient care guides, and educational social templates.',
+      automation: 'Appointment confirmations, polite visit reminders, and clinic FAQ assistance.',
+      growth: 'Local healthcare SEO and compliant search campaigns.'
+    }
   },
 
   retail: {
     id: 'retail',
-    name: 'Retail',
-    shortSub: 'Shops & Boutiques',
-    fullTitle: 'Boutiques, D2C & Lifestyle Brands',
-    headline: 'Turn casual scrollers into loyal buyers with a fast 3D-enhanced store and profitable ad funnels.',
+    name: 'Retail & D2C',
+    shortSub: 'E-commerce & Boutiques',
+    fullTitle: 'Retail Brands, Boutiques & E-commerce',
+    headline: 'Conversion-focused storefronts, tactile product presentation, and disciplined performance ads.',
     summary:
-      'We build crisp online storefronts, interactive 3D hero showcases, cohesive packaging visuals, and trackable buyer lead & sales campaigns.',
-    image: 'assets/images/studio-light.jpg',
-    imageCaption: 'Modern boutique storefront & D2C growth studio',
-    sampleClient: 'Milo Goods & Studio',
+      'Built for D2C brands and retail boutiques wanting faster mobile storefronts, clearer product pages, cohesive creative assets, and measurable ad funnels.',
+    imageWebp: 'assets/images/studio-light.webp',
+    imageJpg: 'assets/images/studio-light.jpg',
+    imageAlt: 'Minimalist studio still life of ceramic, gold, and frosted glass brand design objects',
     accentHex: 0xbe185d,
     secondaryHex: 0xf59e0b,
-    deepHex: 0x831843,
     sceneShape: 'boutique',
-    leadBenchmarks: {
-      cplInr: 140,
-      conversionRate: 0.31,
-      dealValueInr: 3400,
-      leadUnit: 'Shopper Inquiries & Carts',
-      conversionUnit: 'Completed Orders'
+    planningAssumptions: {
+      assumedCplInr: 170,
+      assumedConvRate: 0.26,
+      leadUnit: 'Product & Wholesale Enquiries',
+      conversionUnit: 'Qualified Buyer Actions'
     },
     highlights: [
-      { title: 'Fast, Joyful Online Storefront', desc: 'Clean collections, crisp zoom galleries, and frictionless 2-step mobile checkout.' },
-      { title: '3D Signature Product Highlights', desc: 'Interactive hero pieces shoppers can spin and admire up close.' },
-      { title: 'Trackable Shopper Growth Engine', desc: 'Instagram, Google Shopping, and WhatsApp restock alerts built for repeat orders.' }
+      { title: 'High-Speed E-commerce UX', desc: 'Clean collection filtering, crisp imagery, and streamlined mobile checkout flows.' },
+      { title: 'Brand & Creative Systems', desc: 'Consistent packaging visuals, ad creatives, and launch landing pages.' },
+      { title: 'Conversion Tracking & Analytics', desc: 'Event-level tracking across product views, cart starts, and verified enquiries.' }
     ],
-    serviceExamples: {
-      website: 'High-converting online store with curated collections, size guides, and instant UPI/card checkout.',
-      booking: 'Smooth cart checkout, gift-wrap add-ons, and private boutique styling appointments.',
-      branding: 'Distinctive visual palette, packaging mockups, thank-you cards, and collection launch creatives.',
-      automation: 'Order tracking alerts, size/gift helper, and gentle abandoned-cart recovery.',
-      growth: 'Meta catalog ads, Google Shopping feed, and seasonal collection launch campaigns.'
-    },
-    dashboardItems: {
-      starter: [
-        { id: 're-1', title: 'Boutique Storefront & Collections', phase: 'Website', status: 'completed', updated: '2 days ago', note: 'Home, New Arrivals, Collections, and Cart live.' },
-        { id: 're-2', title: 'Fast Mobile UPI & Card Checkout', phase: 'Commerce', status: 'completed', updated: 'Yesterday', note: 'Tested end-to-end payment and order confirmations.' },
-        { id: 're-3', title: 'Product Cards & Clear Size Guide', phase: 'Design', status: 'in_progress', updated: 'Today', note: 'Adding fit guidance and fabric care highlights.' },
-        { id: 're-4', title: 'Store SEO & Google Listing', phase: 'Visibility', status: 'scheduled', updated: 'Next week', note: 'Product schema and clean search previews.' }
-      ],
-      growth: [
-        { id: 're-5', title: 'Interactive 3D Signature Showcase', phase: '3D Craft', status: 'in_progress', updated: 'Today', note: 'Rotatable 3D hero piece for your flagship item.' },
-        { id: 're-6', title: 'Packaging & Thank-You Card Kit', phase: 'Design', status: 'completed', updated: '3 days ago', note: 'Print-ready box sleeve and QR care card.' },
-        { id: 're-7', title: 'WhatsApp Size & Gift Assistant', phase: 'Smart Tools', status: 'scheduled', updated: 'Next week', note: 'Helps shoppers pick sizes and gifts quickly.' }
-      ],
-      complete: [
-        { id: 're-8', title: 'Instagram Catalog & Cart Recovery Flows', phase: 'Lead Engine', status: 'in_progress', updated: 'Today', note: 'Live ROAS and order tracking inside this dashboard.' },
-        { id: 're-9', title: 'Monthly Collection Drops & Store Care', phase: 'Care Plan', status: 'scheduled', updated: 'Monthly', note: 'Fresh launch banners and monthly growth reports.' }
-      ]
-    },
-    approvals: [
-      { id: 'app-1', title: 'New Season Collection Hero', type: 'Storefront Review', summary: 'Updated blush palette and quick-add buttons.', status: 'pending' },
-      { id: 'app-2', title: 'Thank-You Insert Card PDF', type: 'Packaging', summary: 'Print-ready card with repeat-buyer discount QR.', status: 'approved' }
-    ]
+    serviceNotes: {
+      website: 'Fast e-commerce storefront or boutique showcase engineered for mobile conversion.',
+      booking: 'Streamlined checkout, showroom appointment booking, and wholesale enquiry capture.',
+      branding: 'Distinctive visual system, packaging templates, and paid-social creative kits.',
+      automation: 'Order status workflows, sizing/product assistants, and CRM lead tagging.',
+      growth: 'Google Shopping, Meta catalog campaigns, and conversion rate optimisation.'
+    }
   },
 
   architecture: {
     id: 'architecture',
     name: 'Real Estate',
-    shortSub: 'Homes & Developers',
-    fullTitle: 'Real Estate Developers & Studios',
-    headline: 'Generate qualified site visits with crisp property showcases, instant brochures, and verified buyer funnels.',
+    shortSub: 'Developers & Studios',
+    fullTitle: 'Real Estate Developers & Architecture Studios',
+    headline: 'High-trust project showcases, structured floorplan exploration, and qualified site-visit pipelines.',
     summary:
-      'We create high-trust project websites, clean floorplan filters, instant WhatsApp brochure delivery, and targeted buyer lead campaigns tracked live.',
-    image: 'assets/images/hotel-light.jpg',
-    imageCaption: 'Modern residence showcase & verified buyer lead hub',
-    sampleClient: 'Aurelia Residences',
+      'Tailored for developers, brokerages, and architectural practices seeking polished project websites, gated brochure workflows, and verified buyer lead tracking.',
+    imageWebp: 'assets/images/hotel-light.webp',
+    imageJpg: 'assets/images/hotel-light.jpg',
+    imageAlt: 'Modern architectural living space with natural light and travertine finishes',
     accentHex: 0xb45309,
     secondaryHex: 0x0f766e,
-    deepHex: 0x78350f,
     sceneShape: 'spaces',
-    leadBenchmarks: {
-      cplInr: 480,
-      conversionRate: 0.18,
-      dealValueInr: 250000, // avg commission/margin contribution or booking token value
-      leadUnit: 'Verified Buyer Leads',
-      conversionUnit: 'Booked Site Visits'
+    planningAssumptions: {
+      assumedCplInr: 520,
+      assumedConvRate: 0.16,
+      leadUnit: 'Qualified Buyer Enquiries',
+      conversionUnit: 'Site Visit Requests'
     },
     highlights: [
-      { title: 'Clean Project & Floorplan Hub', desc: 'Buyers filter 2BHK, 3BHK, and penthouse layouts clearly without messy PDFs.' },
-      { title: 'Instant Brochure & Site-Visit Flow', desc: 'OTP/verified buyer inquiries receive the brochure instantly and book a site visit.' },
-      { title: 'Qualified Local & NRI Buyer Leads', desc: 'High-intent Google & Meta property campaigns tracked transparently by cost per visit.' }
+      { title: 'Structured Project & Floorplan UI', desc: 'Clean configuration comparisons, amenity highlights, and location clarity.' },
+      { title: 'Verified Site-Visit Lead Capture', desc: 'Validated buyer enquiries routed straight into your sales pipeline with reference IDs.' },
+      { title: 'High-Intent Search & Retargeting', desc: 'Google Search and Meta property campaigns with transparent spend vs. lead reporting.' }
     ],
-    serviceExamples: {
-      website: 'Project showcase site with residence configurations, amenities, neighborhood map, and progress updates.',
-      booking: 'Private site-visit scheduler, instant brochure download, and sales CRM lead routing.',
-      branding: 'Refined architectural identity, shareable digital brochure PDF, and ad creatives.',
-      automation: '24/7 buyer FAQ assistant answering carpet area, RERA details, and possession timeline.',
-      growth: 'High-intent property search & retargeting campaigns for local and NRI buyers.'
-    },
-    dashboardItems: {
-      starter: [
-        { id: 'ar-1', title: 'Project Website & Amenities Showcase', phase: 'Website', status: 'completed', updated: '2 days ago', note: 'Overview, Floorplans, Amenities, Location, and Contact live.' },
-        { id: 'ar-2', title: 'Interactive Floorplan Filter Tabs', phase: 'Experience', status: 'completed', updated: 'Yesterday', note: 'Easy comparison across 2BHK, 3BHK, and Duplexes.' },
-        { id: 'ar-3', title: 'Site-Visit Booking & Brochure Funnel', phase: 'Leads', status: 'in_progress', updated: 'Today', note: 'Routing verified buyer leads directly to your sales desk.' },
-        { id: 'ar-4', title: 'Neighborhood Map & Local SEO', phase: 'Visibility', status: 'scheduled', updated: 'Next week', note: 'Highlighting schools, metro links, and landmarks.' }
-      ],
-      growth: [
-        { id: 'ar-5', title: 'Live Unit Availability & Price Sheet', phase: 'Sales Tools', status: 'in_progress', updated: 'Today', note: 'Easy-to-update availability table for buyers.' },
-        { id: 'ar-6', title: 'Shareable Digital Brochure & Ad Kit', phase: 'Design', status: 'completed', updated: '3 days ago', note: 'Clean mobile PDF dossier and property lead creatives.' },
-        { id: 'ar-7', title: '24/7 Buyer FAQ & Visit Helper', phase: 'Smart Tools', status: 'scheduled', updated: 'Next week', note: 'Answers carpet area, possession date, and payment schedule.' }
-      ],
-      complete: [
-        { id: 'ar-8', title: 'Verified Buyer Google & Meta Lead Engine', phase: 'Lead Engine', status: 'in_progress', updated: 'Today', note: 'Live buyer leads and site-visit count tracked here.' },
-        { id: 'ar-9', title: 'Monthly Construction Feed & Lead Reports', phase: 'Care Plan', status: 'scheduled', updated: 'Monthly', note: 'Monthly site progress updates and CPL optimization.' }
-      ]
-    },
-    approvals: [
-      { id: 'app-1', title: '3BHK Floorplan Comparison Cards', type: 'Website Review', summary: 'Updated carpet area callouts and instant brochure CTA.', status: 'pending' },
-      { id: 'app-2', title: 'Shareable Digital Brochure v2', type: 'Brand Asset', summary: 'Polished amenities spread ready for WhatsApp sharing.', status: 'approved' }
-    ]
+    serviceNotes: {
+      website: 'Architectural project showcase with configurations, location map, and milestone updates.',
+      booking: 'Site-visit scheduling, digital brochure requests, and CRM lead routing.',
+      branding: 'Refined project identity, shareable digital dossiers, and campaign visuals.',
+      automation: 'Instant brochure delivery workflows and buyer FAQ assistants.',
+      growth: 'Targeted local and NRI search & social buyer campaigns.'
+    }
   }
 };
 
@@ -411,168 +367,237 @@ export const INDUSTRY_ORDER = [
   'architecture'
 ];
 
-export const CORE_SERVICES = [
-  {
-    id: 'website',
-    title: 'Modern 3D-Enhanced Websites',
-    tag: 'Foundation',
-    summary: 'Fast, light, mobile-first websites with crisp interactive 3D visuals that earn instant trust.'
-  },
-  {
-    id: 'booking',
-    title: 'Online Booking, Ordering & Menus',
-    tag: 'Conversions',
-    summary: 'Direct hotel bookings, café pickup & table reservations, school tours, or clinic appointments.'
-  },
-  {
-    id: 'branding',
-    title: 'Brand Design & Visual Identity',
-    tag: 'Aesthetics',
-    summary: 'Cohesive logos, colors, QR menus, brochures, and high-performing ad & social templates.'
-  },
-  {
-    id: 'automation',
-    title: 'Smart 24/7 Helper & Follow-Ups',
-    tag: 'Time Saver',
-    summary: 'Instant WhatsApp & website replies plus automated reminders so zero leads go cold.'
-  },
-  {
-    id: 'growth',
-    title: 'Lead Generation & Ongoing Care',
-    tag: 'ROI Engine',
-    summary: 'Google Maps, Search & Instagram lead campaigns tracked live in your Client Dashboard.'
-  }
-];
-
 export const PACKAGES = {
   starter: {
     id: 'starter',
     name: 'Starter',
-    badge: 'Best for launching cleanly',
+    badge: 'Foundation Launch',
     priceInr: 29999,
     priceUsd: 990,
     timeline: '2–3 Weeks',
-    recommendedMaxInr: 35000,
-    summary: 'A bright, modern 5-page website, lead capture form, local Google setup, and your live Client Dashboard.',
+    reportingFrequency: 'Milestone updates at kickoff, staging review, and launch',
+    summary: 'For growing businesses needing a fast, credible, SEO-ready website and verified lead capture.',
     layerCount: 2,
-    features: [
-      'Custom 5-page modern website with light 3D hero',
-      'Mobile speed & local Google Maps setup',
-      'Online inquiry, menu, or booking form setup',
-      'WhatsApp & email instant lead notifications',
-      'Live Client Dashboard link to track every step'
+    included: [
+      'Custom 5-page responsive website with selective 3D hero',
+      'Technical SEO setup (meta tags, schema, sitemap, robots.txt)',
+      'Backend-validated contact & lead enquiry system',
+      'WhatsApp & strategy-call CTA integration',
+      'Authenticated Client Dashboard for task tracking & files'
     ],
-    sharedFiles: [
-      { name: 'Live Staging Website Preview', type: 'Web Link', updated: 'Updated today' },
-      { name: 'Website Launch & SEO Checklist', type: 'Progress Doc', updated: 'Updated yesterday' }
-    ]
+    excluded: [
+      'Paid advertising spend (paid directly to Google or Meta)',
+      'Custom e-commerce checkout or multi-role portals',
+      'Ongoing monthly ad management or content retainers'
+    ],
+    additionalCharges: 'Domain registration, paid third-party SaaS tools, extra pages beyond 5, or on-site photography are billed separately at actuals or agreed scope.'
   },
   growth: {
     id: 'growth',
     name: 'Growth',
-    badge: 'Most Popular',
+    badge: 'Most Recommended',
     priceInr: 59999,
     priceUsd: 1950,
     timeline: '4–5 Weeks',
-    recommendedMaxInr: 120000,
-    summary: 'Complete website, online booking/ordering, cohesive brand & ad creatives, and a 24/7 smart assistant.',
+    reportingFrequency: 'Weekly dashboard updates + bi-weekly performance summary',
+    summary: 'For brands ready to pair a conversion-focused website with branding, automation, and structured lead funnels.',
     layerCount: 4,
-    features: [
+    included: [
       'Everything included in Starter',
-      'Full online booking, ordering, or tour calendar',
-      'Brand kit, QR cards & 12 social/ad templates',
-      '24/7 smart website & WhatsApp lead helper',
-      'Live Client Dashboard with one-click approvals'
+      'Conversion-optimised landing pages & booking/menu flows',
+      'Brand visual kit & 12 campaign-ready creative templates',
+      'Automated enquiry notifications, follow-ups & AI FAQ setup',
+      'Client Dashboard with deliverable approval workflow & private file vault'
     ],
-    sharedFiles: [
-      { name: 'Live Staging Website Preview', type: 'Web Link', updated: 'Updated today' },
-      { name: 'Brand Kit & 12 Lead Ad Creatives (ZIP)', type: 'Brand Assets', updated: '3 days ago' },
-      { name: 'QR Stands & Printable Templates (PDF)', type: 'Print Ready', updated: 'Yesterday' }
-    ]
+    excluded: [
+      'Paid media ad spend (billed directly by Google / Meta to client)',
+      'Custom ERP / legacy enterprise software integrations',
+      'Video production or studio product shoots'
+    ],
+    additionalCharges: 'Optional monthly ad-management retainer, paid third-party API usage (e.g. WhatsApp Business API / AI tokens), and bespoke integrations are quoted transparently upfront.'
   },
   complete: {
     id: 'complete',
     name: 'Complete Partner',
-    badge: 'Full Lead & Studio Engine',
+    badge: 'Full Digital & Growth System',
     priceInr: 99999,
     priceUsd: 3400,
-    timeline: '6–7 Weeks + Monthly Care',
-    recommendedMaxInr: Infinity,
-    summary: 'End-to-end website, managed Google & Instagram lead engine, retargeting, and monthly live ROI reporting.',
+    timeline: '6–7 Weeks + Optional Monthly Retainer',
+    reportingFrequency: 'Weekly live dashboard sync + monthly verified KPI & strategy review',
+    summary: 'End-to-end digital platform, e-commerce or custom CRM portal, full funnel launch, and conversion optimisation.',
     layerCount: 5,
-    features: [
+    included: [
       'Everything included in Growth',
-      'Managed Google Search & Instagram lead campaigns',
-      'Automated follow-up & review generation flows',
-      'Priority monthly updates, banners & A/B testing',
-      'Live Client Dashboard with real-time Lead & ROI tracker'
+      'E-commerce storefront or custom authenticated client/CRM workflows',
+      'Meta Ads & Google Ads campaign architecture + conversion tracking',
+      'UI/UX conversion audit, speed optimisation & event analytics',
+      'Dedicated monthly reports archive & priority agency support'
     ],
-    sharedFiles: [
-      { name: 'Live Staging Website Preview', type: 'Web Link', updated: 'Updated today' },
-      { name: 'Brand Kit & Lead Ad Creatives (ZIP)', type: 'Brand Assets', updated: '3 days ago' },
-      { name: 'QR Stands & Printable Templates (PDF)', type: 'Print Ready', updated: 'Yesterday' },
-      { name: 'Monthly Leads, CPL & ROI Report', type: 'Analytics PDF', updated: 'Auto-updated monthly' }
-    ]
+    excluded: [
+      'Direct advertising media spend paid to ad networks',
+      'External legal compliance audits or paid software licences'
+    ],
+    additionalCharges: 'Ongoing monthly campaign management and priority engineering care continue via a separate transparent monthly retainer after initial build handover.'
   }
 };
 
 export const PACKAGE_ORDER = ['starter', 'growth', 'complete'];
 
 /**
- * Computes realistic monthly lead projections for a given industry, budget, currency, and strategy.
+ * Internal Concept Case Studies (Clearly labelled as Concept Projects — zero fabricated clients/results).
  */
-export function calculateLeadForecast(industryId, budgetAmount, currencyCode = 'INR', strategyId = 'balanced') {
+export const CONCEPT_PROJECTS = [
+  {
+    id: 'concept-campus',
+    badge: 'Internal Concept Project',
+    title: 'Meridian Academic Admissions Platform',
+    industry: 'Education',
+    industryId: 'education',
+    imageWebp: 'assets/images/campus-hub.webp',
+    imageJpg: 'assets/images/campus-hub.jpg',
+    imageAlt: 'Concept visual of a modern daylight school and college admissions atrium',
+    problem: 'Prospective parents often struggle with cluttered institutional websites, buried fee/curriculum PDFs, and slow enquiry follow-ups during peak admission windows.',
+    strategy: 'Restructure information architecture around parent decision milestones: programme clarity, transparent admissions timeline, validated enquiry capture, and structured CRM follow-up.',
+    designSolution: 'Warm daylight visual hierarchy pairing high-legibility typography with sunlit architectural photography and clear WCAG AA contrast on mobile.',
+    technicalImplementation: 'Semantic HTML5, WebP responsive media, lazy-loaded Three.js accent scene, Supabase Edge Function lead intake with rate limiting, and authenticated parent/admin dashboard.',
+    deliverables: [
+      'Responsive Admissions Website & Programme Architecture',
+      'Validated Enquiry Form with Reference ID & Spam Protection',
+      'Admissions Team Notification & CRM Pipeline Schema',
+      'Local SEO & Structured Organization/Service Schema'
+    ],
+    outcomeNote: 'Internal concept demonstration built to illustrate Luma Studio architecture. No live client metrics are claimed.'
+  },
+  {
+    id: 'concept-hospitality',
+    badge: 'Internal Concept Project',
+    title: 'Solis Coastal Direct-Booking Experience',
+    industry: 'Hospitality',
+    industryId: 'hospitality',
+    imageWebp: 'assets/images/hotel-light.webp',
+    imageJpg: 'assets/images/hotel-light.jpg',
+    imageAlt: 'Concept visual of a sunlit coastal boutique resort lounge',
+    problem: 'Independent boutique stays frequently lose margin to third-party OTAs because their own websites are slow on mobile and lack clear direct-booking confidence.',
+    strategy: 'Lead with fast visual atmosphere, clear suite inclusions, frictionless direct enquiry flows, and transparent seasonal offer landing pages.',
+    designSolution: 'Calm travertine-and-warm-apricot editorial palette designed for relaxed readability and direct reservation focus across smartphones and desktops.',
+    technicalImplementation: 'Progressive WebP gallery pipeline, accessible reservation enquiry validation, privacy-safe conversion event tracking, and an authenticated owner reporting portal.',
+    deliverables: [
+      'Direct-First Property Website & Suite Showcases',
+      'Stay & Private Event Enquiry Funnel',
+      'In-Room Digital Guide Architecture',
+      'Client Reporting Portal & Approval Workflow'
+    ],
+    outcomeNote: 'Internal concept demonstration built to illustrate Luma Studio architecture. No live client metrics are claimed.'
+  },
+  {
+    id: 'concept-cafe',
+    badge: 'Internal Concept Project',
+    title: 'Sunbeam Roastery Menu & Local Growth Kit',
+    industry: 'Cafés & Dining',
+    industryId: 'cafes',
+    imageWebp: 'assets/images/cafe-light.webp',
+    imageJpg: 'assets/images/cafe-light.jpg',
+    imageAlt: 'Concept visual of a sunlit specialty coffee bar and minimalist café interior',
+    problem: 'Many local cafés rely solely on social feeds or unreadable PDF menus, missing local search discovery and group catering enquiries.',
+    strategy: 'Unite a fast mobile web menu, clear Google Maps structured data, one-tap WhatsApp/catering capture, and cohesive visual branding.',
+    designSolution: 'Inviting warm porcelain and terracotta craft palette that reflects physical café warmth while staying fast on cellular networks.',
+    technicalImplementation: 'Lightweight static frontend on global CDN, structured local SEO metadata, event-tracked WhatsApp & enquiry CTAs, and private creative asset delivery.',
+    deliverables: [
+      'Mobile-First Café Website & Interactive Menu Layout',
+      'Table Reservation & Catering Enquiry System',
+      'Printable QR Table Card & Social Creative System',
+      'Local Discovery SEO & Conversion Event Setup'
+    ],
+    outcomeNote: 'Internal concept demonstration built to illustrate Luma Studio architecture. No live client metrics are claimed.'
+  },
+  {
+    id: 'concept-retail',
+    badge: 'Internal Concept Project',
+    title: 'Milo Goods Brand System & Storefront Concept',
+    industry: 'Retail & D2C',
+    industryId: 'retail',
+    imageWebp: 'assets/images/studio-light.webp',
+    imageJpg: 'assets/images/studio-light.jpg',
+    imageAlt: 'Concept visual of sculpted ceramic, champagne gold, and frosted glass brand objects',
+    problem: 'Emerging D2C brands struggle to differentiate on generic storefront templates while keeping ad spend, creative approvals, and conversion funnels aligned.',
+    strategy: 'Combine tactile 3D hero storytelling, clean product UX, structured ad creative templates, and a shared client approval & file vault.',
+    designSolution: 'Gallery-inspired light porcelain backdrop with crisp contrast accents and tactile depth that keeps products central.',
+    technicalImplementation: 'Deferred Three.js hero with reduced-motion fallback, modular CSS tokens, Supabase private storage vault with signed URLs, and server-verified client approvals.',
+    deliverables: [
+      'Brand Design System & Visual Guidelines',
+      'High-Speed Storefront & Conversion UX Architecture',
+      'Shared Deliverable Approval & Private File Vault',
+      'Paid Social & Search Funnel Blueprint'
+    ],
+    outcomeNote: 'Internal concept demonstration built to illustrate Luma Studio architecture. No live client metrics are claimed.'
+  }
+];
+
+/**
+ * Transparent Lead Projection Engine
+ * Returns Low, Expected, and High illustrative scenarios — NEVER guarantees.
+ * Explicitly separates Advertising Budget (media spend) from Agency Fees.
+ */
+export function calculateLeadForecast(industryId, adBudgetAmount, currencyCode = 'INR', strategyId = 'balanced') {
   const ind = INDUSTRIES[industryId] || INDUSTRIES.education;
   const cur = CURRENCIES[currencyCode] || CURRENCIES.INR;
   const strat = STRATEGIES[strategyId] || STRATEGIES.balanced;
-  const bench = ind.leadBenchmarks;
+  const assumptions = ind.planningAssumptions;
 
-  // Convert budget to INR internally for unified benchmark math
-  const budgetInr = currencyCode === 'USD' ? budgetAmount * CURRENCIES.INR.usdRate : budgetAmount;
+  const safeBudget = Math.max(cur.minBudget, Number(adBudgetAmount) || cur.defaultBudget);
+  const budgetInr = currencyCode === 'USD' ? safeBudget * CURRENCIES.INR.usdRate : safeBudget;
 
-  // Gentle efficiency improvement at moderate-to-higher budgets (better optimization data)
-  const scaleEfficiency = budgetInr >= 150000 ? 0.9 : budgetInr >= 60000 ? 0.95 : 1.0;
+  const baseCplInr = Math.max(60, assumptions.assumedCplInr * strat.cplMultiplier);
+  const baseConvRate = Math.min(0.55, Math.max(0.05, assumptions.assumedConvRate * strat.convMultiplier));
 
-  const effectiveCplInr = Math.max(45, bench.cplInr * strat.cplMultiplier * scaleEfficiency);
-  const midLeads = Math.max(8, Math.round(budgetInr / effectiveCplInr));
-  const minLeads = Math.max(5, Math.round(midLeads * 0.85));
-  const maxLeads = Math.round(midLeads * 1.18);
+  const toDisplayMoney = (inrVal) => (currencyCode === 'USD' ? inrVal / CURRENCIES.INR.usdRate : inrVal);
 
-  const convRate = Math.min(0.65, bench.conversionRate * strat.convMultiplier);
-  const conversions = Math.max(2, Math.round(midLeads * convRate));
-  const reach = Math.round(midLeads * 48);
+  // Three explicit planning scenarios: Low (conservative), Expected (baseline), High (optimised)
+  const lowCplInr = baseCplInr * 1.3;
+  const expCplInr = baseCplInr;
+  const highCplInr = baseCplInr * 0.78;
 
-  const estRevenueInr = conversions * bench.dealValueInr;
-  const estRevenueDisplay = currencyCode === 'USD' ? estRevenueInr / CURRENCIES.INR.usdRate : estRevenueInr;
-  const cplDisplay = currencyCode === 'USD' ? effectiveCplInr / CURRENCIES.INR.usdRate : effectiveCplInr;
-  const roiRatio = Math.max(1.4, Math.min(18, estRevenueInr / Math.max(1, budgetInr)));
+  const lowLeads = Math.max(3, Math.floor(budgetInr / lowCplInr));
+  const expectedLeads = Math.max(lowLeads + 1, Math.round(budgetInr / expCplInr));
+  const highLeads = Math.max(expectedLeads + 1, Math.round(budgetInr / highCplInr));
 
-  const channelLeads = {
-    google: Math.round((midLeads * strat.mix.google) / 100),
-    meta: Math.round((midLeads * strat.mix.meta) / 100),
-    website: Math.max(2, midLeads - Math.round((midLeads * strat.mix.google) / 100) - Math.round((midLeads * strat.mix.meta) / 100))
-  };
+  const lowConv = Math.max(1, Math.round(lowLeads * (baseConvRate * 0.8)));
+  const expectedConv = Math.max(1, Math.round(expectedLeads * baseConvRate));
+  const highConv = Math.max(expectedConv, Math.round(highLeads * Math.min(0.6, baseConvRate * 1.2)));
 
   let recommendedPkgId = 'starter';
-  if (budgetInr >= 110000) recommendedPkgId = 'complete';
-  else if (budgetInr >= 35000) recommendedPkgId = 'growth';
+  if (budgetInr >= 120000) recommendedPkgId = 'complete';
+  else if (budgetInr >= 40000) recommendedPkgId = 'growth';
 
   return {
+    isProjection: true,
     industry: ind,
     currency: cur,
     strategy: strat,
-    budgetAmount,
-    budgetFormatted: cur.format(budgetAmount),
-    minLeads,
-    midLeads,
-    maxLeads,
-    conversions,
-    reach,
-    cplDisplay,
-    cplFormatted: cur.format(cplDisplay),
-    estRevenueFormatted: cur.format(estRevenueDisplay),
-    roiText: `${roiRatio.toFixed(1)}×`,
-    channelLeads,
+    adBudgetAmount: safeBudget,
+    adBudgetFormatted: cur.format(safeBudget),
+    assumedCplFormatted: cur.format(toDisplayMoney(expCplInr)),
+    assumedConvRatePercent: `${Math.round(baseConvRate * 100)}%`,
+    scenarios: {
+      low: {
+        label: 'Low Scenario (Conservative)',
+        leads: lowLeads,
+        enquiries: lowConv,
+        cplFormatted: cur.format(toDisplayMoney(lowCplInr))
+      },
+      expected: {
+        label: 'Expected Scenario (Baseline)',
+        leads: expectedLeads,
+        enquiries: expectedConv,
+        cplFormatted: cur.format(toDisplayMoney(expCplInr))
+      },
+      high: {
+        label: 'High Scenario (Optimised)',
+        leads: highLeads,
+        enquiries: highConv,
+        cplFormatted: cur.format(toDisplayMoney(highCplInr))
+      }
+    },
     mix: strat.mix,
     recommendedPkgId,
     recommendedPkg: PACKAGES[recommendedPkgId]
@@ -586,33 +611,59 @@ export function getPackagePrice(pkgId, currencyCode = 'INR') {
     : CURRENCIES.INR.format(pkg.priceInr);
 }
 
-export function getDashboardDeliverables(industryId, packageId) {
-  const ind = INDUSTRIES[industryId] || INDUSTRIES.education;
-  const items = [];
-  const tiers = packageId === 'complete'
-    ? ['starter', 'growth', 'complete']
-    : packageId === 'growth'
-      ? ['starter', 'growth']
-      : ['starter'];
-
-  tiers.forEach((tier) => {
-    (ind.dashboardItems[tier] || []).forEach((item) => {
-      items.push({ ...item, tier });
-    });
-  });
-
-  const locked = [];
-  const higherTiers = packageId === 'starter'
-    ? ['growth', 'complete']
-    : packageId === 'growth'
-      ? ['complete']
-      : [];
-
-  higherTiers.forEach((tier) => {
-    (ind.dashboardItems[tier] || []).forEach((item) => {
-      locked.push({ ...item, tier });
-    });
-  });
-
-  return { items, locked };
-}
+/**
+ * STRICTLY ILLUSTRATIVE DEMO DATA (Used ONLY when user explicitly views Demo Mode).
+ * Never presented as real client performance or persisted as authentic records.
+ */
+export const DEMO_WORKSPACE = {
+  isDemo: true,
+  client: {
+    business_name: 'Sample Demo Organisation (Illustrative)',
+    contact_name: 'Demo Reviewer',
+    industry: 'education',
+    active_package: 'growth',
+    currency: 'INR',
+    status: 'active'
+  },
+  project: {
+    title: 'Sample Website & Lead Funnel (Demo)',
+    package_tier: 'growth',
+    status: 'in_progress',
+    target_launch_date: 'Illustrative Timeline',
+    summary: 'This demonstration illustrates how authorised clients inspect verified project deliverables, approvals, files, and campaign metrics.'
+  },
+  tasks: [
+    { id: 'demo-t1', title: 'Discovery, Sitemap & Conversion Wireframes', phase: 'Strategy', status: 'completed', description: 'Illustrative completed milestone showing scope alignment.' },
+    { id: 'demo-t2', title: 'Responsive Website UI & Technical SEO Build', phase: 'Engineering', status: 'in_progress', description: 'Illustrative active build task synced from agency tracker.' },
+    { id: 'demo-t3', title: 'Lead Capture Form & CRM Integration', phase: 'Conversion', status: 'review', description: 'Illustrative deliverable awaiting client verification.' },
+    { id: 'demo-t4', title: 'Pre-Launch QA, Accessibility & Analytics Audit', phase: 'Launch', status: 'scheduled', description: 'Illustrative upcoming launch milestone.' }
+  ],
+  campaign_metrics: {
+    note: 'Illustrative sample values only — Authentic Client Mode displays strictly verified database metrics or "Data unavailable".',
+    period: 'Sample 30-Day Window (Illustrative)',
+    actual_ad_spend: '₹50,000 (Sample)',
+    actual_leads: '185 (Sample)',
+    actual_cpl: '₹270 (Sample)',
+    actual_conversions: '41 (Sample)'
+  },
+  approvals: [
+    {
+      id: 'demo-a1',
+      title: 'Sample Homepage Design Concept (Illustrative)',
+      deliverable_type: 'UI/UX Review',
+      description: 'In Authentic Client Mode, clicking Approve or Request Changes writes directly to PostgreSQL and notifies the agency team.',
+      status: 'pending'
+    },
+    {
+      id: 'demo-a2',
+      title: 'Sample Brand Typography & Colour Spec (Illustrative)',
+      deliverable_type: 'Brand Identity',
+      description: 'Demonstrates persisted approval history across devices.',
+      status: 'approved'
+    }
+  ],
+  files: [
+    { id: 'demo-f1', file_name: 'Sample-Brand-Guidelines-Demo.pdf', category: 'Brand Asset', file_size_bytes: 2450000, note: 'Illustrative item — real downloads use 60-second signed private URLs.' },
+    { id: 'demo-f2', file_name: 'Sample-Monthly-Report-Demo.pdf', category: 'Report', file_size_bytes: 1180000, note: 'Illustrative item — real reports are stored in private Supabase Storage.' }
+  ]
+};
