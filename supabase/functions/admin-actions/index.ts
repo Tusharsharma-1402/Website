@@ -170,5 +170,37 @@ Deno.serve(async (req: Request) => {
     });
   }
 
+  if (action === 'delete_client_file') {
+    const fileId = cleanText(body.file_id, 64);
+    if (!fileId) return jsonResponse(req, 400, { error: 'file_id is required.' });
+
+    const { data: fileRow } = await supabaseAdmin
+      .from('client_files')
+      .select('id, storage_path, file_name')
+      .eq('id', fileId)
+      .maybeSingle();
+
+    if (!fileRow) return jsonResponse(req, 404, { error: 'File record not found.' });
+
+    const { error: rmStorageErr } = await supabaseAdmin.storage
+      .from('client-files')
+      .remove([fileRow.storage_path]);
+
+    if (rmStorageErr) {
+      return jsonResponse(req, 500, { error: 'Failed to delete object from private storage.' });
+    }
+
+    const { error: rmDbErr } = await supabaseAdmin
+      .from('client_files')
+      .delete()
+      .eq('id', fileId);
+
+    if (rmDbErr) {
+      return jsonResponse(req, 500, { error: 'Removed storage object but failed to clean metadata row.' });
+    }
+
+    return jsonResponse(req, 200, { ok: true, deleted_file: fileRow.file_name });
+  }
+
   return jsonResponse(req, 400, { error: 'Unsupported admin action.' });
 });

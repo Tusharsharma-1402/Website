@@ -99,7 +99,7 @@ export function mountLeadCalculator(containerId) {
             </div>
 
             <!-- ASSUMED INPUTS -->
-            <div class="lead-kpi-grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));">
+            <div class="kpi-grid-2">
               <div class="lead-kpi-box">
                 <strong id="calc-assumed-cpl">₹260</strong>
                 <span>Assumed Baseline Cost Per Lead</span>

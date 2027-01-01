@@ -446,6 +446,34 @@ function bindGlobalConversionTracking() {
   });
 }
 
+function setupScrollReveal() {
+  if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const targets = document.querySelectorAll('main .section:not(.hero)');
+  if (!targets.length) return;
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+  );
+
+  targets.forEach((sec) => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.95) {
+      sec.classList.add('reveal-ready');
+      obs.observe(sec);
+    }
+  });
+}
+
 export function initShell(activePageId) {
   document.documentElement.setAttribute('data-industry', currentIndustryId);
   ensureSkipLink();
@@ -454,4 +482,5 @@ export function initShell(activePageId) {
   renderFooter();
   syncIndustryUI();
   bindGlobalConversionTracking();
+  setupScrollReveal();
 }

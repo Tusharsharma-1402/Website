@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Agency Admin Console — LUMA STUDIO</title>
-  <meta name="description" content="Restricted LUMA STUDIO administrator console for managing leads, client accounts, project tasks, verified metrics, deliverable approvals, and private file uploads." />
+  <meta name="description" content="Restricted LUMA STUDIO administrator console for lead triage, project task updates, verified campaign metrics, client approvals, and private file vault management." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
         <p class="small-muted" style="margin-top:0.35rem;">Protected by Supabase Auth JWT + PostgreSQL Row Level Security (<code>agency_admins</code>).</p>
 
         <div id="admin-config-notice" class="alert-box alert-box--info" hidden style="margin-top:1.25rem;">
-          <strong>Supabase Configuration Required:</strong> Configure <code>supabaseUrl</code> and <code>supabaseAnonKey</code> in <code>js/config.js</code>, deploy migrations &amp; Edge Functions, and add your Auth user UUID to <code>public.agency_admins</code>.
+          <strong>Supabase Configuration Required:</strong> Configure <code>supabaseUrl</code> and <code>supabaseAnonKey</code> in <code>js/config.js</code>, run all SQL migrations (<code>001</code>–<code>003</code>), deploy Edge Functions, and add your Auth user UUID to <code>public.agency_admins</code>.
         </div>
 
         <!-- ADMIN SIGN-IN -->
@@ -53,7 +53,7 @@
             </div>
           </div>
 
-          <!-- 1. INCOMING LEADS -->
+          <!-- 1. INCOMING LEADS WITH LIVE STATUS UPDATE -->
           <div class="card">
             <h2 class="title-md">Incoming Leads</h2>
             <div class="admin-table-wrap" style="margin-top:1rem;">
@@ -66,7 +66,60 @@
             </div>
           </div>
 
-          <!-- 2. MINT CLIENT ACCESS TOKEN + UPLOAD PRIVATE FILE -->
+          <!-- 2. POST DELIVERABLE FOR APPROVAL + LOG VERIFIED CAMPAIGN METRICS -->
+          <div class="spotlight-grid">
+            <div class="card">
+              <h2 class="title-md">Post Deliverable for Client Approval</h2>
+              <p class="small-muted" style="margin-top:0.25rem;">Appears immediately in the authorised client's workspace for sign-off or revision notes.</p>
+              <form id="create-approval-form" class="simple-form" style="margin-top:1rem; grid-template-columns:1fr;" novalidate>
+                <div class="field">
+                  <label for="approval-project-select">Project</label>
+                  <select id="approval-project-select" required></select>
+                </div>
+                <div class="field">
+                  <label for="approval-title">Deliverable Title</label>
+                  <input type="text" id="approval-title" placeholder="e.g. Homepage Design v2" required />
+                </div>
+                <div class="field">
+                  <label for="approval-desc">Summary / Review Instructions</label>
+                  <textarea id="approval-desc" style="min-height:76px;" placeholder="Key areas for client feedback..."></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary">Publish for Client Approval</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 class="title-md">Record Verified Campaign Metrics</h2>
+              <p class="small-muted" style="margin-top:0.25rem;">Only verified figures stored here appear in Authentic Client Mode.</p>
+              <form id="create-metrics-form" class="simple-form" style="margin-top:1rem;" novalidate>
+                <div class="field field--full">
+                  <label for="metrics-project-select">Project</label>
+                  <select id="metrics-project-select" required></select>
+                </div>
+                <div class="field">
+                  <label for="metrics-start">Period Start</label>
+                  <input type="date" id="metrics-start" required />
+                </div>
+                <div class="field">
+                  <label for="metrics-end">Period End</label>
+                  <input type="date" id="metrics-end" required />
+                </div>
+                <div class="field">
+                  <label for="metrics-spend">Actual Ad Spend</label>
+                  <input type="number" id="metrics-spend" min="0" step="1" required placeholder="45000" />
+                </div>
+                <div class="field">
+                  <label for="metrics-leads">Verified Leads</label>
+                  <input type="number" id="metrics-leads" min="0" step="1" required placeholder="120" />
+                </div>
+                <div class="field field--full">
+                  <button type="submit" class="btn btn--primary" style="width:100%;">Save Verified Metrics</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- 3. MINT CLIENT ACCESS TOKEN + UPLOAD PRIVATE FILE -->
           <div class="spotlight-grid">
             <div class="card">
               <h2 class="title-md">Mint Client Access Key</h2>
@@ -113,7 +166,21 @@
             </div>
           </div>
 
-          <!-- 3. CLIENT APPROVALS OVERVIEW -->
+          <!-- 4. PRIVATE FILE VAULT MANAGER (WITH AUTHORISED ADMIN DELETION) -->
+          <div class="card">
+            <h2 class="title-md">Private File Vault Inventory</h2>
+            <p class="small-muted" style="margin-top:0.2rem;">Deleting a file removes both the encrypted private Storage object and its database metadata row.</p>
+            <div class="admin-table-wrap" style="margin-top:1rem;">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>File Name</th><th>Category</th><th>Size</th><th>Uploaded</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admin-files-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 5. CLIENT APPROVALS OVERVIEW -->
           <div class="card">
             <h2 class="title-md">Deliverable Approvals &amp; Client Feedback</h2>
             <div class="admin-table-wrap" style="margin-top:1rem;">
@@ -135,7 +202,7 @@
   <script type="module">
     import { isSupabaseConfigured } from './js/config.js';
     import { initShell, showToast } from './js/shell.js';
-    import { createEl, formatDateShort } from './js/security.js';
+    import { createEl, formatBytes, formatDateShort } from './js/security.js';
     import {
       getAuthSession,
       signInWithPassword,
@@ -156,47 +223,119 @@
 
     let cachedProjects = [];
 
+    function populateProjectSelect(selectId, projects) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      sel.replaceChildren(
+        ...(projects.length
+          ? projects.map((p) => createEl('option', { value: p.id, text: `${p.title} (${p.status})` }))
+          : [createEl('option', { value: '', text: 'No projects created yet' })])
+      );
+    }
+
     async function loadAdminData() {
       try {
-        const [leads, clients, projects, approvals] = await Promise.all([
+        const [leads, clients, projects, approvals, files] = await Promise.all([
           restRequest('leads', { query: 'select=id,enquiry_ref,full_name,business_name,email,industry,required_service,status,created_at&order=created_at.desc&limit=50' }),
-          restRequest('clients', { query: 'select=id,business_name,contact_email,active_package&order=created_at.desc' }),
+          restRequest('clients', { query: 'select=id,business_name,contact_email,active_package,currency&order=created_at.desc' }),
           restRequest('projects', { query: 'select=id,client_id,title,status&order=created_at.desc' }),
-          restRequest('client_approvals', { query: 'select=id,title,status,client_feedback,updated_at&order=updated_at.desc&limit=50' })
+          restRequest('client_approvals', { query: 'select=id,title,status,client_feedback,updated_at&order=updated_at.desc&limit=50' }),
+          restRequest('client_files', { query: 'select=id,file_name,category,file_size_bytes,created_at&order=created_at.desc&limit=50' })
         ]);
 
         cachedProjects = projects;
         loginCard.hidden = true;
         workspace.hidden = false;
 
-        // Render Leads
+        // 1. Leads table with inline status update
         const leadsBody = document.getElementById('admin-leads-tbody');
         leadsBody.replaceChildren(
           ...(leads.length
-            ? leads.map((l) =>
-                createEl('tr', {}, [
+            ? leads.map((l) => {
+                const statusSelect = createEl(
+                  'select',
+                  {
+                    'aria-label': `Status for ${l.business_name}`,
+                    style: 'padding:0.35rem 0.6rem; border-radius:8px; border:1px solid var(--line-medium); font-size:0.8rem;',
+                    onChange: async (e) => {
+                      try {
+                        await restRequest('leads', {
+                          method: 'PATCH',
+                          query: `id=eq.${encodeURIComponent(l.id)}`,
+                          body: { status: e.target.value }
+                        });
+                        showToast(`Lead ${l.enquiry_ref} marked ${e.target.value}`);
+                      } catch (err) {
+                        showToast(err.message || 'Status update failed');
+                      }
+                    }
+                  },
+                  ['new', 'contacted', 'qualified', 'proposal_sent', 'won', 'archived'].map((st) =>
+                    createEl('option', { value: st, text: st, selected: st === l.status })
+                  )
+                );
+
+                return createEl('tr', {}, [
                   createEl('td', { text: l.enquiry_ref }),
                   createEl('td', { text: l.business_name }),
                   createEl('td', { text: `${l.full_name} (${l.email})` }),
                   createEl('td', { text: `${l.required_service} · ${l.industry}` }),
-                  createEl('td', {}, [createEl('span', { className: 'status-pill status-pill--in_progress', text: l.status })])
-                ])
-              )
+                  createEl('td', {}, [statusSelect])
+                ]);
+              })
             : [createEl('tr', {}, [createEl('td', { colspan: '5', text: 'No leads recorded yet.' })])])
         );
 
-        // Populate Client & Project dropdowns
+        // Populate selectors
         const clientSel = document.getElementById('token-client-select');
         clientSel.replaceChildren(
-          ...clients.map((c) => createEl('option', { value: c.id, text: `${c.business_name} (${c.active_package})` }))
+          ...(clients.length
+            ? clients.map((c) => createEl('option', { value: c.id, text: `${c.business_name} (${c.active_package})` }))
+            : [createEl('option', { value: '', text: 'No clients created yet' })])
         );
 
-        const projSel = document.getElementById('upload-project-select');
-        projSel.replaceChildren(
-          ...projects.map((p) => createEl('option', { value: p.id, text: p.title }))
+        populateProjectSelect('upload-project-select', projects);
+        populateProjectSelect('approval-project-select', projects);
+        populateProjectSelect('metrics-project-select', projects);
+
+        // 4. Private File Vault table with Delete button
+        const filesBody = document.getElementById('admin-files-tbody');
+        filesBody.replaceChildren(
+          ...(files.length
+            ? files.map((f) =>
+                createEl('tr', {}, [
+                  createEl('td', { text: f.file_name }),
+                  createEl('td', { text: f.category }),
+                  createEl('td', { text: formatBytes(f.file_size_bytes) }),
+                  createEl('td', { text: formatDateShort(f.created_at) }),
+                  createEl('td', {}, [
+                    createEl('button', {
+                      type: 'button',
+                      className: 'btn btn--secondary',
+                      style: 'padding:0.35rem 0.75rem; font-size:0.76rem; color:#991b1b; border-color:#fecaca;',
+                      text: 'Delete',
+                      onClick: async (e) => {
+                        e.currentTarget.disabled = true;
+                        const res = await invokeEdgeFunction('admin-actions', {
+                          action: 'delete_client_file',
+                          file_id: f.id
+                        });
+                        if (!res.ok) {
+                          showToast(res.error || 'Could not delete file');
+                          e.currentTarget.disabled = false;
+                          return;
+                        }
+                        showToast(`Deleted "${f.file_name}" from private vault`);
+                        await loadAdminData();
+                      }
+                    })
+                  ])
+                ])
+              )
+            : [createEl('tr', {}, [createEl('td', { colspan: '5', text: 'No private client files uploaded yet.' })])])
         );
 
-        // Render Approvals
+        // 5. Approvals table
         const appBody = document.getElementById('admin-approvals-tbody');
         appBody.replaceChildren(
           ...(approvals.length
@@ -237,6 +376,49 @@
       }
     });
 
+    document.getElementById('create-approval-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const proj = cachedProjects.find((p) => p.id === document.getElementById('approval-project-select').value);
+      const title = document.getElementById('approval-title').value.trim();
+      const desc = document.getElementById('approval-desc').value.trim();
+      if (!proj || title.length < 2) return showToast('Select a project and enter a deliverable title');
+      try {
+        await restRequest('client_approvals', {
+          method: 'POST',
+          body: { project_id: proj.id, client_id: proj.client_id, title, description: desc, status: 'pending' }
+        });
+        document.getElementById('create-approval-form').reset();
+        showToast('Deliverable published for client approval');
+        await loadAdminData();
+      } catch (err) {
+        showToast(err.message || 'Could not publish deliverable');
+      }
+    });
+
+    document.getElementById('create-metrics-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const proj = cachedProjects.find((p) => p.id === document.getElementById('metrics-project-select').value);
+      if (!proj) return showToast('Select a project first');
+      try {
+        await restRequest('campaign_metrics', {
+          method: 'POST',
+          body: {
+            client_id: proj.client_id,
+            project_id: proj.id,
+            period_start: document.getElementById('metrics-start').value,
+            period_end: document.getElementById('metrics-end').value,
+            channel: 'all',
+            actual_ad_spend: Number(document.getElementById('metrics-spend').value),
+            actual_leads: Number(document.getElementById('metrics-leads').value)
+          }
+        });
+        document.getElementById('create-metrics-form').reset();
+        showToast('Verified campaign metrics saved');
+      } catch (err) {
+        showToast(err.message || 'Could not save metrics');
+      }
+    });
+
     document.getElementById('mint-token-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const box = document.getElementById('mint-token-result');
@@ -246,11 +428,8 @@
         client_id: document.getElementById('token-client-select').value,
         label: document.getElementById('token-label').value.trim()
       });
-      if (!res.ok) {
-        showToast(res.error || 'Could not create token');
-        return;
-      }
-      box.textContent = `Copy once (only hash stored): ${res.data.raw_token} — Expires ${formatDateShort(res.data.expires_at)}`;
+      if (!res.ok) return showToast(res.error || 'Could not create token');
+      box.textContent = `Copy once (only SHA-256 hash stored): ${res.data.raw_token} — Expires ${formatDateShort(res.data.expires_at)}`;
       box.hidden = false;
     });
 
@@ -258,10 +437,8 @@
       e.preventDefault();
       const statusBox = document.getElementById('upload-status-box');
       const file = document.getElementById('upload-file-input').files?.[0];
-      const projectId = document.getElementById('upload-project-select').value;
-      const proj = cachedProjects.find((p) => p.id === projectId);
+      const proj = cachedProjects.find((p) => p.id === document.getElementById('upload-project-select').value);
       if (!file || !proj) return;
-
       if (file.size > 25 * 1024 * 1024) {
         statusBox.textContent = 'File exceeds the 25 MB limit.';
         statusBox.hidden = false;
@@ -270,7 +447,6 @@
 
       statusBox.textContent = 'Requesting scoped private upload URL...';
       statusBox.hidden = false;
-
       try {
         const prep = await invokeEdgeFunction('admin-actions', {
           action: 'create_signed_upload',
@@ -281,9 +457,7 @@
           file_size_bytes: file.size
         });
         if (!prep.ok) throw new Error(prep.error);
-
         await uploadFileToSignedUrl(prep.data.signed_url, file);
-
         await restRequest('client_files', {
           method: 'POST',
           body: {
@@ -296,9 +470,9 @@
             category: document.getElementById('upload-category').value
           }
         });
-
         statusBox.textContent = `Uploaded "${file.name}" securely to private vault.`;
         document.getElementById('upload-file-input').value = '';
+        await loadAdminData();
       } catch (err) {
         statusBox.textContent = err.message || 'Upload failed.';
       }
@@ -312,9 +486,7 @@
       showToast('Signed out');
     });
 
-    if (getAuthSession()) {
-      loadAdminData();
-    }
+    if (getAuthSession()) loadAdminData();
   </script>
 </body>
 </html>
