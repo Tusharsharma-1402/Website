@@ -68,7 +68,7 @@
                 <span class="status-pill status-pill--scheduled">Illustrative Only</span>
               </div>
               <p class="small-muted" id="demo-metrics-note" style="margin-top:0.35rem;"></p>
-              <div class="lead-kpi-grid" style="margin-top:1rem; grid-template-columns:repeat(4, minmax(0, 1fr));" id="demo-metrics-grid"></div>
+              <div class="kpi-grid-4" style="margin-top:1rem;" id="demo-metrics-grid"></div>
             </div>
 
             <!-- ILLUSTRATIVE TASKS -->
@@ -197,7 +197,7 @@
                   </div>
                   <span class="small-muted" id="verified-metrics-period">Latest verified period</span>
                 </div>
-                <div class="lead-kpi-grid" id="verified-metrics-grid" style="margin-top:1rem; grid-template-columns:repeat(4, minmax(0, 1fr));"></div>
+                <div class="kpi-grid-4" id="verified-metrics-grid" style="margin-top:1rem;"></div>
               </div>
 
               <div class="card">
@@ -221,13 +221,19 @@
               </div>
             </div>
 
-            <!-- RIGHT: REAL APPROVALS + PRIVATE SIGNED FILE VAULT -->
+            <!-- RIGHT: REAL APPROVALS + HISTORY + PRIVATE SIGNED FILE VAULT -->
             <div style="display:flex; flex-direction:column; gap:1.5rem;">
               <div class="card">
                 <span class="kicker">Shared Client Approvals</span>
                 <h2 class="title-md">Pending &amp; Past Deliverables</h2>
                 <p class="small-muted" style="margin-top:0.25rem; margin-bottom:1rem;">All approvals and change requests are persisted in the database and notify your agency team.</p>
                 <div class="choice-stack" id="verified-approvals-list"></div>
+              </div>
+
+              <div class="card">
+                <span class="kicker">Audit Trail</span>
+                <h2 class="title-md">Approval History</h2>
+                <div class="choice-stack" id="verified-approval-history" style="margin-top:0.85rem;"></div>
               </div>
 
               <div class="card">
@@ -466,7 +472,7 @@
     }
 
     function renderVerifiedWorkspace(payload) {
-      const { client, projects, tasks, campaign_metrics, approvals, files, reports } = payload;
+      const { client, projects, tasks, campaign_metrics, approvals, approval_history = [], files, reports } = payload;
       const cur = CURRENCIES[client.currency] || CURRENCIES.INR;
 
       document.getElementById('verified-business-name').textContent = client.business_name;
@@ -601,6 +607,26 @@
             ]);
           })
         );
+      }
+
+      // 3b. Immutable Approval History
+      const histWrap = document.getElementById('verified-approval-history');
+      if (histWrap) {
+        if (!approval_history.length) {
+          histWrap.replaceChildren(createEl('p', { className: 'small-muted', text: 'No approval decisions logged yet.' }));
+        } else {
+          histWrap.replaceChildren(
+            ...approval_history.map((ev) =>
+              createEl('div', { className: 'file-row' }, [
+                createEl('div', {}, [
+                  createEl('strong', { text: `${ev.actor_name} (${ev.actor_role}) — ${ev.decision.replace('_', ' ')}`, style: 'display:block; font-size:0.86rem;' }),
+                  ev.comment ? createEl('span', { className: 'small-muted', text: ev.comment, style: 'display:block; font-size:0.8rem;' }) : null
+                ]),
+                createEl('span', { className: 'small-muted', text: formatDateShort(ev.created_at), style: 'font-size:0.75rem; white-space:nowrap;' })
+              ])
+            )
+          );
+        }
       }
 
       // 4. Private Signed File Vault (Real 60-second signed URLs — zero fake toasts)

@@ -133,6 +133,7 @@ Deno.serve(async (req: Request) => {
       tasksRes,
       metricsRes,
       approvalsRes,
+      approvalHistoryRes,
       filesRes,
       reportsRes,
       notifRes
@@ -164,6 +165,12 @@ Deno.serve(async (req: Request) => {
         .eq('client_id', auth.clientId)
         .order('created_at', { ascending: false }),
       supabaseAdmin
+        .from('client_approval_history')
+        .select('id, approval_id, actor_role, actor_name, decision, comment, created_at')
+        .eq('client_id', auth.clientId)
+        .order('created_at', { ascending: false })
+        .limit(50),
+      supabaseAdmin
         .from('client_files')
         .select('id, project_id, file_name, mime_type, file_size_bytes, category, created_at')
         .eq('client_id', auth.clientId)
@@ -194,13 +201,14 @@ Deno.serve(async (req: Request) => {
       tasks: tasksRes.data || [],
       campaign_metrics: metricsRes.data || [],
       approvals: approvalsRes.data || [],
+      approval_history: approvalHistoryRes.data || [],
       files: filesRes.data || [],
       reports: reportsRes.data || [],
       notifications: notifRes.data || []
     });
   }
 
-  // 2. SUBMIT CLIENT APPROVAL OR CHANGE REQUEST (Persisted server-side)
+  // 2. SUBMIT CLIENT APPROVAL OR CHANGE REQUEST (Persisted server-side + immutable history)
   if (action === 'submit_approval') {
     const approvalId = cleanText(body.approval_id, 64);
     const decision = cleanText(body.decision, 32);
@@ -239,6 +247,15 @@ Deno.serve(async (req: Request) => {
     if (updErr || !updated) {
       return jsonResponse(req, 500, { error: 'Failed to save approval status.' });
     }
+
+    await supabaseAdmin.from('client_approval_history').insert({
+      approval_id: approvalId,
+      client_id: auth.clientId,
+      actor_role: 'client',
+      actor_name: auth.actorName,
+      decision,
+      comment: feedback
+    });
 
     await supabaseAdmin.from('notifications').insert({
       recipient_type: 'admin',

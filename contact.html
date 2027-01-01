@@ -125,6 +125,7 @@
             <h2 class="title-md" style="margin-top:0.75rem;">Thank you — your enquiry is recorded.</h2>
             <p class="subtitle" id="confirmation-text" style="margin-top:0.6rem;"></p>
             <div style="margin-top:1.35rem; display:flex; gap:0.85rem; flex-wrap:wrap;">
+              <a href="packages.html" class="btn btn--primary" id="confirmed-book-call-btn" data-track-call>Book a Consultation Call &rarr;</a>
               <a href="packages.html" data-internal-nav class="btn btn--soft">Review Packages</a>
               <button type="button" class="btn btn--secondary" id="reset-form-btn">Submit Another Enquiry</button>
             </div>
@@ -277,6 +278,16 @@
         document.getElementById('confirmed-ref-badge').textContent = `Reference ID: ${ref}`;
         document.getElementById('confirmation-text').textContent =
           res.data?.message || `Your enquiry (${ref}) for ${businessName} has been saved. Our team will respond to ${email} within one business day.`;
+        const bookBtn = document.getElementById('confirmed-book-call-btn');
+        if (bookBtn) {
+          if (CONFIG.strategyCallUrl && CONFIG.strategyCallUrl.startsWith('https://') && !CONFIG.strategyCallUrl.includes('your-luma-studio')) {
+            bookBtn.href = CONFIG.strategyCallUrl;
+            bookBtn.target = '_blank';
+            bookBtn.rel = 'noopener noreferrer';
+          } else {
+            bookBtn.href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(`Consultation Request (${ref})`)}`;
+          }
+        }
         showToast(`Enquiry saved (${ref})`);
       } catch (err) {
         showError('Network error while contacting the server. Please check your connection and try again.');

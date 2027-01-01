@@ -114,6 +114,13 @@
       ? params.get('project')
       : CONCEPT_PROJECTS[0].id;
 
+    const DETAIL_PAGE_MAP = {
+      'concept-campus': 'project-meridian.html',
+      'concept-hospitality': 'project-solis.html',
+      'concept-cafe': 'project-sunbeam.html',
+      'concept-retail': 'project-milo.html'
+    };
+
     function renderGrid() {
       const grid = document.getElementById('concept-grid');
       grid.innerHTML = CONCEPT_PROJECTS.map(
@@ -130,10 +137,13 @@
             <span class="small-muted" style="font-weight:700; color:var(--accent-deep);">${escapeHtml(proj.industry)}</span>
             <h2 class="title-md" style="font-size:1.32rem;">${escapeHtml(proj.title)}</h2>
             <p class="small-muted" style="font-size:0.9rem;">${escapeHtml(proj.problem)}</p>
-            <div style="margin-top:auto; padding-top:0.75rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
-              <button type="button" class="btn ${proj.id === activeId ? 'btn--primary' : 'btn--soft'}" data-open-study="${proj.id}" id="btn-study-${proj.id}" style="padding:0.6rem 1.1rem; font-size:0.84rem;">
-                Inspect Full Architecture
+            <div style="margin-top:auto; padding-top:0.75rem; display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <button type="button" class="btn ${proj.id === activeId ? 'btn--primary' : 'btn--soft'}" data-open-study="${proj.id}" id="btn-study-${proj.id}" style="padding:0.58rem 1.05rem; font-size:0.82rem;">
+                Quick Inspect
               </button>
+              <a href="${DETAIL_PAGE_MAP[proj.id]}" class="btn btn--secondary" style="padding:0.58rem 1.05rem; font-size:0.82rem;">
+                Full Case Study Page &rarr;
+              </a>
             </div>
           </div>
         </article>

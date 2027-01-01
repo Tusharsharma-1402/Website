@@ -134,3 +134,26 @@ test('Supabase SQL migrations define all 11 tables, RLS, and private Storage buc
   assert.match(sql2, /'client-files'/);
   assert.match(sql2, /public\s*=\s*false/i);
 });
+
+test('Migration 003 approval history, admin file deletion, sitemap coverage & responsive KPI grids', () => {
+  const sql3 = fs.readFileSync(path.join(ROOT, 'supabase/migrations/003_approval_history_and_views.sql'), 'utf8');
+  assert.match(sql3, /create table if not exists public\.client_approval_history/i);
+  assert.match(sql3, /alter table public\.client_approval_history enable row level security/i);
+  assert.match(sql3, /security_invoker\s*=\s*true/i);
+
+  const adminFn = fs.readFileSync(path.join(ROOT, 'supabase/functions/admin-actions/index.ts'), 'utf8');
+  assert.ok(adminFn.includes("action === 'delete_client_file'"));
+  assert.ok(adminFn.includes("action === 'mint_client_token'"));
+
+  const dashHtml = fs.readFileSync(path.join(ROOT, 'client-dashboard.html'), 'utf8');
+  assert.ok(!dashHtml.includes('grid-template-columns:repeat(4'), 'Inline 4-column grid breaks mobile viewports');
+  assert.ok(dashHtml.includes('verified-approval-history'));
+
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  for (const page of ['project-meridian.html', 'project-solis.html', 'project-sunbeam.html', 'project-milo.html']) {
+    assert.ok(fs.existsSync(path.join(ROOT, page)), `Missing ${page}`);
+    assert.ok(sitemap.includes(page), `${page} missing from sitemap.xml`);
+  }
+  assert.ok(!sitemap.includes('client-dashboard.html'), 'Private client-dashboard must NOT be in sitemap.xml');
+  assert.ok(!sitemap.includes('admin.html'), 'Private admin must NOT be in sitemap.xml');
+});
