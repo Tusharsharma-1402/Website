@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; mkdir -p \"$HOME/.local/bin\"; grep -qxF 'export PATH=\"$HOME/.local/bin:$PATH\"' ~/.bashrc 2>/dev/null || echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc; if node --input-type=module -e 'import fs from \"node:fs\"; const p = JSON.parse(fs.readFileSync(\"package.json\", \"utf8\")); process.exit(Object.keys({...p.dependencies, ...p.devDependencies}).length > 0 ? 0 : 1)'; then npm install --no-audit --no-fund; fi; npm test",
+  "terminals": [
+    {
+      "name": "Dev Server (4173)",
+      "command": "PYTHONUNBUFFERED=1 npm run dev"
+    }
+  ]
+}
